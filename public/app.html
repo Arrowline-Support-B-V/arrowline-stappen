@@ -790,6 +790,15 @@ html.live .demo-scale{display:none}
 [hidden]{display:none!important}
 
 .mbx-attr{position:absolute;right:6px;bottom:4px;z-index:3;font-size:10px;line-height:1.4;color:#5d6461;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;pointer-events:auto}.mbx-attr a{color:inherit;text-decoration:none}.mbx-attr a:hover{text-decoration:underline}
+.lv-st{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:#F1ECEA;color:#5d6461;white-space:nowrap}.lv-st.ok{background:#E8F3EB;color:#1f4d2c}.lv-st.pending{background:#FFF4D6;color:#6b4b00}.lv-st.rejected{background:#FDE7E7;color:#7a1d28}
+.lv-act{box-shadow:inset 0 0 0 2px #BF2E3F}.lv-act h2{margin:8px 0 6px}.lv-act .btn{margin-top:14px}
+.lv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}.lv-day{border-radius:12px;padding:8px 4px;text-align:center;background:#F6F2F0}.lv-day small{display:block;font-size:.7rem;color:#5d6461}.lv-day b{font-size:1.15rem}.lv-day.ok{background:#BF2E3F;color:#fff}.lv-day.ok small{color:#fff}.lv-day.pending{background:#FFF4D6}.lv-day.rejected{background:#FDE7E7}
+.lv-picks{display:flex;flex-wrap:wrap;gap:8px}.lv-pick{font:inherit;display:grid;gap:4px;justify-items:start;padding:10px 12px;border-radius:14px;border:1.5px solid #E4DEDC;background:#fff;cursor:pointer;color:inherit}.lv-pick.on{border-color:#BF2E3F;background:#FFF8F8}.lv-pick[disabled]{opacity:.5;cursor:default}
+.lv-form input[type=file]{font:inherit;padding:10px;border:1.5px dashed #BBB8B5;border-radius:14px;background:#FFFBF8;width:100%}.lv-agree{display:grid!important;grid-template-columns:20px minmax(0,1fr);gap:10px;font-weight:400!important;align-items:start}.lv-agree input{width:18px;height:18px;margin-top:3px;accent-color:#BF2E3F}
+.lv-hist{display:grid;margin-top:10px}.lv-hrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto 64px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #F1ECEA}.lv-hrow:first-child{border-top:0}.lv-hrow .km{text-align:right}
+.lv-queue{display:grid;gap:16px}.lv-q{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}.lv-qimg img{width:100%;border-radius:12px;background:#F1ECEA;min-height:200px;object-fit:contain}.lv-qbody h2{margin:4px 0 12px}.lv-qbody input{font:inherit;font-size:1.1rem;padding:10px 14px;border-radius:12px;border:1.5px solid #BBB8B5;width:160px;display:block;margin:6px 0 14px}.lv-qact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lv-qact select{font:inherit;padding:10px;border-radius:12px;border:1.5px solid #BBB8B5;background:#fff;max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.lv-q{grid-template-columns:1fr}.lv-hrow{grid-template-columns:minmax(0,1fr) auto auto}.lv-hrow .km{display:none}}
 </style>
 </head>
 <body>
@@ -843,7 +852,7 @@ const nextTier = s => s < 10000 ? { at: 10000, pts: 10 } : s < 12500 ? { at: 125
 const dayDate = n => new Date(Date.UTC(2027, 0, n));
 const dFmt = (n, o = { day: "numeric", month: "short" }) => dayDate(n).toLocaleDateString(LOC, { ...o, timeZone: "UTC" });
 const dFull = n => dayDate(n).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const D = CFG.demoDay, DONE = D - 1;                     // today (day D) is still running: its points are provisional
+let D = CFG.demoDay, DONE = D - 1;                     // today (day D) is still running: its points are provisional
 
 /* ───────── Routes: een rondje Nederland dat meegroeit met het aantal teams ───────── */
 const R_EARTH = 6371.0088, gcd = (a, b) => d3.geoDistance(a, b) * R_EARTH;
@@ -1907,34 +1916,43 @@ async function startLive() {
   }
   LV.sb = window.supabase.createClient(CONF.supabaseUrl, CONF.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   try { const { data } = await LV.sb.auth.getSession(); LV.user = data.session ? data.session.user : null; } catch (e) { LV.user = null; }
-  LV.sb.auth.onAuthStateChange((ev, s) => { const u = s ? s.user : null; if ((u && u.id) !== (LV.user && LV.user.id)) { LV.user = u; LV.loaded = false; LV.me = null; liveRoute(); } });
+  LV.sb.auth.onAuthStateChange((ev, s) => { const u = s ? s.user : null; if ((u && u.id) !== (LV.user && LV.user.id)) { LV.user = u; LV.loaded = false; LC.loaded = false; LC.queue = null; LV.me = null; liveRoute(); } });
   liveRoute();
 }
 function liveNav(key) {
   const pre = !started();
-  $$(".nav [data-nav], .top nav [data-nav]").forEach(a => { if (a.closest(".tabbar")) return; a.hidden = !!LV.user && pre && !["dashboard", "route", "regels"].includes(a.dataset.nav); if (!LV.user) a.hidden = true; });
+  $$(".nav [data-nav], .top nav [data-nav]").forEach(a => { if (a.closest(".tabbar")) return; a.hidden = !LV.user || !LV.me || (pre ? !["dashboard", "route", "regels"].includes(a.dataset.nav) : a.dataset.nav === "teams"); });
+  const topnav = $(".top nav"); if (topnav && !pre && LC.admin && !topnav.querySelector('[data-nav="beheer"]')) topnav.insertAdjacentHTML("beforeend", `<a href="#beheer" data-nav="beheer">Beheer</a>`);
   $$("[data-nav]").forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const me = $(".me"); if (me) { me.hidden = !LV.user; const n = $(".me-name"); if (n) n.textContent = LV.me ? LV.me.name.split(" ")[0] : ""; }
-  const tb = $(".tabbar"); if (tb && !tb.dataset.live) { tb.dataset.live = "1";
+  const tb = $(".tabbar"), phase = pre ? "pre" : "run"; if (tb && tb.dataset.live !== phase) { tb.dataset.live = phase;
     const I = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
     tb.innerHTML = `<a href="#dashboard" data-nav="dashboard">${I('<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z"/>')}<span>Home</span></a>`
-      + `<a href="#route" data-nav="route">${I('<path d="M6 20a2.5 2.5 0 1 1 0-5c3 0 3.5-3 6-3s3 3 6 3"/><circle cx="18" cy="6.5" r="2.5"/><path d="M18 9v6"/>')}<span>Route</span></a>`
+      + (pre ? `<a href="#route" data-nav="route">${I('<path d="M6 20a2.5 2.5 0 1 1 0-5c3 0 3.5-3 6-3s3 3 6 3"/><circle cx="18" cy="6.5" r="2.5"/><path d="M18 9v6"/>')}<span>Route</span></a>`
       + `<a href="#regels" data-nav="regels">${I('<path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 14.5h6M9 8h3"/>')}<span>Spelregels</span></a>`
+      : `<a href="#stappen" data-nav="stappen">${I('<path d="M7.6 4.5c1.9 0 3 1.9 3 4.5s-1 4.8-2.9 4.8S4.8 11.6 4.8 9c0-2.6.9-4.5 2.8-4.5Z"/><path d="M5.9 16.2h3.6v1.9a1.8 1.8 0 0 1-3.6 0v-1.9Z"/><path d="M16.4 2.5c1.9 0 2.8 1.9 2.8 4.5s-1.1 4.8-3 4.8-2.9-2.2-2.9-4.8c0-2.6 1.2-4.5 3.1-4.5Z"/><path d="M14.5 14.2h3.6v1.9a1.8 1.8 0 0 1-3.6 0v-1.9Z"/>')}<span>Stappen</span></a>`
+      + `<a href="#map" data-nav="map">${I('<path d="M6 20a2.5 2.5 0 1 1 0-5c3 0 3.5-3 6-3s3 3 6 3"/><circle cx="18" cy="6.5" r="2.5"/><path d="M18 9v6"/>')}<span>Kaart</span></a>`
+      + `<a href="#leaderboard" data-nav="leaderboard">${I('<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M12 13v3.5"/><path d="M8.5 20h7"/>')}<span>Ranglijst</span></a>`)
       + `<a href="#profile" data-nav="profile">${I('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.8 3.5-6.2 7-6.2s6.3 2.4 7 6.2"/>')}<span>Ik</span></a>`;
-    tb.style.gridTemplateColumns = "repeat(4,minmax(0,1fr))"; }
+    tb.style.gridTemplateColumns = `repeat(${pre ? 4 : 5},minmax(0,1fr))`; }
   if (tb) { tb.hidden = !LV.user; $$("[data-nav]", tb).forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); }
 }
-function lvRender(html, key) { activeMap && activeMap.destroy(); activeMap = null; $("#view").innerHTML = html; liveNav(key); refreshChrome(); }
+function lvRender(html, key) { activeMap && activeMap.destroy(); activeMap = null; $("#view").innerHTML = html; liveNav(key); refreshChrome();
+  const host = $(".map-host"); if (host && TEAMS.length) { const dash = host.dataset.map === "dash"; activeMap = createMap(host, { selected: state.mapTeam, initial: dash ? "team" : "route", wheel: !dash, touchPan: !dash, onSelect: id => selectTeam(id, false), onStop: id => { showPlace(id); } }); } }
 let lvFirst = true;
 async function liveRoute() {
   const h = (location.hash || "#dashboard").slice(1).split(/[&=]/)[0] || "dashboard", prevScroll = lvFirst;
   if (!LV.user) { lvRender(viewLogin(), "login"); lvFocus(prevScroll); return; }
   if (!LV.loaded) { lvRender(`<div class="view"><p class="muted" role="status" style="padding:80px 0">Even laden…</p></div>`, ""); try { await lvLoad(); } catch (e) { lvRender(viewLvError(e), ""); return; } }
   if (!LV.me && h !== "regels" && h !== "route") { lvRender(LV.closed ? viewClosed() : LV.notAssigned ? viewNotAssigned() : viewNotRegistered(), "dashboard"); lvFocus(prevScroll); return; }
-  const V = { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"] };
-  const [fn, key] = V[h] || [started() ? viewStarted : viewPreStart, "dashboard"];
+  if (started() && !LC.loaded) { try { await lvLoadLive(); LC.loaded = true; } catch (e) { lvRender(viewLvError(e), ""); return; } }
+  const V = started()
+    ? { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"], stappen: [viewLiveSteps, "stappen"], leaderboard: [viewLiveRank, "leaderboard"], teams: [viewLiveRank, "leaderboard"], map: [viewMap, "map"], beheer: [viewLiveAdmin, "beheer"] }
+    : { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"] };
+  const [fn, key] = V[h] || [started() ? viewLiveHome : viewPreStart, "dashboard"];
   lvRender(fn(), key); scrollTo(0, 0); lvFocus(prevScroll);
-  document.title = `${({ route: "Route", regels: "Spelregels", profile: "Profiel", aanmelden: "Aanmelden" })[h] || "Home"} · Arrowline Stappenchallenge`;
+  document.title = `${({ route: "Route", regels: "Spelregels", profile: "Profiel", stappen: "Stappen doorgeven", leaderboard: "Ranglijst", map: "Kaart", beheer: "Beheer" })[h] || "Home"} · Arrowline Stappenchallenge`;
+  if (h === "beheer" && LC.queue) lvShots();
 }
 function lvFocus(first) { lvFirst = false; if (!first) focusTitle(); }
 
@@ -2001,10 +2019,135 @@ function viewLvProfile() {
     <article class="card"><h2>Uitloggen</h2><p class="muted" style="margin-bottom:16px">Je blijft normaal ingelogd. Op een gedeelde computer kun je hier uitloggen.</p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></article></div></div>`;
 }
 
+
+/* ═════════════ LIVE · tijdens de challenge (stappen doorgeven, stand, kaart, beheer) ═════════════ */
+const LC = { scores: [], people: [], prog: [], status: [], mine: [], admin: false, queue: null, warn: [], busy: false, msg: null, pick: null, flash: null };
+const ST_LABEL = { ok: "Goedgekeurd", pending: "In behandeling", rejected: "Afgekeurd", none: "Niet doorgegeven" };
+const dayNo = iso => daysBetween(LV.ch.start_date, iso) + 1;
+const isoOf = n => { const d = new Date(Date.parse(LV.ch.start_date + "T12:00:00Z") + (n - 1) * 86400000); return d.toISOString().slice(0, 10); };
+const lvDay = iso => cap1(fmtISO(iso, { weekday: "long", day: "numeric", month: "long" }));
+const lvDayShort = iso => fmtISO(iso, { weekday: "short", day: "numeric", month: "short" });
+const myDay = iso => LC.mine.find(s => s.day === iso);
+function liveDayNow() { return Math.max(1, Math.min(LV.ch.days, dayNo(todayISO()))); }
+async function lvLoadLive() {
+  const today = todayISO(), y = isoOf(Math.max(1, liveDayNow() - 1));
+  const r = await Promise.all([LV.sb.rpc("public_team_scores"), LV.sb.rpc("public_person_scores"), LV.sb.rpc("public_team_progress"), LV.sb.rpc("public_team_day_status", { p_day: y }),
+    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings")]);
+  const e = r.find(x => x.error); if (e) throw e.error;
+  [LC.scores, LC.people, LC.prog, LC.status, LC.mine] = r.slice(0, 5).map(x => x.data || []); LC.admin = r[5].data === true; LC.warn = r[6].data || [];
+  D = liveDayNow(); DONE = Math.max(0, Math.min(D - 1, dayNo(today) - 1));
+  TEAMS = LC.prog.map((p, i) => {
+    const sc = LC.scores.find(s => s.team_id === p.team_id) || {}, st = LC.status.find(s => s.team_id === p.team_id) || {}, km = kmOf(+p.avg_steps || 0);
+    return { id: p.team_id, name: p.name, charity: p.charity, color: TEAM_STYLE[i % 12][0], shape: TEAM_STYLE[i % 12][1], n: p.members,
+      members: Array.from({ length: p.members }, () => ({ status: [], steps: [] })), km, pos: positionAt(km), score: +sc.score || 0, avgPts: +sc.avg_points || 0, bonusDays: sc.bonus_days || 0,
+      pace: DONE ? km / DONE : 0, dayPts: [], arrive: DEST.map(d => d.cum === 0 ? 1 : null), dayScore: [], allIn: [], avgCum: [0],
+      okLast: st.qualified || 0, inLast: st.qualified || 0, pendLast: st.pending || 0, missLast: st.missing || 0 };
+  });
+  state.mapTeam = LV.me.team_id;
+}
+const lvMyTeam = () => TEAMS.find(t => t.id === LV.me.team_id) || TEAMS[0];
+const lvTeamRank = () => [...TEAMS].sort((a, b) => b.score - a.score || b.bonusDays - a.bonusDays || b.km - a.km).map((t, i) => ({ t, rank: i + 1 }));
+const chip = st => `<span class="lv-st ${st}">${ST_LABEL[st] || st}</span>`;
+
+function viewLiveHome() {
+  const t = lvMyTeam(), today = todayISO(), d = liveDayNow(), hr = +new Intl.DateTimeFormat("nl-NL", { hour: "numeric", timeZone: "Europe/Amsterdam" }).format(new Date());
+  const greet = hr < 12 ? "Goedemorgen" : hr < 18 ? "Goedemiddag" : "Goedenavond", flash = LC.flash; LC.flash = null;
+  const open = []; for (let n = Math.max(1, d - LV.ch.backfill_days); n <= d; n++) { const iso = isoOf(n), s = myDay(iso); if (!s || s.status === "rejected") open.push(iso); }
+  const y = d > 1 ? isoOf(d - 1) : null, ys = y && myDay(y);
+  const act = y && (!ys || ys.status === "rejected")
+    ? `<article class="card lv-act"><span class="eyebrow">Actie nodig</span><h2>Geef je stappen van gisteren door</h2><p class="muted">${esc(lvDay(y))}. Zonder screenshot krijg je 0 punten voor die dag.${ys && ys.reason ? ` Afgekeurd: ${esc(ys.reason)}.` : ""}</p><a class="btn" href="#stappen">Stappen doorgeven</a></article>`
+    : `<article class="card"><span class="eyebrow">Vandaag</span><h2>${open.includes(today) ? "Loop lekker!" : "Vandaag al doorgegeven"}</h2><p class="muted">${open.includes(today) ? "Geef vanavond je stappen van vandaag door, of morgen. Je kunt tot " + LV.ch.backfill_days + " dagen terug." : "Je screenshot van vandaag ligt bij de controle."}</p><a class="btn ghost" href="#stappen">Naar stappen doorgeven</a></article>`;
+  const last7 = []; for (let n = Math.max(1, d - 6); n <= d; n++) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; last7.push(`<div class="lv-day ${st}" title="${esc(lvDay(iso))} · ${ST_LABEL[st]}"><small>${esc(fmtISO(iso, { weekday: "short" }))}</small><b>${s && st === "ok" ? ptsFor(s.steps) : st === "pending" ? "…" : "–"}</b></div>`); }
+  const me = LC.people.find(p => p.participant_id === LV.me.id), rk = lvTeamRank(), mr = rk.find(r => r.t.id === t.id), li = legInfo(t.km);
+  return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">${esc(cap1(fmtISO(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })))} · dag ${d} van ${LV.ch.days}</p><h1>${greet}, ${esc(LV.me.name.split(" ")[0])}.</h1>
+    <p class="lede">Je loopt mee in ${esc(t.name)}${t.charity ? `, voor ${esc(t.charity)}` : ""}. ${mr ? `Jullie staan ${mr.rank}e van ${rk.length}, ${esc(whereText(t.km))}.` : ""}</p></div>
+    <div class="count"><b class="tn">${LV.ch.days - d}</b><span>${LV.ch.days - d === 1 ? "dag" : "dagen"} te gaan</span></div></header>
+  ${flash ? msgBox(flash) : ""}${LC.warn.length ? `<div class="lv-msg err" role="alert">Er is ${LC.warn.length === 1 ? "een screenshot" : LC.warn.length + " screenshots"} van je afgekeurd omdat hij bewerkt leek. Netjes je eigen stappen doorgeven, dan is er niks aan de hand.</div>` : ""}
+  <div class="cols2 block">${act}
+    <article class="card"><span class="eyebrow">Jouw stappen · laatste 7 dagen</span><div class="lv-days">${last7.join("")}</div><p class="small muted" style="margin-top:10px">Punten per goedgekeurde dag. “…” = in behandeling, “–” = niet doorgegeven.</p>
+      <div class="kv" style="margin-top:14px"><div><span class="eyebrow">Jouw punten</span><b>${me ? me.points : 0}</b></div><div><span class="eyebrow">Dagen 10.000+</span><b>${me ? me.days_hit : 0}</b></div></div></article></div>
+  <div class="cols2 block"><article class="card"><span class="eyebrow">${esc(t.name)} op de route</span><h2 style="margin-top:10px">${fmt1(t.km)} km <small class="muted" style="font-size:1rem">van ${fmt(ROUTE_KM)}</small></h2><p class="muted" style="margin:6px 0 14px">Volgende plaats: ${esc(li.next.name)}, nog ${fmt1(li.toGo)} km.</p>${strip(t.km, { you: false })}<p class="small" style="margin-top:12px"><a class="link" href="#map">Bekijk de kaart</a></p></article>
+    <article class="card"><span class="eyebrow">Stand${DONE ? ` na dag ${DONE}` : ""}</span>${rk.map(r => `<div class="mini-row${r.t.id === t.id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${esc(r.t.charity || "")}</small></span><span class="km">${DONE ? fmt1(r.t.score) + " pnt" : fmt1(r.t.km) + " km"}</span></div>`).join("")}${DONE ? "" : `<p class="small muted" style="margin-top:10px">De punten tellen na de eerste afgeronde dag.</p>`}<p class="small" style="margin-top:12px"><a class="link" href="#leaderboard">Volledige ranglijst</a></p></article></div></div>`;
+}
+
+function viewLiveSteps() {
+  const d = liveDayNow(), first = Math.max(1, d - LV.ch.backfill_days), flash = LC.flash; LC.flash = null;
+  const days = []; for (let n = d; n >= first; n--) days.push(isoOf(n));
+  const can = iso => { const s = myDay(iso); return !s || s.status !== "ok"; };
+  const pick = LC.pick && days.includes(LC.pick) && can(LC.pick) ? LC.pick : days.find(can);
+  const hist = []; for (let n = d; n >= 1; n--) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; hist.push(`<div class="lv-hrow"><span>${esc(lvDayShort(iso))}</span><span>${s ? fmt(s.steps) : "–"}</span>${chip(st)}<span class="km">${s && st === "ok" ? ptsFor(s.steps) + " pnt" : ""}</span>${s && s.reason && st === "rejected" ? `<small class="muted" style="grid-column:1/-1">${esc(s.reason)}</small>` : ""}</div>`); }
+  return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, upload hem en typ het aantal stappen over. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>
+  ${flash ? msgBox(flash) : ""}${LC.msg ? msgBox(LC.msg) : ""}
+  <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate>
+    ${pick ? `<span class="lab" id="lv-dayl" style="font-weight:600">Welke dag?</span><div class="lv-picks" role="radiogroup" aria-labelledby="lv-dayl">${days.map(iso => { const s = myDay(iso), st = s ? s.status : "none", ok = can(iso); return `<button type="button" class="lv-pick${iso === pick ? " on" : ""}" role="radio" aria-checked="${iso === pick}" data-lv="pickday" data-v="${iso}"${ok ? "" : " disabled"}><b>${esc(lvDayShort(iso))}</b>${chip(st)}</button>`; }).join("")}</div>
+    <label for="lv-shot" style="margin-top:12px">Screenshot van je stappenteller</label><input id="lv-shot" name="shot" type="file" accept="image/*" required>
+    <label for="lv-steps">Aantal stappen op de screenshot</label><input id="lv-steps" name="steps" type="text" inputmode="numeric" autocomplete="off" placeholder="bijvoorbeeld 12345" required>
+    <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen stappenteller, van deze dag.</span></label>
+    <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
+    <p class="small muted">Een beheerder controleert je screenshot. Daarna tellen je punten mee.</p>`
+    : `<h2>Alles doorgegeven</h2><p class="muted">Voor de dagen die nog open staan is alles al goedgekeurd. Kom vanavond terug voor vandaag.</p>`}</form>
+    <article class="card"><span class="eyebrow">Jouw dagen</span><div class="lv-hist">${hist.join("")}</div></article></div></div>`;
+}
+
+function viewLiveRank() {
+  const rk = lvTeamRank();
+  return `<div class="view"><header class="head"><div><p class="kicker">${DONE ? `Stand na dag ${DONE}` : "Nog geen afgeronde dag"}</p><h1>Ranglijst</h1><p class="lede">Alleen goedgekeurde stappen tellen. De punten van een dag tellen mee zodra die dag voorbij is.</p></div></header>
+  <div class="cols2 block"><article class="card"><h2>Teams</h2>${rk.map(r => `<div class="mini-row${r.t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.t.n} deelnemers · ${fmt1(r.t.km)} km · ${r.t.bonusDays} bonusdagen</small></span><span class="km">${fmt1(r.t.score)} pnt</span></div>`).join("")}</article>
+    <article class="card"><h2>Individueel</h2>${LC.people.length ? LC.people.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${t ? mark(t, 24) : ""}<span class="nm">${esc(p.name)}<small class="muted" style="display:block;font-weight:400">${p.days_hit} van ${p.days_total} dagen 10.000+</small></span><span class="km">${p.points} pnt</span></div>`; }).join("") : `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`}</article></div></div>`;
+}
+
+const REJECT_REASONS = ["Datum niet zichtbaar op de screenshot", "Aantal stappen niet leesbaar", "Geen screenshot van een stappenteller", "Ingevuld aantal klopt niet met de screenshot", "Bewerkt of met AI gemaakt"];
+function viewLiveAdmin() {
+  if (!LC.admin) return `<div class="view"><header class="head"><div><h1>Geen toegang</h1><p class="lede">Deze pagina is alleen voor beheerders.</p></div></header></div>`;
+  const q = LC.queue;
+  if (!q) { setTimeout(lvLoadQueue, 0); return `<div class="view"><header class="head"><div><p class="kicker">Beheer</p><h1>Wachtrij</h1></div></header><p class="muted" role="status">Even laden…</p></div>`; }
+  const rows = q.map((r, i) => { const t = TEAMS.find(x => x.id === r.team_id);
+    return `<article class="card lv-q" data-q="${i}"><div class="lv-qimg"><a data-shot="${esc(r.screenshot_path || "")}" target="_blank" rel="noopener"><img alt="Screenshot van ${esc(r.name)}, ${esc(lvDayShort(r.day))}"></a></div>
+      <div class="lv-qbody"><p class="eyebrow">${t ? esc(t.name) : ""} · ${esc(lvDay(r.day))}${r.fraud_rejections ? ` · <b style="color:var(--line)">${r.fraud_rejections}× eerder bewerkt</b>` : ""}</p><h2>${esc(r.name)}</h2>
+        <label for="q-st-${i}">Stappen</label><input id="q-st-${i}" class="lv-qsteps" type="text" inputmode="numeric" value="${r.steps}">
+        <div class="lv-qact"><button class="btn" type="button" data-lv="qok" data-v="${i}">Goedkeuren</button>
+          <label class="sr-only" for="q-rs-${i}">Reden van afkeuren</label><select id="q-rs-${i}" class="lv-qreason">${REJECT_REASONS.map(x => `<option>${esc(x)}</option>`).join("")}</select><button class="btn ghost" type="button" data-lv="qno" data-v="${i}">Afkeuren</button></div></div></article>`; }).join("");
+  const flash = LC.flash; LC.flash = null;
+  return `<div class="view"><header class="head"><div><p class="kicker">Beheer · ${q.length} in de wachtrij</p><h1>Wachtrij</h1><p class="lede">Vergelijk de screenshot met het ingevulde aantal. Pas het aan als het niet klopt, en keur goed of af.</p></div></header>${flash ? msgBox(flash) : ""}
+  ${q.length ? `<div class="lv-queue">${rows}</div>` : `<article class="card"><h2>Niks te doen</h2><p class="muted">Alle inzendingen zijn beoordeeld.</p></article>`}
+  <p style="margin-top:16px"><button class="btn ghost" type="button" data-lv="qreload">Vernieuwen</button></p></div>`;
+}
+async function lvLoadQueue() {
+  const { data, error } = await LV.sb.rpc("admin_queue"); LC.queue = error ? [] : data || []; if (error) LC.flash = { kind: "err", text: lvErr(error) };
+  if ((location.hash || "").startsWith("#beheer")) { liveRoute(); lvShots(); }
+}
+async function lvShots() {
+  for (const a of $$("[data-shot]")) { const p = a.dataset.shot; if (!p) continue;
+    const { data } = await LV.sb.storage.from("screenshots").createSignedUrl(p, 900); if (data && data.signedUrl) { a.href = data.signedUrl; const img = a.querySelector("img"); if (img) img.src = data.signedUrl; } }
+}
+async function lvSubmitSteps(f) {
+  const file = f.elements.namedItem("shot").files[0], steps = +String(f.elements.namedItem("steps").value).replace(/\D/g, ""), echt = f.elements.namedItem("echt").checked;
+  const day = (LC.pick && $(`[data-lv=pickday][data-v="${LC.pick}"]`) ? LC.pick : ($(".lv-pick.on") || {}).dataset?.v);
+  LC.msg = null;
+  if (!day) LC.msg = { kind: "err", text: "Kies een dag." };
+  else if (!file) LC.msg = { kind: "err", text: "Kies een screenshot." };
+  else if (!/^image\//.test(file.type)) LC.msg = { kind: "err", text: "Dit is geen afbeelding. Upload een screenshot (PNG of JPG)." };
+  else if (file.size > 12 * 1024 * 1024) LC.msg = { kind: "err", text: "Dit bestand is te groot (max. 12 MB)." };
+  else if (!steps) LC.msg = { kind: "err", text: "Vul het aantal stappen in dat op de screenshot staat." };
+  else if (!echt) LC.msg = { kind: "err", text: "Bevestig dat het een onbewerkte screenshot van je eigen stappenteller is." };
+  if (LC.msg) { liveRoute(); return; }
+  LC.busy = true; LC.pick = day; liveRoute();
+  try {
+    const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "png";
+    const path = `${LV.me.id}/${day}-${Date.now()}.${ext}`;
+    const up = await LV.sb.storage.from("screenshots").upload(path, file, { contentType: file.type, upsert: false }); if (up.error) throw up.error;
+    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: steps, p_path: path }); if (error) throw error;
+    const m = await LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"); if (!m.error) LC.mine = m.data || LC.mine;
+    LC.flash = { kind: "ok", text: `Doorgegeven: ${fmt(steps)} stappen voor ${lvDayShort(day)}. Een beheerder kijkt er zo snel mogelijk naar.` }; LC.pick = null; LC.queue = null;
+  } catch (e) { LC.msg = { kind: "err", text: lvErr(e) }; }
+  LC.busy = false; liveRoute();
+}
+
 /* ───── acties ───── */
 document.addEventListener("submit", async e => {
   const f = e.target.closest("[data-lv-form]"); if (!f || !LIVE) return; e.preventDefault();
   const kind = f.dataset.lvForm;
+  if (kind === "steps") { await lvSubmitSteps(f); return; }
   if (kind === "email") {
     const email = f.elements.namedItem("email").value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { LV.login.msg = { kind: "err", text: "Vul een geldig e-mailadres in." }; LV.login.email = email; liveRoute(); return; }
@@ -2044,8 +2187,15 @@ document.addEventListener("click", async e => {
     case "pickteam": LV.su.team = +v; const n = $("#lv-name"); if (n) LV.su.name = n.value; liveRoute(); break;
     case "resend": LV.login.step = "email"; liveRoute(); setTimeout(() => { const f = $("[data-lv-form=email]"); f && f.requestSubmit(); }, 10); break;
     case "otheremail": LV.login = { step: "email", email: "", busy: false, msg: null }; liveRoute(); break;
-    case "logout": await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; location.hash = "#dashboard"; liveRoute(); break;
-    case "retry": LV.loaded = false; liveRoute(); break;
+    case "logout": await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break;
+    case "retry": LV.loaded = false; LC.loaded = false; liveRoute(); break;
+    case "pickday": LC.pick = v; LC.msg = null; liveRoute(); break;
+    case "qreload": LC.queue = null; liveRoute(); break;
+    case "qok": case "qno": { const r = LC.queue[+v], card = b.closest(".lv-q"), steps = +String(card.querySelector(".lv-qsteps").value).replace(/\D/g, ""), why = card.querySelector(".lv-qreason").value;
+      b.disabled = true;
+      const { error } = b.dataset.lv === "qok" ? await LV.sb.rpc("admin_approve", { p_participant: r.participant_id, p_day: r.day, p_steps: steps }) : await LV.sb.rpc("admin_reject", { p_participant: r.participant_id, p_day: r.day, p_reason: why });
+      LC.flash = error ? { kind: "err", text: lvErr(error) } : { kind: "ok", text: `${b.dataset.lv === "qok" ? "Goedgekeurd" : "Afgekeurd"}: ${r.name}, ${lvDayShort(r.day)}.` };
+      LC.queue = null; LC.loaded = false; await lvLoadLive().catch(() => {}); LC.loaded = true; liveRoute(); break; }
     case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} liveRoute(); break;
   }
 });
