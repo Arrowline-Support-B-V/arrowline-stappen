@@ -1851,7 +1851,7 @@ const started = () => LV.ch && todayISO() >= LV.ch.start_date;
 function lvErr(e) {
   const t = (e && (e.message || e.msg || e.error_description)) || String(e);
   if (/Failed to fetch|NetworkError|Load failed|network/i.test(t)) return "Geen verbinding. Controleer je internet en probeer het opnieuw.";
-  if (/not allowed|otp_disabled|signups? not allowed|user not found/i.test(t)) return "Dit e-mailadres is (nog) niet uitgenodigd. Gebruik je werkadres, of vraag de organisatie om een uitnodiging.";
+  if (/Niet aangemeld|not allowed|otp_disabled|signups? not allowed|user not found/i.test(t)) return "We vinden geen aanmelding met dit e-mailadres. Meld je eerst aan via het aanmeldformulier, met precies dit adres.";
   if (/expired|invalid|incorrect/i.test(t)) return "Deze code klopt niet of is verlopen. Controleer hem, of vraag een nieuwe code aan.";
   if (/rate|too many|security purposes|seconds/i.test(t)) return "Even wachten: je hebt net al een code aangevraagd. Probeer het over een minuut opnieuw.";
   if (/gesloten/i.test(t)) return "Inschrijven is gesloten: de challenge is gestart.";
@@ -1982,7 +1982,7 @@ document.addEventListener("submit", async e => {
     const email = f.elements.namedItem("email").value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { LV.login.msg = { kind: "err", text: "Vul een geldig e-mailadres in." }; LV.login.email = email; liveRoute(); return; }
     LV.login = { ...LV.login, email, busy: true, msg: null }; liveRoute();
-    const { error } = await LV.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    const { error } = await LV.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
     LV.login.busy = false;
     if (error) LV.login.msg = { kind: "err", text: lvErr(error) }; else { LV.login.step = "code"; LV.login.msg = { kind: "ok", text: "Code verstuurd. Hij is een tijdje geldig." }; }
     liveRoute(); setTimeout(() => { const i = $(LV.login.step === "code" ? "#lv-code" : "#lv-email"); i && i.focus(); }, 30);
