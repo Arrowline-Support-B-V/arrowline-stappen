@@ -1860,15 +1860,17 @@ function lvErr(e) {
 }
 
 async function lvLoad() {
-  const [c, tm, me] = await Promise.all([LV.sb.from("challenge").select("*").limit(1), LV.sb.rpc("public_teams"), LV.sb.from("participants").select("*").limit(1)]);
-  const e = c.error || tm.error || me.error; if (e) throw e;
+  const [c, tm, me] = await Promise.all([LV.sb.from("challenge").select("*").limit(1), LV.sb.rpc("public_teams"), LV.sb.rpc("claim_registration")]);   // koppel het account aan de aanmelding (de organisatie deelt in)
+  const msg = me.error ? (me.error.message || "") : ""; LV.notReg = /Niet aangemeld/i.test(msg); LV.notAssigned = /Nog niet ingedeeld/i.test(msg); LV.closed = /gesloten/i.test(msg);
+  const e = c.error || tm.error || (me.error && !LV.notReg && !LV.notAssigned && !LV.closed ? me.error : null); if (e) throw e;
   if (!c.data || !c.data.length) throw new Error("Challenge-instellingen ontbreken in de database");
-  LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = (me.data || [])[0] || null; LV.loaded = true;
+  LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = me.error ? null : (Array.isArray(me.data) ? me.data[0] : me.data) || null; LV.loaded = true;
   N_TEAMS = Math.max(2, LV.teams.length); setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
   try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
 async function startLive() {
   document.documentElement.classList.add("live");
+  if (CONF.environment === "test") document.body.insertAdjacentHTML("afterbegin", `<div role="note" style="position:relative;z-index:60;background:#28302D;color:#FFF4ED;text-align:center;font-size:.8125rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))"><b style="color:#F23F3F">Testomgeving</b> · niet de echte challenge, gegevens worden na de test gewist</div>`);
   $("#foot").innerHTML = `<p><b>Arrowline Stappenchallenge</b> · januari 2027 · Start 2027 goed, loop samen, loop voor een goed doel.</p>`;
   const miss = SETUP_MISSING();
   if (miss.length) {                                                       // nooit stilletjes de demo tonen: zeg precies wat er ontbreekt
@@ -1901,8 +1903,8 @@ async function liveRoute() {
   const h = (location.hash || "#dashboard").slice(1).split(/[&=]/)[0] || "dashboard", prevScroll = lvFirst;
   if (!LV.user) { lvRender(viewLogin(), "login"); lvFocus(prevScroll); return; }
   if (!LV.loaded) { lvRender(`<div class="view"><p class="muted" role="status" style="padding:80px 0">Even laden…</p></div>`, ""); try { await lvLoad(); } catch (e) { lvRender(viewLvError(e), ""); return; } }
-  if (!LV.me && h !== "regels" && h !== "route") { lvRender(started() ? viewClosed() : viewSignup(), "dashboard"); lvFocus(prevScroll); return; }
-  const V = { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"], aanmelden: [started() ? viewClosed : viewSignup, "dashboard"] };
+  if (!LV.me && h !== "regels" && h !== "route") { lvRender(LV.closed ? viewClosed() : LV.notAssigned ? viewNotAssigned() : viewNotRegistered(), "dashboard"); lvFocus(prevScroll); return; }
+  const V = { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"] };
   const [fn, key] = V[h] || [started() ? viewStarted : viewPreStart, "dashboard"];
   lvRender(fn(), key); scrollTo(0, 0); lvFocus(prevScroll);
   document.title = `${({ route: "Route", regels: "Spelregels", profile: "Profiel", aanmelden: "Aanmelden" })[h] || "Home"} · Arrowline Stappenchallenge`;
@@ -1935,11 +1937,19 @@ function viewPreStart() {
     <div class="count"><b class="tn">${Math.max(0, d)}</b><span>${d === 1 ? "dag" : "dagen"} tot de start</span></div></header>
   ${flash ? msgBox(flash) : ""}
   <div class="cols2 block"><article class="card"><span class="eyebrow">Jouw team</span>${my ? `<h2 style="display:flex;gap:12px;align-items:center;margin-top:10px">${mark(my, 36)} ${esc(my.name)}</h2><p class="muted" style="margin:6px 0 14px">${esc(my.charity || "Goed doel volgt")} · ${my.members} ${my.members === 1 ? "deelnemer" : "deelnemers"}</p>` : ""}
-      <p class="small muted">Tot de start kun je nog van team wisselen. <a class="link" href="#aanmelden">Team wijzigen</a></p></article>
+      <p class="small muted">De organisatie heeft je in dit team ingedeeld.</p></article>
     <article class="card"><span class="eyebrow">Zo werkt het</span><ul class="facts" style="margin-top:12px"><li>Loop elke dag minimaal ${fmt(LV.ch.min_steps)} stappen.</li><li>Maak ’s avonds een screenshot van je stappenteller en upload hem in de app.</li><li>Haalt iedereen in je team ${fmt(LV.ch.min_steps)}+, dan krijgt het team +${LV.ch.team_bonus} bonuspunten.</li></ul><p class="small" style="margin-top:12px"><a class="link" href="#regels">Alle spelregels</a></p></article></div>
   <div class="cols2 block">${install}<article class="card"><span class="eyebrow">De ronde</span><h2 style="margin-top:10px">${esc(ROUTE_INFO.name)}</h2><p class="muted" style="margin:6px 0 14px">${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies. Alle teams starten in Beverwijk.</p>${strip(0, { you: false })}<p class="small" style="margin-top:10px"><a class="link" href="#route">Bekijk de route en de weetjes</a></p></article></div>
-  <article class="card block"><span class="eyebrow">Teams · ${T.reduce((a, t) => a + t.members, 0)} aanmeldingen</span>${T.map((t, i) => `<div class="mini-row${t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${i + 1}</span>${mark(t, 28)}<span class="nm">${esc(t.name)}<small class="muted" style="display:block;font-weight:400">${esc(t.charity || "Goed doel volgt")}</small></span><span class="km">${t.members}</span></div>`).join("")}</article></div>`;
+  <article class="card block"><span class="eyebrow">Teams · ${T.reduce((a, t) => a + t.members, 0)} deelnemers in de app</span>${T.map((t, i) => `<div class="mini-row${t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${i + 1}</span>${mark(t, 28)}<span class="nm">${esc(t.name)}<small class="muted" style="display:block;font-weight:400">${esc(t.charity || "Goed doel volgt")}</small></span><span class="km">${t.members}</span></div>`).join("")}</article></div>`;
 }
+const FORM_URL = CONF.registrationUrl || "./";
+function viewNotRegistered() { return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Bijna</p><h1>Meld je eerst aan</h1><p class="lede">We vinden geen aanmelding bij <b>${esc(LV.user.email)}</b>. Meld je aan via het formulier, met precies dit e-mailadres.</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(FORM_URL)}">Naar het aanmeldformulier</a><button class="btn ghost" type="button" data-lv="retry">Opnieuw proberen</button></p><p class="small muted" style="margin-top:14px">Ander e-mailadres gebruikt? <button class="link small" type="button" data-lv="logout">Uitloggen</button> en log in met het adres van je aanmelding.</p></div></div>`; }
+function viewNotAssigned() { const d = daysBetween(todayISO(), LV.ch.start_date);
+  return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">Je bent aangemeld</p><h1>Bijna zover.</h1><p class="lede">De organisatie deelt de teams in. Zodra jouw team bekend is, zie je het hier, met het goede doel waarvoor jullie lopen.</p></div>
+    <div class="count"><b class="tn">${Math.max(0, d)}</b><span>${d === 1 ? "dag" : "dagen"} tot de start</span></div></header>
+  <div class="cols2 block"><article class="card"><span class="eyebrow">Alvast</span><ul class="facts" style="margin-top:12px"><li>Loop elke dag minimaal ${fmt(LV.ch.min_steps)} stappen.</li><li>Geef ’s avonds je stappen door met een screenshot van je stappenteller.</li><li>Haalt iedereen in je team ${fmt(LV.ch.min_steps)}+, dan krijgt het team bonuspunten.</li></ul><p class="small" style="margin-top:12px"><a class="link" href="#regels">Alle spelregels</a> · <a class="link" href="#route">De route</a></p></article>
+    <article class="card"><span class="eyebrow">Al ingedeeld?</span><p style="margin:12px 0 16px">Heb je bericht gekregen dat de teams bekend zijn? Kijk dan hier opnieuw.</p><button class="btn" type="button" data-lv="retry">Opnieuw kijken</button></article></div></div>`; }
 function viewStarted() { return `<div class="view"><header class="head"><div><p class="kicker">De challenge is begonnen</p><h1>Hij loopt!</h1><p class="lede">Stappen doorgeven, de stand en de kaart komen in de volgende versie van de app.</p></div></header></div>`; }
 function viewClosed() { return `<div class="view"><header class="head"><div><p class="kicker">Aanmelden</p><h1>Inschrijven is gesloten</h1><p class="lede">De challenge is al gestart. Wil je toch meedoen? Neem contact op met de organisatie.</p></div></header><p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></p></div>`; }
 function viewLvError(e) { return `<div class="view"><header class="head"><div><p class="kicker">Oeps</p><h1>Laden lukte niet</h1><p class="lede">${esc(lvErr(e))}</p></div></header><p style="display:flex;gap:10px"><button class="btn" type="button" data-lv="retry">Opnieuw proberen</button><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></p></div>`; }
@@ -1958,7 +1968,7 @@ function viewLvProfile() {
       <div class="chrow on"><span><b class="sb">Team</b></span><span style="display:inline-flex;gap:8px;align-items:center">${my ? mark(my, 20) + " " + esc(my.name) : "–"}</span></div>
       <div class="chrow on"><span><b class="sb">Goed doel</b></span><span>${esc((my && my.charity) || "Goed doel volgt")}</span></div>
       <div class="chrow on"><span><b class="sb">Start</b></span><span>${fmtISO(LV.ch.start_date, { weekday: "long", day: "numeric", month: "long" })}</span></div>
-      <p class="small" style="margin-top:14px">${started() ? "Je teamkeuze staat vast." : `<a class="link" href="#aanmelden">Naam of team wijzigen</a> (kan tot de start)`}</p></article>
+      <p class="small" style="margin-top:14px">De organisatie heeft je ingedeeld.</p></article>
     <article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één. Hij verschijnt in je team, op de ranglijst en op de kaart.</p><div class="picker">${AVATARS.map((_, i) => `<button type="button" data-lv="avatar" data-v="${i}" aria-pressed="${state.avatar === i}" aria-label="Avatar ${i + 1}">${av(i, 56)}</button>`).join("")}</div></article></div>
   <div class="cols2 block"><article class="card"><h2>Privacy</h2><div class="stack" style="max-width:52ch"><p>Arrowline gebruikt <b class="sb">alleen de screenshot die je zelf uploadt</b> om je dagelijkse stappen te controleren.</p><p>Je e-mailadres is alleen zichtbaar voor jou en de beheerders.</p></div></article>
     <article class="card"><h2>Uitloggen</h2><p class="muted" style="margin-bottom:16px">Je blijft normaal ingelogd. Op een gedeelde computer kun je hier uitloggen.</p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></article></div></div>`;

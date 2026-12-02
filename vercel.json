@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "echo 'Geen installatie nodig: statische PWA'",
-  "buildCommand": "echo 'Geen build nodig: statische PWA'",
+  "buildCommand": "node scripts/write-config.mjs",
   "outputDirectory": "public",
   "cleanUrls": false,
   "headers": [

@@ -100,6 +100,7 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
 <script>
 (() => {
   const C = window.ARROWLINE_CONFIG || {}, $ = s => document.querySelector(s);
+  if (C.environment === "test") document.body.insertAdjacentHTML("afterbegin", `<div role="note" style="background:#28302D;color:#FFF4ED;text-align:center;font-size:.8125rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))"><b style="color:#F23F3F">Testomgeving</b> · niet de echte challenge, aanmeldingen worden na de test gewist</div>`);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const show = t => { $("#msg").innerHTML = t ? `<div class="msg">${esc(t)}</div>` : ""; };
   if (!C.supabaseUrl || !C.supabaseAnonKey) { show("Het formulier is nog niet gekoppeld: vul supabaseUrl en supabaseAnonKey in config.js in."); $("#go").disabled = true; return; }
