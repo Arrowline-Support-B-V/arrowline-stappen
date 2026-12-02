@@ -12,5 +12,10 @@ try { const p = JSON.parse(Buffer.from(key.split('.')[1].replace(/-/g, '+').repl
   if (p.role === 'service_role') { console.error('[config] STOP: dit is de service_role key. Gebruik de anon public key. De deploy is afgebroken.'); process.exit(1); } } catch { /* nieuw sleutelformaat: geen JWT */ }
 if (/^sb_secret_/.test(key)) { console.error('[config] STOP: dit is een geheime sleutel (sb_secret_…). Gebruik de publieke sleutel. De deploy is afgebroken.'); process.exit(1); }
 const cfg = { supabaseUrl: url, supabaseAnonKey: key, mapboxToken: env.ARROWLINE_MAPBOX_TOKEN || '', registrationUrl: env.ARROWLINE_REGISTRATION_URL || './', environment: env.VERCEL_ENV === 'production' ? 'production' : 'test' };
+// Testomgeving: inloggen zonder e-mail met gedeelde testaccounts. NOOIT in productie.
+if (env.VERCEL_ENV !== 'production' && env.ARROWLINE_TEST_PASSWORD) {
+  cfg.testPassword = env.ARROWLINE_TEST_PASSWORD;
+  cfg.testUsers = (env.ARROWLINE_TEST_USERS || '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const [email, name] = x.split('='); return { email, name: name || email }; });
+}
 fs.writeFileSync('public/config.js', `/* Automatisch gemaakt bij de deploy (${where}). Niet met de hand aanpassen op Vercel. */\nwindow.ARROWLINE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`);
 console.log(`[config] public/config.js geschreven voor ${where} → ${url}`);

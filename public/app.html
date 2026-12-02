@@ -799,6 +799,7 @@ html.live .demo-scale{display:none}
 .lv-queue{display:grid;gap:16px}.lv-q{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}.lv-qimg img{width:100%;border-radius:12px;background:#F1ECEA;min-height:200px;object-fit:contain}.lv-qbody h2{margin:4px 0 12px}.lv-qbody input{font:inherit;font-size:1.1rem;padding:10px 14px;border-radius:12px;border:1.5px solid #BBB8B5;width:160px;display:block;margin:6px 0 14px}.lv-qact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lv-qact select{font:inherit;padding:10px;border-radius:12px;border:1.5px solid #BBB8B5;background:#fff;max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){.lv-q{grid-template-columns:1fr}.lv-hrow{grid-template-columns:minmax(0,1fr) auto auto}.lv-hrow .km{display:none}}
+.lv-quick{margin:0 0 22px;padding:14px;border-radius:16px;background:#28302D;color:#FFF4ED}.lv-quick .eyebrow{color:#F23F3F;margin:0 0 10px}.lv-quick-list{display:flex;flex-wrap:wrap;gap:8px}.lv-quick .btn.ghost{color:#FFF4ED;box-shadow:inset 0 0 0 1.5px #FFF4ED;padding:9px 16px;font-size:.9375rem}
 </style>
 </head>
 <body>
@@ -1962,7 +1963,9 @@ function viewLogin() {
   const email = `<form class="lv-form" data-lv-form="email" novalidate><label for="lv-email">Je werkmailadres</label><input id="lv-email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(L.email)}" placeholder="naam@arrowline.nl"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Stuur mij een code"}</button></form>`;
   const code = `<form class="lv-form" data-lv-form="code" novalidate><label for="lv-code">Code uit de e-mail</label><p class="small muted" style="margin:0 0 10px">Gestuurd naar <b>${esc(L.email)}</b>. Kijk ook even in je ongewenste e-mail.</p><input id="lv-code" name="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Controleren…" : "Inloggen"}</button>
     <p class="small" style="margin-top:16px"><button type="button" class="link small" data-lv="resend">Nieuwe code sturen</button> · <button type="button" class="link small" data-lv="otheremail">Ander e-mailadres</button></p></form>`;
-  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">${L.step === "email" ? "Vul je werkmailadres in. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Open de e-mail en klik op de knop of link, in deze browser. Staat er een code in? Typ die dan hieronder. Het kan een minuutje duren voordat de e-mail binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
+  const quick = CONF.environment === "test" && CONF.testPassword && (CONF.testUsers || []).length
+    ? `<div class="lv-quick"><p class="eyebrow">Testomgeving · inloggen zonder e-mail</p><div class="lv-quick-list">${CONF.testUsers.map(u => `<button type="button" class="btn ghost" data-lv="testlogin" data-v="${esc(u.email)}">${esc(u.name)}</button>`).join("")}</div></div>` : "";
+  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1>${quick}<p class="lede">${L.step === "email" ? "Vul je werkmailadres in. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Open de e-mail en klik op de knop of link, in deze browser. Staat er een code in? Typ die dan hieronder. Het kan een minuutje duren voordat de e-mail binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
 }
 function viewSignup() {
   const T = liveTeams(), S = LV.su, sel = S.team != null ? S.team : LV.me ? LV.me.team_id : null, nm = S.name != null ? S.name : LV.me ? LV.me.name : nameFromEmail(LV.user.email);
@@ -2189,6 +2192,10 @@ document.addEventListener("click", async e => {
     case "otheremail": LV.login = { step: "email", email: "", busy: false, msg: null }; liveRoute(); break;
     case "logout": await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break;
     case "retry": LV.loaded = false; LC.loaded = false; liveRoute(); break;
+    case "testlogin": { if (CONF.environment !== "test" || !CONF.testPassword) break; b.disabled = true;
+      const { data, error } = await LV.sb.auth.signInWithPassword({ email: v, password: CONF.testPassword });
+      if (error) { LV.login.msg = { kind: "err", text: lvErr(error) }; liveRoute(); break; }
+      LV.user = data.user; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break; }
     case "pickday": LC.pick = v; LC.msg = null; liveRoute(); break;
     case "qreload": LC.queue = null; liveRoute(); break;
     case "qok": case "qno": { const r = LC.queue[+v], card = b.closest(".lv-q"), steps = +String(card.querySelector(".lv-qsteps").value).replace(/\D/g, ""), why = card.querySelector(".lv-qreason").value;
