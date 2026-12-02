@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 const env = process.env, url = env.ARROWLINE_SUPABASE_URL, key = env.ARROWLINE_SUPABASE_ANON_KEY;
 const where = env.VERCEL_ENV ? `${env.VERCEL_ENV}${env.VERCEL_GIT_COMMIT_REF ? ' · branch ' + env.VERCEL_GIT_COMMIT_REF : ''}` : 'lokaal';
+// De ontwikkelpagina (demo zonder inloggen) hoort nooit in productie
+if (env.VERCEL_ENV === 'production' && fs.existsSync('public/demo.html')) { fs.rmSync('public/demo.html'); console.log('[config] productie: public/demo.html verwijderd'); }
 if (!url && !key) { console.log(`[config] Geen ARROWLINE_* variabelen (${where}): public/config.js blijft zoals hij is.`); process.exit(0); }
 if (!url || !key) { console.error('[config] Vul zowel ARROWLINE_SUPABASE_URL als ARROWLINE_SUPABASE_ANON_KEY in.'); process.exit(1); }
 try { const p = JSON.parse(Buffer.from(key.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString());
