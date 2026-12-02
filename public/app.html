@@ -1917,7 +1917,7 @@ function viewLogin() {
   const email = `<form class="lv-form" data-lv-form="email" novalidate><label for="lv-email">Je werkmailadres</label><input id="lv-email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(L.email)}" placeholder="naam@arrowline.nl"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Stuur mij een code"}</button></form>`;
   const code = `<form class="lv-form" data-lv-form="code" novalidate><label for="lv-code">Code uit de e-mail</label><p class="small muted" style="margin:0 0 10px">Gestuurd naar <b>${esc(L.email)}</b>. Kijk ook even in je ongewenste e-mail.</p><input id="lv-code" name="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Controleren…" : "Inloggen"}</button>
     <p class="small" style="margin-top:16px"><button type="button" class="link small" data-lv="resend">Nieuwe code sturen</button> · <button type="button" class="link small" data-lv="otheremail">Ander e-mailadres</button></p></form>`;
-  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">${L.step === "email" ? "Vul je werkmailadres in. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Typ de code uit de e-mail. Het kan een minuutje duren voordat hij binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
+  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">${L.step === "email" ? "Vul je werkmailadres in. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Open de e-mail en klik op de knop of link, in deze browser. Staat er een code in? Typ die dan hieronder. Het kan een minuutje duren voordat de e-mail binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
 }
 function viewSignup() {
   const T = liveTeams(), S = LV.su, sel = S.team != null ? S.team : LV.me ? LV.me.team_id : null, nm = S.name != null ? S.name : LV.me ? LV.me.name : nameFromEmail(LV.user.email);
@@ -1984,7 +1984,7 @@ document.addEventListener("submit", async e => {
     LV.login = { ...LV.login, email, busy: true, msg: null }; liveRoute();
     const { error } = await LV.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
     LV.login.busy = false;
-    if (error) LV.login.msg = { kind: "err", text: lvErr(error) }; else { LV.login.step = "code"; LV.login.msg = { kind: "ok", text: "Code verstuurd. Hij is een tijdje geldig." }; }
+    if (error) LV.login.msg = { kind: "err", text: lvErr(error) }; else { LV.login.step = "code"; LV.login.msg = { kind: "ok", text: "E-mail verstuurd. De link of code is een tijdje geldig." }; }
     liveRoute(); setTimeout(() => { const i = $(LV.login.step === "code" ? "#lv-code" : "#lv-email"); i && i.focus(); }, 30);
   }
   if (kind === "code") {
