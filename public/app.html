@@ -804,6 +804,10 @@ html.live .demo-scale{display:none}
 .lv-ocr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:14px;background:#FFF8F4;margin:2px 0 6px}.lv-ocr img{width:72px;height:96px;object-fit:cover;object-position:top;border-radius:10px;background:#F1ECEA}.lv-ocr p{margin:0;font-size:.9375rem;line-height:1.45}.lv-filled{border-color:#2f7a45!important;box-shadow:0 0 0 3px rgba(47,122,69,.14)!important}.lv-spin{display:inline-block;width:14px;height:14px;border:2px solid #E4DEDC;border-top-color:#BF2E3F;border-radius:50%;vertical-align:-2px;animation:lvspin .8s linear infinite}@keyframes lvspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.lv-spin{animation:none}}
 .lv-read{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1.5px solid #E4DEDC;background:#FBF9F8}.lv-read b{font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lv-read small{color:#5d6461;font-size:.875rem;line-height:1.4}.lv-read.ok{border-color:#2f7a45;background:#F3F9F4}.lv-read.none{border-color:#E8B4B4;background:#FFF7F7}.lv-read.none b{font-size:1.15rem;color:#7a1d28}.lv-read.busy b{color:#8A8F8C}.lv-need{border-color:#BF2E3F!important;box-shadow:0 0 0 3px rgba(191,46,63,.15)}
 .lv-date{display:block;margin-top:4px}.lv-date:empty{display:none}.lv-date.ok{color:#1f4d2c!important}.lv-date.warn{color:#6b4b00!important}.lv-date.bad{color:#7a1d28!important}.lv-date .link{margin-left:4px}.lv-qnote{margin:-6px 0 12px;font-size:.875rem;color:#5d6461;background:#F6F2F0;padding:8px 10px;border-radius:10px}.lv-qnote.bad{background:#FDE7E7;color:#7a1d28}
+.strip{container-type:inline-size}.strip.bare{height:24px}
+.tick.mid span{display:none}
+@container (min-width:440px){.tick.mid span{display:block}}
+.tick.mid{width:9px;height:9px;margin-left:-4.5px;top:-2.5px}
 </style>
 </head>
 <body>
@@ -1161,12 +1165,12 @@ function ribs(v, { target = CFG.min, cap = CFG.cap, n = 20, size = "", labels = 
   return `<div class="ribwrap ${size}" role="img" aria-label="${fmt(v)} stappen, dagminimum ${fmt(target)}"><div class="ribs">${h}</div>${labels ? `<div class="rl"><span style="left:5px">0</span><span class="tg" style="left:${tp}%">${fmt(target)}</span><span style="right:5px">${fmt(cap)}</span></div>` : ""}</div>`;
 }
 function strip(km, { labels = true, you = true } = {}) {
-  const pct = x => (x / ROUTE_KM * 100).toFixed(2), show = new Set(); { let last = -99; DEST.forEach((d, i) => { const p = d.cum / ROUTE_KM * 100; if (i > 0 && d.id !== "finish" && d.minK === 0 && p - last >= 14 && p < 88) { show.add(d.id); last = p; } }); }
+  const pct = x => (x / ROUTE_KM * 100).toFixed(2), show = new Set(); { let last = 0; DEST.forEach((d, i) => { const p = d.cum / ROUTE_KM * 100; if (i > 0 && d.id !== "finish" && d.minK === 0 && p - last >= 16 && p <= 82) { show.add(d.id); last = p; } }); }
   const ticks = DEST.map((d, i) => {
-    const cls = ["tick", d.cum <= km ? "done" : "", i === 0 ? "first" : "", d.id === "finish" ? "last" : "", labels && (show.has(d.id) || i === 0 || d.id === "finish") ? "" : "dim"].join(" ");
+    const cls = ["tick", d.cum <= km ? "done" : "", i === 0 ? "first" : "", d.id === "finish" ? "last" : "", labels && (i === 0 || d.id === "finish") ? "" : labels && show.has(d.id) ? "mid" : "dim"].join(" ");
     return `<b class="${cls}" style="left:${pct(d.cum)}%" title="${esc(d.name)} · ${fmt1(d.cum)} km"><span>${esc(d.id === "finish" ? "Finish" : d.name)}</span></b>`;
   }).join("");
-  return `<div class="strip" role="img" aria-label="${fmt1(km)} van ${fmt2(ROUTE_KM)} km afgelegd"><div class="strip-line"><i class="strip-fill" style="width:${pct(km)}%"></i>${ticks}${you ? `<em class="you" style="left:${pct(km)}%"></em>` : ""}</div></div>`;
+  return `<div class="strip${labels ? "" : " bare"}" role="img" aria-label="${fmt1(km)} van ${fmt2(ROUTE_KM)} km afgelegd"><div class="strip-line"><i class="strip-fill" style="width:${pct(km)}%"></i>${ticks}${you ? `<em class="you" style="left:${pct(km)}%"></em>` : ""}</div></div>`;
 }
 function bars(values, { target, cap, startDay }) {
   const n = values.length, ty = target / cap * 100;
