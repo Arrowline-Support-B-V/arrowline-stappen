@@ -801,6 +801,7 @@ html.live .demo-scale{display:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){.lv-q{grid-template-columns:1fr}.lv-hrow{grid-template-columns:minmax(0,1fr) auto auto}.lv-hrow .km{display:none}}
 .lv-quick{margin:0 0 22px;padding:14px;border-radius:16px;background:#28302D;color:#FFF4ED}.lv-quick .eyebrow{color:#F23F3F;margin:0 0 10px}.lv-quick-list{display:flex;flex-wrap:wrap;gap:8px}.lv-quick .btn.ghost{color:#FFF4ED;box-shadow:inset 0 0 0 1.5px #FFF4ED;padding:9px 16px;font-size:.9375rem}
+.lv-ocr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:14px;background:#FFF8F4;margin:2px 0 6px}.lv-ocr img{width:72px;height:96px;object-fit:cover;object-position:top;border-radius:10px;background:#F1ECEA}.lv-ocr p{margin:0;font-size:.9375rem;line-height:1.45}.lv-filled{border-color:#2f7a45!important;box-shadow:0 0 0 3px rgba(47,122,69,.14)!important}.lv-spin{display:inline-block;width:14px;height:14px;border:2px solid #E4DEDC;border-top-color:#BF2E3F;border-radius:50%;vertical-align:-2px;animation:lvspin .8s linear infinite}@keyframes lvspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.lv-spin{animation:none}}
 </style>
 </head>
 <body>
@@ -2080,11 +2081,12 @@ function viewLiveSteps() {
   const can = iso => { const s = myDay(iso); return !s || s.status !== "ok"; };
   const pick = LC.pick && days.includes(LC.pick) && can(LC.pick) ? LC.pick : days.find(can);
   const hist = []; for (let n = d; n >= 1; n--) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; hist.push(`<div class="lv-hrow"><span>${esc(lvDayShort(iso))}</span><span>${s ? fmt(s.steps) : "–"}</span>${chip(st)}<span class="km">${s && st === "ok" ? ptsFor(s.steps) + " pnt" : ""}</span>${s && s.reason && st === "rejected" ? `<small class="muted" style="grid-column:1/-1">${esc(s.reason)}</small>` : ""}</div>`); }
-  return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, upload hem en typ het aantal stappen over. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>
-  ${flash ? msgBox(flash) : ""}${LC.msg ? msgBox(LC.msg) : ""}
-  <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate>
+  return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, en upload hem. De app leest het aantal stappen zelf uit; jij controleert het. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>
+  ${flash ? msgBox(flash) : ""}
+  <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate><div id="lv-form-msg">${LC.msg ? msgBox(LC.msg) : ""}</div>
     ${pick ? `<span class="lab" id="lv-dayl" style="font-weight:600">Welke dag?</span><div class="lv-picks" role="radiogroup" aria-labelledby="lv-dayl">${days.map(iso => { const s = myDay(iso), st = s ? s.status : "none", ok = can(iso); return `<button type="button" class="lv-pick${iso === pick ? " on" : ""}" role="radio" aria-checked="${iso === pick}" data-lv="pickday" data-v="${iso}"${ok ? "" : " disabled"}><b>${esc(lvDayShort(iso))}</b>${chip(st)}</button>`; }).join("")}</div>
-    <label for="lv-shot" style="margin-top:12px">Screenshot van je stappenteller</label><input id="lv-shot" name="shot" type="file" accept="image/*" required>
+    <label for="lv-shot" style="margin-top:12px">Screenshot van je stappenteller</label><input id="lv-shot" name="shot" type="file" accept="image/*" required data-lv-shot>
+    <div class="lv-ocr" id="lv-ocr" hidden><img id="lv-prev" alt="Voorbeeld van je screenshot"><p id="lv-ocr-msg" role="status" aria-live="polite"></p></div>
     <label for="lv-steps">Aantal stappen op de screenshot</label><input id="lv-steps" name="steps" type="text" inputmode="numeric" autocomplete="off" placeholder="bijvoorbeeld 12345" required>
     <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen stappenteller, van deze dag.</span></label>
     <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
@@ -2134,8 +2136,9 @@ async function lvSubmitSteps(f) {
   else if (file.size > 12 * 1024 * 1024) LC.msg = { kind: "err", text: "Dit bestand is te groot (max. 12 MB)." };
   else if (!steps) LC.msg = { kind: "err", text: "Vul het aantal stappen in dat op de screenshot staat." };
   else if (!echt) LC.msg = { kind: "err", text: "Bevestig dat het een onbewerkte screenshot van je eigen stappenteller is." };
-  if (LC.msg) { liveRoute(); return; }
-  LC.busy = true; LC.pick = day; liveRoute();
+  const showMsg = m => { LC.msg = null; const slot = $("#lv-form-msg"); if (slot) { slot.innerHTML = msgBox(m); slot.scrollIntoView({ block: "center", behavior: "smooth" }); } };
+  if (LC.msg) { showMsg(LC.msg); return; }
+  const btn = f.querySelector("button[type=submit]"); LC.busy = true; LC.pick = day; if (btn) { btn.disabled = true; btn.textContent = "Bezig met uploaden…"; }
   try {
     const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "png";
     const path = `${LV.me.id}/${day}-${Date.now()}.${ext}`;
@@ -2143,9 +2146,68 @@ async function lvSubmitSteps(f) {
     const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: steps, p_path: path }); if (error) throw error;
     const m = await LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"); if (!m.error) LC.mine = m.data || LC.mine;
     LC.flash = { kind: "ok", text: `Doorgegeven: ${fmt(steps)} stappen voor ${lvDayShort(day)}. Een beheerder kijkt er zo snel mogelijk naar.` }; LC.pick = null; LC.queue = null;
-  } catch (e) { LC.msg = { kind: "err", text: lvErr(e) }; }
+  } catch (e) { LC.busy = false; if (btn) { btn.disabled = false; btn.textContent = "Doorgeven"; } showMsg({ kind: "err", text: lvErr(e) }); return; }
   LC.busy = false; liveRoute();
 }
+
+
+/* ───── Screenshot uitlezen op het toestel zelf (Tesseract, zelf gehost; de afbeelding verlaat het toestel niet) ───── */
+let OCR_WORKER = null;
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("laden mislukt")); document.head.appendChild(el); }); }
+async function ocrWorker() {
+  if (OCR_WORKER) return OCR_WORKER;
+  await loadScript("vendor/tesseract/tesseract.min.js");
+  const base = new URL("vendor/tesseract/", location.href).href;
+  OCR_WORKER = await Tesseract.createWorker("eng", 1, { workerPath: base + "worker.min.js", corePath: base, langPath: base, cacheMethod: "write", logger: () => {} });
+  await OCR_WORKER.setParameters({ tessedit_pageseg_mode: "11" });   // losse tekst verspreid over het scherm (app-schermen), anders mist hij grote losse getallen
+  return OCR_WORKER;
+}
+async function loadImg(file) { const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode(); URL.revokeObjectURL(url); return img; }
+async function prepImage(img, maxSide) {                           // schalen, grijs, en donkere screenshots omkeren
+  const sc = Math.min(1, maxSide / Math.max(img.width, img.height)), w = Math.round(img.width * sc), h = Math.round(img.height * sc);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0, w, h);
+  const d = cx.getImageData(0, 0, w, h), a = d.data; let sum = 0;
+  for (let i = 0; i < a.length; i += 4) { const g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = g; sum += g; }
+  const dark = sum / (a.length / 4) < 110; if (dark) for (let i = 0; i < a.length; i += 4) { a[i] = a[i + 1] = a[i + 2] = 255 - a[i]; }
+  cx.putImageData(d, 0, 0); return cv;
+}
+function pickSteps(results) {                                      // het meest waarschijnlijke dagtotaal: groot getal, liefst bij "stappen/steps"
+  const cands = [];
+  for (const { data, H } of results) {
+  const words = (data.words || []).filter(w => w.text), lines = data.lines || [];
+  const num = t => { const m = String(t).replace(/[’'`]/g, ".").match(/^\D{0,2}(\d{1,3}(?:[.,\s  ]\d{3})+|\d{3,6})\D{0,2}$/); if (!m) return null; const n = +m[1].replace(/\D/g, ""); return n >= 100 && n <= 99999 ? n : null; };
+  // getallen die over twee woorden zijn verdeeld (12 345)
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], nx = words[i + 1], one = num(w.text), two = nx && /^\d{1,3}$/.test(w.text) && /^\d{3}\D?$/.test(nx.text) && Math.abs(nx.bbox.y0 - w.bbox.y0) < 12 ? num(w.text + " " + nx.text) : null;
+    for (const [n, h] of [[one, w.bbox.y1 - w.bbox.y0], [two, two ? w.bbox.y1 - w.bbox.y0 : 0]]) if (n) {
+      const ln = lines.find(l => l.words && l.words.includes(w)), lt = (ln ? ln.text : "").toLowerCase(), prev = (words[i - 1] || {}).text || "";
+      const around = words.filter(x => x !== w && Math.abs((x.bbox.y0 + x.bbox.y1) / 2 - (w.bbox.y0 + w.bbox.y1) / 2) < h * 1.8).map(x => x.text.toLowerCase()).join(" ");
+      const goal = /(doel|goal|ziel|target|objectif)/.test(lt) || /^\//.test(w.text) || prev === "/";
+      const other = /(kcal|cal\b|km|mi\b|min\b|uur|%|bpm|verdiep|floors|hartpunt)/.test(lt);
+      const score = (h / H) * (/(stap|step|schritt)/.test(lt + " " + around) ? 1.8 : 1) * (goal ? 0.15 : 1) * (other ? 0.25 : 1) * (n >= 1000 ? 1.2 : 1) * (n >= 2020 && n <= 2030 ? 0.2 : 1) * (w.confidence < 60 ? 0.6 : 1);
+      cands.push({ n, score });
+    }
+  }
+  }
+  if (!cands.length) return null;
+  cands.sort((a, b) => b.score - a.score); return cands[0].n;
+}
+document.addEventListener("change", async e => {
+  const inp = e.target.closest("[data-lv-shot]"); if (!inp || !LIVE) return;
+  const file = inp.files && inp.files[0], box = $("#lv-ocr"), msg = $("#lv-ocr-msg"), prev = $("#lv-prev"), field = $("#lv-steps");
+  if (!file || !box) return; box.hidden = false; prev.src = URL.createObjectURL(file); const fm = $("#lv-form-msg"); if (fm) fm.innerHTML = "";
+  if (!/^image\//.test(file.type)) { msg.textContent = "Dit is geen afbeelding. Kies een screenshot (PNG of JPG)."; return; }
+  msg.innerHTML = `<span class="lv-spin" aria-hidden="true"></span> Screenshot wordt uitgelezen… (de eerste keer duurt dit even)`;
+  try {
+    const t0 = performance.now(), wk = await ocrWorker(), img = await loadImg(file), results = [];
+    for (const side of [1600, 720]) { const cv = await prepImage(img, side), { data } = await wk.recognize(cv); results.push({ data, H: cv.height }); }   // twee formaten: grote cijfers leest Tesseract beter verkleind
+    const n = pickSteps(results);
+    if (inp.files[0] !== file) return;                                // inmiddels een andere screenshot gekozen
+    if (n) { field.value = fmt(n); field.classList.add("lv-filled"); msg.innerHTML = `Gelezen: <b>${fmt(n)} stappen</b>. Klopt het niet? Pas het getal aan.`; }
+    else msg.textContent = "Het aantal stappen kon niet worden gelezen. Typ het zelf over.";
+    console.info("[ocr]", Math.round(performance.now() - t0) + " ms", n);
+  } catch (err) { msg.textContent = "Uitlezen lukte niet op dit toestel. Typ het aantal stappen zelf over."; console.warn("[ocr]", err); }
+});
 
 /* ───── acties ───── */
 document.addEventListener("submit", async e => {
@@ -2197,7 +2259,7 @@ document.addEventListener("click", async e => {
       const { data, error } = await LV.sb.auth.signInWithPassword({ email: v, password: CONF.testPassword });
       if (error) { LV.login.msg = { kind: "err", text: lvErr(error) }; liveRoute(); break; }
       LV.user = data.user; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break; }
-    case "pickday": LC.pick = v; LC.msg = null; liveRoute(); break;
+    case "pickday": LC.pick = v; LC.msg = null; $$(".lv-pick").forEach(x => { const on = x.dataset.v === v; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); break;
     case "qreload": LC.queue = null; liveRoute(); break;
     case "qok": case "qno": { const r = LC.queue[+v], card = b.closest(".lv-q"), steps = +String(card.querySelector(".lv-qsteps").value).replace(/\D/g, ""), why = card.querySelector(".lv-qreason").value;
       b.disabled = true;
