@@ -804,6 +804,8 @@ html.live .demo-scale{display:none}
 @media (max-width:600px){.lv-q{grid-template-columns:1fr}.lv-hrow{grid-template-columns:minmax(0,1fr) auto auto}.lv-hrow .km{display:none}}
 .lv-quick{margin:0 0 22px;padding:14px;border-radius:16px;background:#28302D;color:#FFF4ED}.lv-quick .eyebrow{color:#F23F3F;margin:0 0 10px}.lv-quick-list{display:flex;flex-wrap:wrap;gap:8px}.lv-quick .btn.ghost{color:#FFF4ED;box-shadow:inset 0 0 0 1.5px #FFF4ED;padding:9px 16px;font-size:.9375rem}
 .lv-ocr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:14px;background:#FFF8F4;margin:2px 0 6px}.lv-ocr img{width:72px;height:96px;object-fit:cover;object-position:top;border-radius:10px;background:#F1ECEA}.lv-ocr p{margin:0;font-size:.9375rem;line-height:1.45}.lv-filled{border-color:#2f7a45!important;box-shadow:0 0 0 3px rgba(47,122,69,.14)!important}.lv-spin{display:inline-block;width:14px;height:14px;border:2px solid #E4DEDC;border-top-color:#BF2E3F;border-radius:50%;vertical-align:-2px;animation:lvspin .8s linear infinite}@keyframes lvspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.lv-spin{animation:none}}
+.lv-read{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1.5px solid #E4DEDC;background:#FBF9F8}.lv-read b{font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lv-read small{color:#5d6461;font-size:.875rem;line-height:1.4}.lv-read.ok{border-color:#2f7a45;background:#F3F9F4}.lv-read.none{border-color:#E8B4B4;background:#FFF7F7}.lv-read.none b{font-size:1.15rem;color:#7a1d28}.lv-read.busy b{color:#8A8F8C}.lv-need{border-color:#BF2E3F!important;box-shadow:0 0 0 3px rgba(191,46,63,.15)}
+.lv-date{display:block;margin-top:4px}.lv-date:empty{display:none}.lv-date.ok{color:#1f4d2c!important}.lv-date.warn{color:#6b4b00!important}.lv-date.bad{color:#7a1d28!important}.lv-date .link{margin-left:4px}.lv-qnote{margin:-6px 0 12px;font-size:.875rem;color:#5d6461;background:#F6F2F0;padding:8px 10px;border-radius:10px}.lv-qnote.bad{background:#FDE7E7;color:#7a1d28}
 </style>
 </head>
 <body>
@@ -2079,18 +2081,21 @@ function viewLiveHome() {
 }
 
 function viewLiveSteps() {
+  LC.ocr = null;
   const d = liveDayNow(), first = Math.max(1, d - LV.ch.backfill_days), flash = LC.flash; LC.flash = null;
   const days = []; for (let n = d; n >= first; n--) days.push(isoOf(n));
   const can = iso => { const s = myDay(iso); return !s || s.status !== "ok"; };
   const pick = LC.pick && days.includes(LC.pick) && can(LC.pick) ? LC.pick : days.find(can);
-  const hist = []; for (let n = d; n >= 1; n--) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; hist.push(`<div class="lv-hrow"><span>${esc(lvDayShort(iso))}</span><span>${s ? fmt(s.steps) : "–"}</span>${chip(st)}<span class="km">${s && st === "ok" ? ptsFor(s.steps) + " pnt" : ""}</span>${s && s.reason && st === "rejected" ? `<small class="muted" style="grid-column:1/-1">${esc(s.reason)}</small>` : ""}</div>`); }
+  const hist = []; for (let n = d; n >= 1; n--) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; hist.push(`<div class="lv-hrow"><span>${esc(lvDayShort(iso))}</span><span>${s ? (s.steps || st !== "pending" ? fmt(s.steps) : "?") : "–"}</span>${chip(st)}<span class="km">${s && st === "ok" ? ptsFor(s.steps) + " pnt" : ""}</span>${s && s.reason && st === "rejected" ? `<small class="muted" style="grid-column:1/-1">${esc(s.reason)}</small>` : ""}</div>`); }
   return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, en upload hem. De app leest het aantal stappen zelf uit; jij controleert het. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>
   ${flash ? msgBox(flash) : ""}
   <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate><div id="lv-form-msg">${LC.msg ? msgBox(LC.msg) : ""}</div>
     ${pick ? `<span class="lab" id="lv-dayl" style="font-weight:600">Welke dag?</span><div class="lv-picks" role="radiogroup" aria-labelledby="lv-dayl">${days.map(iso => { const s = myDay(iso), st = s ? s.status : "none", ok = can(iso); return `<button type="button" class="lv-pick${iso === pick ? " on" : ""}" role="radio" aria-checked="${iso === pick}" data-lv="pickday" data-v="${iso}"${ok ? "" : " disabled"}><b>${esc(lvDayShort(iso))}</b>${chip(st)}</button>`; }).join("")}</div>
     <label for="lv-shot" style="margin-top:12px">Screenshot van je stappenteller</label><input id="lv-shot" name="shot" type="file" accept="image/*" required data-lv-shot>
     <div class="lv-ocr" id="lv-ocr" hidden><img id="lv-prev" alt="Voorbeeld van je screenshot"><p id="lv-ocr-msg" role="status" aria-live="polite"></p></div>
-    <label for="lv-steps">Aantal stappen op de screenshot</label><input id="lv-steps" name="steps" type="text" inputmode="numeric" autocomplete="off" placeholder="bijvoorbeeld 12345" required>
+    <span class="lab" id="lv-steps-l" style="font-weight:600">Aantal stappen op de screenshot</span>
+    <div class="lv-read" id="lv-read" aria-labelledby="lv-steps-l" role="status" aria-live="polite"><b id="lv-steps-out">–</b><small id="lv-steps-note">Wordt automatisch uitgelezen zodra je een screenshot kiest.</small><small id="lv-date-note" class="lv-date"></small></div>
+    <input type="hidden" id="lv-steps" name="steps" value="">
     <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen stappenteller, van deze dag.</span></label>
     <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
     <p class="small muted">Een beheerder controleert je screenshot. Daarna tellen je punten mee.</p>`
@@ -2112,8 +2117,8 @@ function viewLiveAdmin() {
   if (!q) { setTimeout(lvLoadQueue, 0); return `<div class="view"><header class="head"><div><p class="kicker">Beheer</p><h1>Wachtrij</h1></div></header><p class="muted" role="status">Even laden…</p></div>`; }
   const rows = q.map((r, i) => { const t = TEAMS.find(x => x.id === r.team_id);
     return `<article class="card lv-q" data-q="${i}"><div class="lv-qimg"><a data-shot="${esc(r.screenshot_path || "")}" target="_blank" rel="noopener"><img alt="Screenshot van ${esc(r.name)}, ${esc(lvDayShort(r.day))}"></a></div>
-      <div class="lv-qbody"><p class="eyebrow">${t ? esc(t.name) : ""} · ${esc(lvDay(r.day))}${r.fraud_rejections ? ` · <b style="color:var(--line)">${r.fraud_rejections}× eerder bewerkt</b>` : ""}</p><h2>${esc(r.name)}</h2>
-        <label for="q-st-${i}">Stappen</label><input id="q-st-${i}" class="lv-qsteps" type="text" inputmode="numeric" value="${r.steps}">
+      <div class="lv-qbody"><p class="eyebrow">${t ? esc(t.name) : ""} · ${esc(lvDay(r.day))}${r.fraud_rejections ? ` · <b style="color:var(--line)">${r.fraud_rejections}× eerder bewerkt</b>` : ""}</p><h2>${esc(r.name)}</h2>${r.reason ? `<p class="lv-qnote${/LET OP/.test(r.reason) ? " bad" : ""}">${esc(r.reason)}</p>` : ""}
+        <label for="q-st-${i}">Stappen</label><input id="q-st-${i}" class="lv-qsteps" type="text" inputmode="numeric" value="${r.steps || ""}" placeholder="niet gelezen">
         <div class="lv-qact"><button class="btn" type="button" data-lv="qok" data-v="${i}">Goedkeuren</button>
           <label class="sr-only" for="q-rs-${i}">Reden van afkeuren</label><select id="q-rs-${i}" class="lv-qreason">${REJECT_REASONS.map(x => `<option>${esc(x)}</option>`).join("")}</select><button class="btn ghost" type="button" data-lv="qno" data-v="${i}">Afkeuren</button></div></div></article>`; }).join("");
   const flash = LC.flash; LC.flash = null;
@@ -2137,7 +2142,8 @@ async function lvSubmitSteps(f) {
   else if (!file) LC.msg = { kind: "err", text: "Kies een screenshot." };
   else if (!/^image\//.test(file.type)) LC.msg = { kind: "err", text: "Dit is geen afbeelding. Upload een screenshot (PNG of JPG)." };
   else if (file.size > 12 * 1024 * 1024) LC.msg = { kind: "err", text: "Dit bestand is te groot (max. 12 MB)." };
-  else if (!steps) LC.msg = { kind: "err", text: "Vul het aantal stappen in dat op de screenshot staat." };
+  else if (LC.ocr === "busy") LC.msg = { kind: "err", text: "Even wachten: je screenshot wordt nog uitgelezen." };
+  else if (LC.dateOk === false) LC.msg = { kind: "err", text: "De datum op je screenshot past niet bij de gekozen dag. Kies de goede dag, een andere screenshot, of geef aan dat de datum verkeerd is gelezen." };
   else if (!echt) LC.msg = { kind: "err", text: "Bevestig dat het een onbewerkte screenshot van je eigen stappenteller is." };
   const showMsg = m => { LC.msg = null; const slot = $("#lv-form-msg"); if (slot) { slot.innerHTML = msgBox(m); slot.scrollIntoView({ block: "center", behavior: "smooth" }); } };
   if (LC.msg) { showMsg(LC.msg); return; }
@@ -2146,9 +2152,10 @@ async function lvSubmitSteps(f) {
     const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "png";
     const path = `${LV.me.id}/${day}-${Date.now()}.${ext}`;
     const up = await LV.sb.storage.from("screenshots").upload(path, file, { contentType: file.type, upsert: false }); if (up.error) throw up.error;
-    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: steps, p_path: path }); if (error) throw error;
+    const d = LC.ocrDate, note = [steps ? `Gelezen: ${fmt(steps)} stappen` : "Aantal niet gelezen", !d ? "datum niet gevonden" : d.iso === day ? `datum ${lvDayShort(d.iso)} (klopt${d.how === "rel" ? `, “${d.text}”` : ""})` : d.how === "rel" ? `datum “${d.text}” (controleren)` : `LET OP datum op screenshot ${lvDayShort(d.iso)}, gekozen ${lvDayShort(day)}${LC.dateOverride ? " (deelnemer: verkeerd gelezen)" : ""}`].join(" · ");
+    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: steps, p_path: path, p_note: note }); if (error) throw error;
     const m = await LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"); if (!m.error) LC.mine = m.data || LC.mine;
-    LC.flash = { kind: "ok", text: `Doorgegeven: ${fmt(steps)} stappen voor ${lvDayShort(day)}. Een beheerder kijkt er zo snel mogelijk naar.` }; LC.pick = null; LC.queue = null;
+    LC.flash = { kind: "ok", text: steps ? `Doorgegeven: ${fmt(steps)} stappen voor ${lvDayShort(day)}. Een beheerder kijkt er zo snel mogelijk naar.` : `Doorgegeven voor ${lvDayShort(day)}. De beheerder leest het aantal stappen af en keurt hem goed.` }; LC.pick = null; LC.queue = null;
   } catch (e) { LC.busy = false; if (btn) { btn.disabled = false; btn.textContent = "Doorgeven"; } showMsg({ kind: "err", text: lvErr(e) }); return; }
   LC.busy = false; liveRoute();
 }
@@ -2166,12 +2173,18 @@ async function ocrWorker() {
   return OCR_WORKER;
 }
 async function loadImg(file) { const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode(); URL.revokeObjectURL(url); return img; }
-async function prepImage(img, maxSide) {                           // schalen, grijs, en donkere screenshots omkeren
+async function prepImage(img, maxSide, bin) {                      // schalen, grijs, donkere screenshots omkeren, en eventueel scherp zwart-wit
   const sc = Math.min(1, maxSide / Math.max(img.width, img.height)), w = Math.round(img.width * sc), h = Math.round(img.height * sc);
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0, w, h);
   const d = cx.getImageData(0, 0, w, h), a = d.data; let sum = 0;
   for (let i = 0; i < a.length; i += 4) { const g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = g; sum += g; }
   const dark = sum / (a.length / 4) < 110; if (dark) for (let i = 0; i < a.length; i += 4) { a[i] = a[i + 1] = a[i + 2] = 255 - a[i]; }
+  if (bin) {                                                        // Otsu-drempel: lichtgrijze tekst (datum, "stappen") wordt zwart
+    const hist = new Array(256).fill(0), n = a.length / 4; for (let i = 0; i < a.length; i += 4) hist[a[i] | 0]++;
+    let all = 0; for (let t = 0; t < 256; t++) all += t * hist[t];
+    let sB = 0, wB = 0, best = 0, th = 160; for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += t * hist[t]; const v = wB * wF * (sB / wB - (all - sB) / wF) ** 2; if (v > best) { best = v; th = t; } }
+    th = Math.max(th, 200); for (let i = 0; i < a.length; i += 4) { const v = a[i] > th ? 255 : 0; a[i] = a[i + 1] = a[i + 2] = v; }
+  }
   cx.putImageData(d, 0, 0); return cv;
 }
 function pickSteps(results) {                                      // het meest waarschijnlijke dagtotaal: groot getal, liefst bij "stappen/steps"
@@ -2181,7 +2194,7 @@ function pickSteps(results) {                                      // het meest 
   const num = t => { const m = String(t).replace(/[’'`]/g, ".").match(/^\D{0,2}(\d{1,3}(?:[.,\s  ]\d{3})+|\d{3,6})\D{0,2}$/); if (!m) return null; const n = +m[1].replace(/\D/g, ""); return n >= 100 && n <= 99999 ? n : null; };
   // getallen die over twee woorden zijn verdeeld (12 345)
   for (let i = 0; i < words.length; i++) {
-    const w = words[i], nx = words[i + 1], one = num(w.text), two = nx && /^\d{1,3}$/.test(w.text) && /^\d{3}\D?$/.test(nx.text) && Math.abs(nx.bbox.y0 - w.bbox.y0) < 12 ? num(w.text + " " + nx.text) : null;
+    const w = words[i], nx = words[i + 1], one = num(w.text), two = nx && /^\d{1,3}[.,]?$/.test(w.text) && /^[.,]?\d{3}\D?$/.test(nx.text) && Math.abs(nx.bbox.y0 - w.bbox.y0) < (w.bbox.y1 - w.bbox.y0) * 0.5 ? num(w.text.replace(/[.,]$/, "") + " " + nx.text.replace(/^[.,]/, "")) : null;
     for (const [n, h] of [[one, w.bbox.y1 - w.bbox.y0], [two, two ? w.bbox.y1 - w.bbox.y0 : 0]]) if (n) {
       const ln = lines.find(l => l.words && l.words.includes(w)), lt = (ln ? ln.text : "").toLowerCase(), prev = (words[i - 1] || {}).text || "";
       const around = words.filter(x => x !== w && Math.abs((x.bbox.y0 + x.bbox.y1) / 2 - (w.bbox.y0 + w.bbox.y1) / 2) < h * 1.8).map(x => x.text.toLowerCase()).join(" ");
@@ -2193,23 +2206,61 @@ function pickSteps(results) {                                      // het meest 
   }
   }
   if (!cands.length) return null;
+  const big = cands.filter(c => c.n >= 1000).map(c => String(c.n));
+  for (const c of cands) if (c.n < 1000 && big.some(b => b.endsWith(String(c.n).padStart(3, "0")))) c.score *= 0.1;   // "482" is een stuk van "13.482"
   cands.sort((a, b) => b.score - a.score); return cands[0].n;
+}
+const MON = { jan: 1, feb: 2, mrt: 3, maa: 3, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dec: 12 };
+function readDate(results) {                                        // datum op de screenshot → { iso, how: "name"|"num"|"rel", text } of null
+  const today = todayISO(), T = Date.parse(today + "T12:00:00Z"), cands = [];
+  const near = (d, m, y) => { const ys = y ? [y < 100 ? 2000 + y : y] : [+today.slice(0, 4) - 1, +today.slice(0, 4), +today.slice(0, 4) + 1];
+    let best = null; for (const yy of ys) { const t = Date.UTC(yy, m - 1, d, 12); const dt = new Date(t); if (dt.getUTCMonth() !== m - 1) continue; const diff = Math.abs(t - T) / 864e5; if (!best || diff < best.diff) best = { iso: dt.toISOString().slice(0, 10), diff }; }
+    return best && best.diff <= 45 ? best.iso : null; };
+  for (const { data, H } of results) for (const ln of data.lines || []) {
+    const t = (ln.text || "").toLowerCase().replace(/[‘’`]/g, "'"), h = (ln.bbox.y1 - ln.bbox.y0) / H; let m;
+    const reN = /(?<!\d)(\d{1,2})\s*(jan|feb|mrt|maa|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\.?(?:\s*'?(\d{4}|\d{2})(?!\d))?/g;
+    while ((m = reN.exec(t))) { const iso = near(+m[1], MON[m[2]], m[3] ? +m[3] : null); if (iso) cands.push({ iso, how: "name", h, text: m[0].trim() }); }
+    const reE = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:,?\s*(\d{4}))?/g;
+    while ((m = reE.exec(t))) { const iso = near(+m[2], MON[m[1]], m[3] ? +m[3] : null); if (iso) cands.push({ iso, how: "name", h, text: m[0].trim() }); }
+    const reI = /(?<!\d)(20\d{2})-(\d{1,2})-(\d{1,2})(?!\d)/g;
+    while ((m = reI.exec(t))) { const iso = near(+m[3], +m[2], +m[1]); if (iso) cands.push({ iso, how: "num", h, text: m[0] }); }
+    const reD = /(?<![\d.,])(\d{1,2})[-./](\d{1,2})(?:[-./](\d{4}|\d{2}))?(?![\d.,])(?!\s*(?:km|mi|kcal|cal|%|u\b|h\b))/g;
+    while ((m = reD.exec(t))) { if (!m[3] && t[m.index + m[0].length] === ":") continue; const iso = near(+m[1], +m[2], m[3] ? +m[3] : null); if (iso) cands.push({ iso, how: "num", h, text: m[0] }); }
+    if (/\b(vandaag|today|heute)\b/.test(t)) cands.push({ iso: today, how: "rel", h, text: "vandaag" });
+    if (/\b(gisteren|yesterday|gestern)\b/.test(t)) cands.push({ iso: new Date(T - 864e5).toISOString().slice(0, 10), how: "rel", h, text: "gisteren" });
+  }
+  if (!cands.length) return null;
+  const rank = { name: 3, num: 2, rel: 1 }; cands.sort((a, b) => rank[b.how] - rank[a.how] || b.h - a.h);
+  return cands[0];
+}
+function dateCheck() {                                              // vergelijk gelezen datum met de gekozen dag
+  const note = $("#lv-date-note"), d = LC.ocrDate, day = LC.pick || ($(".lv-pick.on") || {}).dataset?.v; if (!note) return;
+  LC.dateOk = true; note.className = "lv-date";
+  if (!d) { note.textContent = LC.ocr === "busy" ? "" : "Datum niet gevonden op de screenshot. De beheerder controleert de datum."; note.className = "lv-date warn"; return; }
+  const label = lvDayShort(d.iso);
+  if (d.iso === day) { note.innerHTML = `✓ Datum op je screenshot: <b>${esc(label)}</b>${d.how === "rel" ? ` (“${esc(d.text)}”)` : ""}.`; note.className = "lv-date ok"; return; }
+  if (d.how === "rel") { note.innerHTML = `Op je screenshot staat “${esc(d.text)}”. Controleer of je de goede dag hebt gekozen; de beheerder kijkt mee.`; note.className = "lv-date warn"; return; }
+  LC.dateOk = LC.dateOverride === true; note.className = "lv-date bad";
+  note.innerHTML = `Op je screenshot staat <b>${esc(label)}</b>, maar je kiest <b>${esc(lvDayShort(day))}</b>. Kies de goede dag of een andere screenshot.${LC.dateOverride ? " <i>Je hebt aangegeven dat de datum verkeerd is gelezen; de beheerder beslist.</i>" : ` <button type="button" class="link small" data-lv="dateoverride">De datum is verkeerd gelezen</button>`}`;
 }
 document.addEventListener("change", async e => {
   const inp = e.target.closest("[data-lv-shot]"); if (!inp || !LIVE) return;
   const file = inp.files && inp.files[0], box = $("#lv-ocr"), msg = $("#lv-ocr-msg"), prev = $("#lv-prev"), field = $("#lv-steps");
   if (!file || !box) return; box.hidden = false; prev.src = URL.createObjectURL(file); const fm = $("#lv-form-msg"); if (fm) fm.innerHTML = "";
   if (!/^image\//.test(file.type)) { msg.textContent = "Dit is geen afbeelding. Kies een screenshot (PNG of JPG)."; return; }
+  const out = $("#lv-steps-out"), note = $("#lv-steps-note"), rd = $("#lv-read"); field.value = ""; LC.ocr = "busy"; LC.ocrDate = null; LC.dateOverride = false; LC.dateOk = true; dateCheck(); rd.className = "lv-read busy"; out.textContent = "…"; note.textContent = "Bezig met uitlezen.";
   msg.innerHTML = `<span class="lv-spin" aria-hidden="true"></span> Screenshot wordt uitgelezen… (de eerste keer duurt dit even)`;
   try {
     const t0 = performance.now(), wk = await ocrWorker(), img = await loadImg(file), results = [];
-    for (const side of [1600, 720]) { const cv = await prepImage(img, side), { data } = await wk.recognize(cv); results.push({ data, H: cv.height }); }   // twee formaten: grote cijfers leest Tesseract beter verkleind
-    const n = pickSteps(results);
+    for (const [side, bin] of [[1600, true], [720, false]]) { const cv = await prepImage(img, side, bin), { data } = await wk.recognize(cv); results.push({ data, H: cv.height }); }   // groot in zwart-wit (kleine grijze tekst) en klein in grijs (grote cijfers)
+    const n = pickSteps(results), dt = readDate(results);
     if (inp.files[0] !== file) return;                                // inmiddels een andere screenshot gekozen
-    if (n) { field.value = fmt(n); field.classList.add("lv-filled"); msg.innerHTML = `Gelezen: <b>${fmt(n)} stappen</b>. Klopt het niet? Pas het getal aan.`; }
-    else msg.textContent = "Het aantal stappen kon niet worden gelezen. Typ het zelf over.";
-    console.info("[ocr]", Math.round(performance.now() - t0) + " ms", n);
-  } catch (err) { msg.textContent = "Uitlezen lukte niet op dit toestel. Typ het aantal stappen zelf over."; console.warn("[ocr]", err); }
+    LC.ocrDate = dt;
+    if (dt && dt.how !== "rel") { const btn = $(`[data-lv=pickday][data-v="${dt.iso}"]`); if (btn && !btn.disabled && btn.dataset.v !== (LC.pick || ($(".lv-pick.on") || {}).dataset?.v)) { btn.click(); msg.dataset.switched = lvDayShort(dt.iso); } }
+    if (n) { field.value = n; LC.ocr = "ok"; rd.className = "lv-read ok"; out.textContent = fmt(n); note.textContent = "Uitgelezen van je screenshot. Klopt het niet? De beheerder controleert het en past het zo nodig aan."; msg.innerHTML = `Gelezen: <b>${fmt(n)} stappen</b>.${msg.dataset.switched ? ` Dag aangepast naar <b>${esc(msg.dataset.switched)}</b>, zoals op je screenshot.` : ""}`; delete msg.dataset.switched; }
+    else { LC.ocr = "none"; rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Kies een duidelijkere screenshot, of geef hem zo door: dan vult de beheerder het aantal in."; msg.textContent = "Het aantal stappen kon niet worden gelezen."; }
+    dateCheck(); console.info("[ocr]", Math.round(performance.now() - t0) + " ms", n, dt && dt.iso, dt && dt.how);
+  } catch (err) { if (inp.files[0] !== file) return; LC.ocr = "none"; field.value = ""; rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Uitlezen lukte niet op dit toestel. Geef hem zo door: dan vult de beheerder het aantal in."; msg.textContent = "Uitlezen lukte niet op dit toestel."; console.warn("[ocr]", err); }
 });
 
 /* ───── acties ───── */
@@ -2262,9 +2313,11 @@ document.addEventListener("click", async e => {
       const { data, error } = await LV.sb.auth.signInWithPassword({ email: v, password: CONF.testPassword });
       if (error) { LV.login.msg = { kind: "err", text: lvErr(error) }; liveRoute(); break; }
       LV.user = data.user; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break; }
-    case "pickday": LC.pick = v; LC.msg = null; $$(".lv-pick").forEach(x => { const on = x.dataset.v === v; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); break;
+    case "pickday": LC.pick = v; LC.msg = null; $$(".lv-pick").forEach(x => { const on = x.dataset.v === v; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); LC.dateOverride = false; dateCheck(); break;
+    case "dateoverride": LC.dateOverride = true; dateCheck(); break;
     case "qreload": LC.queue = null; liveRoute(); break;
     case "qok": case "qno": { const r = LC.queue[+v], card = b.closest(".lv-q"), steps = +String(card.querySelector(".lv-qsteps").value).replace(/\D/g, ""), why = card.querySelector(".lv-qreason").value;
+      if (b.dataset.lv === "qok" && !steps) { const q = card.querySelector(".lv-qsteps"); q.focus(); q.classList.add("lv-need"); break; }
       b.disabled = true;
       const { error } = b.dataset.lv === "qok" ? await LV.sb.rpc("admin_approve", { p_participant: r.participant_id, p_day: r.day, p_steps: steps }) : await LV.sb.rpc("admin_reject", { p_participant: r.participant_id, p_day: r.day, p_reason: why });
       LC.flash = error ? { kind: "err", text: lvErr(error) } : { kind: "ok", text: `${b.dataset.lv === "qok" ? "Goedgekeurd" : "Afgekeurd"}: ${r.name}, ${lvDayShort(r.day)}.` };
