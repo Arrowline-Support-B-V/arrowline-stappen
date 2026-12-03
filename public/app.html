@@ -1962,6 +1962,8 @@ async function liveRoute() {
   lvRender(fn(), key); scrollTo(0, 0); lvFocus(prevScroll);
   document.title = `${({ route: "Route", regels: "Spelregels", profile: "Profiel", stappen: "Stappen doorgeven", leaderboard: "Ranglijst", map: "Kaart", beheer: "Beheer" })[h] || "Home"} · Arrowline Stappenchallenge`;
   if (h === "beheer" && LC.queue) lvShots();
+  if (h === "stappen" && started()) lvUseShared();
+  else if (started() && LV.me && h !== "stappen" && await lvSharedWaiting()) { location.hash = "#stappen"; return; }   // na inloggen alsnog naar de gedeelde screenshot
 }
 function lvFocus(first) { lvFirst = false; if (!first) focusTitle(); }
 
@@ -2135,6 +2137,20 @@ async function lvShots() {
   for (const a of $$("[data-shot]")) { const p = a.dataset.shot; if (!p) continue;
     const { data } = await LV.sb.storage.from("screenshots").createSignedUrl(p, 900); if (data && data.signedUrl) { a.href = data.signedUrl; const img = a.querySelector("img"); if (img) img.src = data.signedUrl; } }
 }
+async function lvTakeShared() {                                    // screenshot die via "Delen" binnenkwam (Android)
+  if (!("caches" in window)) return null;
+  try { const c = await caches.open("arrowline-share"), res = await c.match("./shared-shot"); if (!res) return null;
+    const age = Date.now() - +(res.headers.get("X-Shared-At") || 0), blob = await res.blob(), name = decodeURIComponent(res.headers.get("X-File-Name") || "screenshot.png");
+    await c.delete("./shared-shot"); return age < 3 * 864e5 ? new File([blob], name, { type: blob.type || "image/png" }) : null; } catch (e) { return null; }
+}
+async function lvUseShared() {
+  const inp = $("#lv-shot"); if (!inp) return;
+  const file = await lvTakeShared(); if (!file) return;
+  try { const dt = new DataTransfer(); dt.items.add(file); inp.files = dt.files; } catch (e) { return; }
+  LC.flash = null; const fm = $("#lv-form-msg"); if (fm) fm.innerHTML = msgBox({ kind: "ok", text: "Screenshot ontvangen via Delen. Hij wordt nu uitgelezen." });
+  inp.dispatchEvent(new Event("change", { bubbles: true }));
+}
+async function lvSharedWaiting() { if (!("caches" in window)) return false; try { return !!(await (await caches.open("arrowline-share")).match("./shared-shot")); } catch (e) { return false; } }
 async function lvSubmitSteps(f) {
   const file = f.elements.namedItem("shot").files[0], steps = +String(f.elements.namedItem("steps").value).replace(/\D/g, ""), echt = f.elements.namedItem("echt").checked;
   const day = (LC.pick && $(`[data-lv=pickday][data-v="${LC.pick}"]`) ? LC.pick : ($(".lv-pick.on") || {}).dataset?.v);
@@ -2188,6 +2204,7 @@ async function prepImage(img, maxSide, bin) {                      // schalen, g
   }
   cx.putImageData(d, 0, 0); return cv;
 }
+const confW = c => c >= 80 ? 1 : c >= 60 ? 0.6 : c >= 40 ? 0.12 : 0.04;   // zekerheid van Tesseract weegt zwaar: vage "getallen" in foto's vallen af
 function pickSteps(results) {                                      // het meest waarschijnlijke dagtotaal: groot getal, liefst bij "stappen/steps"
   const cands = [];
   for (const { data, H } of results) {
@@ -2201,7 +2218,7 @@ function pickSteps(results) {                                      // het meest 
       const around = words.filter(x => x !== w && Math.abs((x.bbox.y0 + x.bbox.y1) / 2 - (w.bbox.y0 + w.bbox.y1) / 2) < h * 1.8).map(x => x.text.toLowerCase()).join(" ");
       const goal = /(doel|goal|ziel|target|objectif)/.test(lt) || /^\//.test(w.text) || prev === "/";
       const other = /(kcal|cal\b|km|mi\b|min\b|uur|%|bpm|verdiep|floors|hartpunt)/.test(lt);
-      const score = (h / H) * (/(stap|step|schritt)/.test(lt + " " + around) ? 1.8 : 1) * (goal ? 0.15 : 1) * (other ? 0.25 : 1) * (n >= 1000 ? 1.2 : 1) * (n >= 2020 && n <= 2030 ? 0.2 : 1) * (w.confidence < 60 ? 0.6 : 1);
+      const score = (h / H) * (/(stap|step|schritt)/.test(lt + " " + around) ? 1.8 : 1) * (goal ? 0.15 : 1) * (other ? 0.25 : 1) * (n >= 1000 ? 1.2 : 1) * (n >= 2020 && n <= 2030 ? 0.2 : 1) * confW(two && n === two ? Math.min(w.confidence, nx.confidence) : w.confidence);
       cands.push({ n, score });
     }
   }

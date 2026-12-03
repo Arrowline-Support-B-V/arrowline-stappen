@@ -2,7 +2,7 @@
   "name": "Arrowline Stappenchallenge januari 2027",
   "short_name": "Arrowline Stappen",
   "description": "Start 2027 goed, loop samen, loop voor een goed doel.",
-  "start_url": "./index.html#dashboard",
+  "start_url": "./app.html#dashboard",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -36,15 +36,37 @@
   "shortcuts": [
     {
       "name": "Stappen doorgeven",
-      "url": "./index.html#stappen"
+      "url": "./app.html#stappen"
     },
     {
       "name": "Ranglijst",
-      "url": "./index.html#leaderboard"
+      "url": "./app.html#leaderboard"
     },
     {
       "name": "Kaart",
-      "url": "./index.html#map"
+      "url": "./app.html#map"
     }
-  ]
+  ],
+  "id": "./app.html",
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "shot",
+          "accept": [
+            "image/*",
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp"
+          ]
+        }
+      ]
+    }
+  }
 }
