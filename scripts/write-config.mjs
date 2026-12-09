@@ -15,7 +15,8 @@ const cfg = { supabaseUrl: url, supabaseAnonKey: key, mapboxToken: env.ARROWLINE
 // Testomgeving: inloggen zonder e-mail met gedeelde testaccounts. NOOIT in productie.
 if (env.VERCEL_ENV !== 'production' && env.ARROWLINE_TEST_PASSWORD) {
   cfg.testPassword = env.ARROWLINE_TEST_PASSWORD;
-  cfg.testUsers = (env.ARROWLINE_TEST_USERS || '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const [email, name] = x.split('='); return { email, name: name || email }; });
+  cfg.testUsers = (env.ARROWLINE_TEST_USERS || '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const [email, name] = x.split('='); return { email, name: name || email }; })
+    .filter(u => !/beheer|admin/i.test(u.name));   // beheerders nooit via een openbare testknop (zij loggen in met hun eigen wachtwoord)
 }
 fs.writeFileSync('public/config.js', `/* Automatisch gemaakt bij de deploy (${where}). Niet met de hand aanpassen op Vercel. */\nwindow.ARROWLINE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`);
 console.log(`[config] public/config.js geschreven voor ${where} → ${url}`);

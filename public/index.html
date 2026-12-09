@@ -123,7 +123,7 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
     $("#go").disabled = true; $("#go").textContent = "Even geduld…";
     try {
       const res = await rpc("register", { p_name: name, p_email: email, p_consent: true });
-      $("#box").innerHTML = `<div class="done" role="status"><div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2>${res === "bijgewerkt" ? "Aanmelding bijgewerkt." : `Je doet mee, ${esc(name.split(" ")[0])}!`}</h2><p>We delen je in bij een team. Vóór 1 januari krijg je een e-mail met de link naar de app.</p>
+      $("#box").innerHTML = `<div class="done" role="status"><div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2>Je doet mee, ${esc(name.split(" ")[0])}!</h2><p>We delen je in bij een team. Vóór 1 januari krijg je een e-mail met de link naar de app. Was je al aangemeld? Dan blijft je aanmelding gewoon staan.</p>
         <div class="acts"><button class="btn" type="button" id="cal">Zet 1 januari in je agenda</button><button class="btn ghost" type="button" id="again">Nog iemand aanmelden</button></div></div>`;
       $("#cal").addEventListener("click", ics); $("#again").addEventListener("click", () => location.reload());
       window.scrollTo({ top: $("#box").getBoundingClientRect().top + scrollY - 20, behavior: "smooth" });

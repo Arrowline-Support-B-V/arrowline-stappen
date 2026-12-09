@@ -3,7 +3,7 @@
    - Vaste bestanden: eerst uit de cache. API-verkeer en uploads (andere domeinen) worden nooit aangeraakt.
    - Delen naar de app (Android): Samsung Health / Google Fit → "Delen" → Stappenchallenge.
      De gedeelde screenshot wordt hier tijdelijk bewaard en de app opent op "Stappen doorgeven". */
-const CACHE = 'arrowline-stappen-20261203-share';
+const CACHE = 'arrowline-stappen-20261209-audit';
 const SHARE = 'arrowline-share';
 const SHELL = ['./app.html', './config.js', './manifest.webmanifest', './vendor/d3.min.js', './vendor/supabase.js', './favicon.ico', './icons/favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
