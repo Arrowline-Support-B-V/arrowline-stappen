@@ -19,7 +19,7 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header.wrap{padding-top:calc(52px + env(safe-area-inset-top))}
-.logo{height:30px;width:auto;display:block}
+.logo{height:46px;width:auto;display:block;background:#fff;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px -10px rgba(40,48,45,.35)}
 .hero{padding-top:28px;padding-bottom:36px}.hero-card{max-width:760px}.hero-card .fact{background:var(--paper)}
 .kicker{font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--line)}
 h1{font-weight:600;font-size:clamp(3rem,8.5vw,6rem);line-height:.95;letter-spacing:-.055em;margin:14px 0 20px}
@@ -48,6 +48,7 @@ input[type=text]:focus,input[type=email]:focus{outline:none;border-color:var(--a
 .btn:hover{background:#a92636}.btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.55;cursor:wait}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);margin-top:0}
+a.btn{display:inline-block;text-decoration:none}
 .msg{margin-top:20px;padding:14px 16px;border-radius:14px;font-size:.9375rem;background:#fff3f3;box-shadow:inset 3px 0 0 var(--line);color:#7a1d28}
 .done{text-align:left}.done .ok{width:64px;height:64px;border-radius:50%;background:var(--line);display:grid;place-items:center;margin-bottom:18px}
 .done h2{font-size:clamp(2rem,4vw,2.6rem);letter-spacing:-.04em;line-height:1.05;margin-bottom:12px}.done p{color:var(--fg2);font-size:1.05rem;max-width:44ch}
@@ -94,7 +95,7 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
       <div class="rule"><b>1</b><p>Loop elke dag minimaal 10.000 stappen.<small>Onder de 10.000 is het 0 punten voor die dag.</small></p></div>
       <div class="rule"><b>2</b><p>Geef ’s avonds je stappen door.<small>Met een screenshot van je stappenteller.</small></p></div>
       <div class="rule"><b>3</b><p>Samen loop je verder.<small>Haalt iedereen 10.000+, dan krijgt het team bonuspunten.</small></p></div></div>
-    <div class="card privacy"><h2 style="color:var(--ink)">Privacy</h2><p>We gebruiken je gegevens alleen voor deze challenge en verwijderen ze na afloop. Je aanmelding aanpassen? Vul het formulier opnieuw in met hetzelfde e-mailadres.</p></div>
+    <div class="card privacy"><h2 style="color:var(--ink)">Privacy</h2><p>We gebruiken je gegevens alleen voor deze challenge en verwijderen ze na afloop. Iets aanpassen aan je aanmelding? Laat het de organisatie weten.</p></div>
   </div>
 </section>
 </main>
@@ -102,8 +103,9 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
 <script>
 (() => {
   const C = window.ARROWLINE_CONFIG || {}, $ = s => document.querySelector(s);
-  if (C.environment === "test") document.body.insertAdjacentHTML("afterbegin", `<div role="note" style="background:#28302D;color:#FFF4ED;text-align:center;font-size:.8125rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))"><b style="color:#F23F3F">Testomgeving</b> · niet de echte challenge, aanmeldingen worden na de test gewist</div>`);
+  if (C.environment === "test") document.body.insertAdjacentHTML("afterbegin", `<div role="note" style="position:relative;z-index:2;background:#28302D;color:#FFF4ED;text-align:center;font-size:.8125rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))"><b style="color:#F23F3F">Testomgeving</b> · niet de echte challenge, aanmeldingen worden na de test gewist</div>`);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const closed = st => { $("#box").innerHTML = `<div class="done" role="status"><div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10M7 19.5h10M8 4.5c0 4 8 4.5 8 7.5s-8 3.5-8 7.5M16 4.5c0 4-8 4.5-8 7.5"/></svg></div><h2>De challenge is begonnen.</h2><p>Aanmelden is gesloten sinds ${esc(new Date(st.start + "T12:00:00Z").toLocaleDateString("nl-NL", { day: "numeric", month: "long", timeZone: "UTC" }))}. Al aangemeld? Open de app en log in met je e-mailadres.</p><div class="acts"><a class="btn" href="app.html">Naar de app</a></div></div>`; };
   const show = t => { $("#msg").innerHTML = t ? `<div class="msg">${esc(t)}</div>` : ""; };
   if (!C.supabaseUrl || !C.supabaseAnonKey) { show("Het formulier is nog niet gekoppeld: vul supabaseUrl en supabaseAnonKey in config.js in."); $("#go").disabled = true; return; }
   const rpc = async (fn, body) => {
@@ -113,6 +115,7 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
   };
   const ics = () => { const s = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Arrowline//Stappenchallenge//NL\r\nBEGIN:VEVENT\r\nUID:stappenchallenge-2027@arrowline.nl\r\nDTSTAMP:20261201T000000Z\r\nDTSTART;VALUE=DATE:20270101\r\nDTEND;VALUE=DATE:20270201\r\nSUMMARY:Arrowline Stappenchallenge\r\nDESCRIPTION:31 dagen\\, minimaal 10.000 stappen per dag. Start 2027 goed\\, loop samen!\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s], { type: "text/calendar" })); a.download = "arrowline-stappenchallenge.ics"; document.body.appendChild(a); a.click(); a.remove(); };
+  if (C.supabaseUrl && C.supabaseAnonKey) rpc("registration_status").then(st => { if (st && st.open === false) closed(st); }).catch(() => {});
   $("#f").addEventListener("submit", async e => {
     e.preventDefault(); show("");
     if ($("#website").value) return;                                         // spamval: bots vullen dit verborgen veld in
