@@ -983,6 +983,14 @@ add("goes", "Goes", 3.8886, 51.504, "Zeeland", ["Op Zuid-Beveland, waar Goes lig
 add("middelburg", "Middelburg", 3.6109, 51.4988, "Zeeland", ["Middelburg is de hoofdstad van Zeeland.", "De Abdij van Middelburg wordt overtorend door de Lange Jan."], 0);
 add("zierikzee", "Zierikzee", 3.92, 51.65, "Zeeland", ["De Zeelandbrug bij Zierikzee, geopend in 1965, was lange tijd de langste brug van Europa.", "Zierikzee is een oude havenstad op Schouwen-Duiveland."]);
 add("hellevoetsluis", "Hellevoetsluis", 4.129, 51.824, "Zuid-Holland", ["Hellevoetsluis was eeuwenlang een belangrijke marinehaven.", "De Haringvlietdam, voltooid in 1971, sloot de zeearm af."]);
+/* Dorpen rond Beverwijk, voor korte rondes (zoals een pilot van een week) */
+add("heemskerk", "Heemskerk", 4.6714, 52.5111, "Noord-Holland", ["Slot Assumburg in Heemskerk is een middeleeuws kasteel. Tegenwoordig kun je er overnachten: er zit een hostel in.", "Schilder Maarten van Heemskerck werd hier in 1498 geboren en nam de naam van zijn dorp mee."]);
+add("castricum", "Castricum", 4.6694, 52.5486, "Noord-Holland", ["Castricum ligt aan de rand van het Noordhollands Duinreservaat, een van de grootste duingebieden van Nederland.", "Vanuit het dorp loop je door de duinen naar Castricum aan Zee."]);
+add("uitgeest", "Uitgeest", 4.7097, 52.5294, "Noord-Holland", ["Uitgeest ligt aan het Uitgeestermeer, geliefd bij zeilers en, als het hard vriest, bij schaatsers.", "Station Uitgeest is een knooppunt: hier komen de lijnen naar Alkmaar, Haarlem en Zaandam samen."]);
+add("egmond", "Egmond aan Zee", 4.6267, 52.6203, "Noord-Holland", ["De vuurtoren van Egmond aan Zee heet J.C.J. van Speijk, naar een marineofficier die in 1831 zijn eigen schip opblies.", "Egmond aan Zee is van oudsher een vissersdorp aan de Noordzee."]);
+add("bloemendaal", "Bloemendaal", 4.6219, 52.4064, "Noord-Holland", ["In Nationaal Park Zuid-Kennemerland bij Bloemendaal lopen wisenten, Europese bizons, vrij rond.", "Bloemendaal ligt tussen Haarlem en de duinen: vanaf hier loop je zo naar het strand."]);
+add("spaarndam", "Spaarndam", 4.6853, 52.4128, "Noord-Holland", ["In Spaarndam staat een beeldje van Hansje Brinker, het jongetje dat volgens de legende met zijn vinger een gat in de dijk dichthield.", "Spaarndam ligt aan het Spaarne, op de plek waar vroeger een dam het water tegenhield."]);
+add("krommenie", "Krommenie", 4.7625, 52.4994, "Noord-Holland", ["In Krommenie wordt al sinds 1899 linoleum gemaakt.", "Krommenie ligt in de Zaanstreek, een van de eerste industriegebieden van Europa."]);
 PL.ketelbrug = V("ketelbrug", "Ketelbrug", 5.615, 52.585);
 const ROUTES = {
   S: { name: "Randstad-ronde", ids: STOPS0.map(s => s.id), target: CFG.days * 15000 * CFG.stepKm },
@@ -2173,7 +2181,34 @@ function viewLiveAdmin() {
   ${q.length ? `<div class="lv-queue">${rows}</div>` : `<article class="card"><h2>Niks te doen</h2><p class="muted">Alle inzendingen zijn beoordeeld.</p></article>`}
   <p style="margin-top:16px"><button class="btn ghost" type="button" data-lv="qreload">Vernieuwen</button></p>
   <div class="cols2 lv-adm"><article class="card"><h2>Recent beoordeeld</h2><p class="small muted" style="margin-bottom:8px">Vergissing? Terugdraaien zet de inzending terug in de wachtrij.</p>${recent}</article>
+    ${CONF.environment === "test" ? `<article class="card" style="grid-column:1/-1"><h2>Wandelroutes berekenen</h2><p class="small muted" style="margin-bottom:10px">Alleen in de testomgeving. Je browser vraagt bij OpenStreetMap de looproutes tussen de plaatsen op (± 1 per seconde) en slaat ze op. Daarna maak ik er de vaste routes van. Je kunt dit venster gewoon open laten staan; afbreken en later verdergaan kan.</p><p id="lv-rb" class="small" role="status">${esc(RB.msg || "")}</p><button class="btn ghost" type="button" data-lv="routebuild"${RB.busy ? " disabled" : ""}>${RB.busy ? "Bezig…" : "Start berekenen"}</button></article>` : ""}
     <article class="card"><h2>Deelnemers</h2><p class="small muted" style="margin-bottom:8px">Alleen wie ingelogd heeft telt mee. Haal iemand die gestopt is uit de telling, zodat het team niet elke dag de bonus mist. Dit geldt voor de hele challenge.</p>${people}</article></div></div>`;
+}
+const RB = { busy: false, msg: "" };
+function rbPairs() {                                                // elke plaats met zijn 6 dichtstbijzijnde buren, binnen 75 km van Beverwijk
+  const home = PL.beverwijk.coord, pool = Object.values(PL).filter(p => !p.hidden && gcd(home, p.coord) <= 75), set = new Set();
+  pool.forEach(p => pool.filter(q => q !== p).map(q => [q, gcd(p.coord, q.coord)]).filter(x => x[1] <= 45).sort((x, y) => x[1] - y[1]).slice(0, 6)
+    .forEach(([q]) => set.add([p.id, q.id].sort().join("|"))));
+  return [...set].map(k => k.split("|"));
+}
+async function lvRouteBuild() {
+  if (RB.busy) return; RB.busy = true; const out = () => { const el = $("#lv-rb"); if (el) el.textContent = RB.msg; };
+  try {
+    const done = new Set(((await LV.sb.rpc("admin_route_legs_done")).data || []).map(x => typeof x === "string" ? x : Object.values(x)[0]));
+    const todo = rbPairs().filter(([a, b]) => !done.has(a + "|" + b)); let n = 0, fail = 0;
+    for (const [a, b] of todo) {
+      if (!(location.hash || "").startsWith("#beheer")) { RB.msg = `Gepauzeerd: ${n} van ${todo.length} klaar. Open Beheer en klik opnieuw om verder te gaan.`; break; }
+      const A = PL[a].coord, B = PL[b].coord, url = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${A[0]},${A[1]};${B[0]},${B[1]}?overview=full&geometries=polyline`;
+      let ok = false;
+      for (let t = 0; t < 3 && !ok; t++) { try { const r = await fetch(url); if (r.ok) { const j = await r.json(), rt = j.routes && j.routes[0];
+            if (rt) { const { error } = await LV.sb.rpc("admin_save_route_leg", { p_a: a, p_b: b, p_km: +(rt.distance / 1000).toFixed(3), p_poly: rt.geometry }); ok = !error; } }
+          } catch (e) {} if (!ok) await new Promise(r => setTimeout(r, 3000)); }
+      n++; if (!ok) fail++; RB.msg = `${n} van ${todo.length} routes${fail ? ` (${fail} mislukt)` : ""}: ${PL[a].name} – ${PL[b].name}`; out();
+      await new Promise(r => setTimeout(r, 1100));
+    }
+    if (n === todo.length) RB.msg = todo.length ? `Klaar: ${todo.length - fail} routes opgeslagen${fail ? `, ${fail} mislukt (klik nog een keer om die opnieuw te proberen)` : ""}.` : "Alle routes staan al klaar.";
+  } catch (e) { RB.msg = lvErr(e); }
+  RB.busy = false; liveRoute();
 }
 async function lvLoadQueue() {
   const [q, r, p] = await Promise.all([LV.sb.rpc("admin_queue"), LV.sb.rpc("admin_recent", { p_limit: 20 }), LV.sb.rpc("admin_participants")]);
@@ -2405,6 +2440,7 @@ document.addEventListener("click", async e => {
       if (ok && !steps) { const q = card.querySelector(".lv-qsteps"); q.focus(); q.classList.add("lv-need"); break; }
       await lvAdmin(b, () => ok ? LV.sb.rpc("admin_approve", { p_participant: r.participant_id, p_day: r.day, p_steps: steps }) : LV.sb.rpc("admin_reject", { p_participant: r.participant_id, p_day: r.day, p_reason: why }),
         `${ok ? "Goedgekeurd" : "Afgekeurd"}: ${r.name}, ${lvDayShort(r.day)}.`); break; }
+    case "routebuild": if (CONF.environment === "test" && LC.admin) { b.disabled = true; b.textContent = "Bezig…"; lvRouteBuild(); } break;
     case "qrevert": { const r = (LC.recent || [])[+v]; if (!r || LC.adminBusy) break;
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Terugdraaien"; } }, 4000); break; }
       await lvAdmin(b, () => LV.sb.rpc("admin_revert", { p_participant: r.participant_id, p_day: r.day }), `Teruggedraaid: ${r.name}, ${lvDayShort(r.day)} staat weer in de wachtrij.`); break; }
