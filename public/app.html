@@ -2151,7 +2151,7 @@ const bustKey = w => `al-bust-${LV.me && LV.me.id}-${w.day}-${w.at}`;
 function lvBusted(onSteps) {
   const w = (LC.warn || []).slice(-1)[0]; if (!w) return "";
   try { if (localStorage.getItem(bustKey(w))) return ""; } catch (e) {}
-  const n = w.nth || 1, pool = n >= 2 ? BUSTED_AGAIN : BUSTED, h = [...String(LV.me.id) + w.day].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const n = w.nth || 1, pool = n >= 2 ? BUSTED_AGAIN : BUSTED, h = [...String(LV.me.id) + w.day + (w.at || "")].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const cur = myDay(w.day), open = w.day >= isoOf(Math.max(1, dayNo(todayISO()) - LV.ch.backfill_days)) && w.day <= todayISO() && !(cur && (cur.status === "ok" || cur.status === "pending"));
   const when = fmtISO(w.day, { weekday: "long", day: "numeric", month: "long" });
   return `<article class="card busted" role="alert" style="margin-bottom:20px"><div class="bz-ic" aria-hidden="true">🕵️</div><div><span class="eyebrow">Waarschuwing · ${esc(lvDayShort(w.day))}${n >= 2 ? ` · ${n}e keer` : ""}</span><h2>Betrapt.</h2><p class="bz-quote">${esc(pool[h % pool.length])}</p>
