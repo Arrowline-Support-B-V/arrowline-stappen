@@ -1039,7 +1039,31 @@ function legInfo(km) {
   return { prev: DEST[i], next: DEST[nextI], toGo: Math.max(0, DEST[nextI].cum - km), fromPrev: km - DEST[i].cum, reached: DEST.filter((d, k) => k > 0 && d.cum <= km), finished: km >= ROUTE_KM };
 }
 const whereText = km => { const li = legInfo(km); return li.finished ? "bij de finish in Beverwijk" : li.fromPrev < 1.5 ? `in ${li.prev.name}` : li.toGo < 1.5 ? `bij ${li.next.name}` : `tussen ${li.prev.name} en ${li.next.name}`; };
-const kmOf = steps => Math.min(steps / PROG_STEPS, 1) * ROUTE_KM;
+const kmOf = steps => Math.min(steps * CFG.stepKm, ROUTE_KM);                 // echte loopafstand: 0,75 m per stap
+
+/* ───────── Wandelronde op maat: lengte = dagen × 15.000 stappen, meer deelnemers = meer plaatsen ─────────
+   De looproutes tussen plaatsen komen van OpenStreetMap (voetganger) en staan vast in data/route-legs.json;
+   welke plaatsen bij welke lengte en welk aantal passen, staat in data/route-table.json (vooraf berekend). */
+let WALKP = null;
+const walkData = () => WALKP || (WALKP = Promise.all(["./data/route-legs.json", "./data/route-table.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))).catch(() => { WALKP = null; return null; }));
+const walkStops = people => Math.max(4, Math.min(16, Math.round(3 + people / 3)));
+function polyDec(p) { const o = []; let i = 0, la = 0, ln = 0; while (i < p.length) { for (let k = 0; k < 2; k++) { let sh = 0, r = 0, b; do { b = p.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const d = r & 1 ? ~(r >> 1) : r >> 1; if (k) ln += d; else la += d; } o.push([ln / 1e5, la / 1e5]); } return o; }
+function setWalkRoute(data, days, people) {
+  if (!data) return false; const [L, T] = data, d = Math.max(5, Math.min(40, days)), n = walkStops(people), ids = T.routes[d + "_" + n];
+  if (!ids || !ids.every(id => PL[id])) return false;
+  const seq = ["beverwijk", ...ids, "beverwijk"], way = ["beverwijk", ...ids].map(id => ({ ...PL[id], minK: 0, hidden: false })), pts = [], cum = []; let acc = 0;
+  for (let i = 1; i < seq.length; i++) {
+    const a = seq[i - 1], b = seq[i], fw = L.legs[a + "|" + b], leg = fw || L.legs[b + "|" + a]; if (!leg) return false;
+    let c = polyDec(leg[1]); if (!fw) c.reverse(); c = [PL[a].coord, ...c, PL[b].coord];
+    let geo = 0; for (let j = 1; j < c.length; j++) geo += gcd(c[j - 1], c[j]); const f = leg[0] / Math.max(geo, 1e-6);   // afstand volgens de looproute
+    way[i - 1].cum = acc;
+    for (let j = i === 1 ? 0 : 1; j < c.length; j++) { if (j) acc += gcd(c[j - 1], c[j]) * f; pts.push(c[j]); cum.push(acc); }
+  }
+  STOPS = way.slice(); FINISH_STOP = { id: "finish", name: "Beverwijk", note: "Finish", coord: PL.beverwijk.coord, minK: 0, hidden: false, facts: PL.beverwijk.facts, cum: acc };
+  WAY = [...way, FINISH_STOP]; ROUTE_KM = acc; ROUTE_PTS = pts; ROUTE_CUM = cum; DEST = WAY.slice(); UD = DEST.filter(x => x.id !== "finish");
+  ROUTE_INFO = { key: "walk", name: "Wandelronde", provs: [...new Set(UD.map(x => x.prov).filter(Boolean))], days: d, people, stops: UD.length - 1 };
+  return true;
+}
 
 /* ───────── Avatars (built-in library, no photos) ───────── */
 const C = { arrow: "#F23F3F", line: "#BF2E3F", paper: "#FFF4ED", ink: "#28302D", grey: "#E4DEDC", greyD: "#BBB8B5" };
@@ -1588,7 +1612,7 @@ function viewDashboard() {
     <div class="count"><b class="tn">${left}</b><span>dagen tot de finish</span></div></header>
   ${bustedCard(ME)}
   <section class="stage"><div class="map-host hero-map" data-map="dash">
-    <div class="map-ui map-chip">${esc(ROUTE_INFO.name)} <span>${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies</span></div>
+    <div class="map-ui map-chip">${esc(ROUTE_INFO.name)} <span>${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}</span></div>
     <div class="map-ui map-open"><a href="#map">Open volledige kaart</a></div>
     <div class="map-ui map-place" data-place hidden></div>
     <div class="map-ui map-cap" data-caption>${mapCaption(teamById(state.mapTeam))}</div>${mapCtl()}</div></section>
@@ -1683,7 +1707,7 @@ function viewJourney() {
     return `<details class="leg2${passed ? " done" : ""}${cur ? " cur" : ""}"${open ? " open" : ""}><summary><span class="dot"><i></i></span><div class="lg-h"><b>${esc(d.name)}${i === 0 ? " · start" : ""}</b><span class="small muted">${sub}</span></div><span class="lg-t">${tag}</span><span class="km">${fmt1(d.cum)} km</span><span class="chev" aria-hidden="true"></span></summary>
       <ul class="facts">${(d.facts || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>${TEAMS.length > 1 ? `<p class="small muted arr">${TEAMS.map(x => x.arrive[i] ? `${esc(x.name)} ${i === 0 ? "gestart" : "kwam aan"} op ${dFmt(x.arrive[i])}` : `${esc(x.name)}: nog niet`).slice(0, 6).join(" · ")}</p>` : ""}</details>`;
   }).join("");
-  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
   <div class="route-layout"><article class="card"><div class="legs-head"><h2>Plaatsen op de route</h2><button class="link small" data-action="legsall">Alle weetjes tonen</button></div><div class="legs2">${legs}</div></article>
   <aside class="route-side" aria-label="Jouw team op de route"><article class="card"><span class="eyebrow">${esc(t.name)} nu</span><p class="big">${fmt1(t.km)}<span class="of">km</span></p><p class="small muted" style="margin:-4px 0 14px">${fmt(pct)}% van de ronde · ${esc(whereText(t.km))}</p>${strip(t.km, { labels: false })}
       <div class="kpi"><span class="eyebrow">Volgende plaats</span><p><b style="font-size:1.3rem">${esc(li.next.name)}</b> <span class="small muted">nog ${fmt1(li.toGo)} km${eta ? `, ongeveer ${eta} ${eta === 1 ? "dag" : "dagen"}` : ""}</span></p></div>
@@ -1925,7 +1949,8 @@ async function lvLoad() {
   const e = c.error || tm.error || (me.error && !LV.notReg && !LV.notAssigned && !LV.closed ? me.error : null); if (e) throw e;
   if (!c.data || !c.data.length) throw new Error("Challenge-instellingen ontbreken in de database");
   LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = me.error ? null : (Array.isArray(me.data) ? me.data[0] : me.data) || null; LV.loaded = true; LV.loadedFor = todayISO(); LV.loadedAt = Date.now();
-  N_TEAMS = Math.max(2, LV.teams.length); setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
+  N_TEAMS = Math.max(2, LV.teams.length); const walk = await walkData(), people = LV.teams.reduce((s, t) => s + (+t.members || 0), 0);
+  if (!setWalkRoute(walk, LV.ch.days, people)) setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
   try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
 async function startLive() {
@@ -2029,7 +2054,7 @@ function viewPreStart() {
   <div class="cols2 block"><article class="card"><span class="eyebrow">Jouw team</span>${my ? `<h2 style="display:flex;gap:12px;align-items:center;margin-top:10px">${mark(my, 36)} ${esc(my.name)}</h2><p class="muted" style="margin:6px 0 14px">${esc(my.charity || "Goed doel volgt")} · ${my.members} ${my.members === 1 ? "deelnemer" : "deelnemers"}</p>` : ""}
       <p class="small muted">De organisatie heeft je in dit team ingedeeld.</p></article>
     <article class="card"><span class="eyebrow">Zo werkt het</span><ul class="facts" style="margin-top:12px"><li>Loop elke dag minimaal ${fmt(LV.ch.min_steps)} stappen.</li><li>Maak ’s avonds een screenshot van je stappenteller en upload hem in de app.</li><li>Haalt iedereen in je team ${fmt(LV.ch.min_steps)}+, dan krijgt het team +${LV.ch.team_bonus} bonuspunten.</li></ul><p class="small" style="margin-top:12px"><a class="link" href="#regels">Alle spelregels</a></p></article></div>
-  <div class="cols2 block">${install}<article class="card"><span class="eyebrow">De ronde</span><h2 style="margin-top:10px">${esc(ROUTE_INFO.name)}</h2><p class="muted" style="margin:6px 0 14px">${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies. Alle teams starten in Beverwijk.</p>${strip(0, { you: false })}<p class="small" style="margin-top:10px"><a class="link" href="#route">Bekijk de route en de weetjes</a></p></article></div>
+  <div class="cols2 block">${install}<article class="card"><span class="eyebrow">De ronde</span><h2 style="margin-top:10px">${esc(ROUTE_INFO.name)}</h2><p class="muted" style="margin:6px 0 14px">${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}. Alle teams starten in Beverwijk.</p>${strip(0, { you: false })}<p class="small" style="margin-top:10px"><a class="link" href="#route">Bekijk de route en de weetjes</a></p></article></div>
   <article class="card block"><span class="eyebrow">Teams · ${T.reduce((a, t) => a + t.members, 0)} deelnemers in de app</span>${T.map((t, i) => `<div class="mini-row${t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${i + 1}</span>${mark(t, 28)}<span class="nm">${esc(t.name)}<small class="muted" style="display:block;font-weight:400">${esc(t.charity || "Goed doel volgt")}</small></span><span class="km">${t.members}</span></div>`).join("")}</article></div>`;
 }
 const FORM_URL = CONF.registrationUrl || "./";
@@ -2046,10 +2071,10 @@ function viewLvError(e) { return `<div class="view"><header class="head"><div><p
 function viewLvRoute() {
   const legs = DEST.map((d, i) => d.id === "finish" ? `<div class="leg2 fin"><span class="dot"><i></i></span><div class="lg-h"><b>Finish: Beverwijk</b><span class="small muted">${fmt1(d.cum - DEST[i - 1].cum)} km vanaf ${esc(DEST[i - 1].name)}</span></div><span class="km">${fmt1(d.cum)} km</span></div>`
     : `<details class="leg2"${i === 0 ? " open" : ""}><summary><span class="dot"><i></i></span><div class="lg-h"><b>${esc(d.name)}${i === 0 ? " · start" : ""}</b><span class="small muted">${d.prov ? esc(d.prov) + " · " : ""}${i === 0 ? "Arrowline-kantoor" : `${fmt1(d.cum - DEST[i - 1].cum)} km vanaf ${esc(DEST[i - 1].name)}`}</span></div><span class="lg-t"></span><span class="km">${fmt1(d.cum)} km</span><span class="chev" aria-hidden="true"></span></summary><ul class="facts">${(d.facts || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul></details>`).join("");
-  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
   <div class="route-layout"><article class="card"><div class="legs-head"><h2>Plaatsen op de route</h2><button class="link small" data-action="legsall">Alle weetjes tonen</button></div><div class="legs2">${legs}</div></article>
-  <aside class="route-side" aria-label="Over de route"><article class="card"><span class="eyebrow">Vóór de start</span><p style="margin:10px 0 0">Op 1 januari vertrekken alle teams uit Beverwijk. Hoe verder je team loopt, hoe meer plaatsen jullie onderweg tegenkomen.</p><p class="small muted" style="margin-top:12px">Gemiddeld ${fmt(15000)} stappen per teamlid per dag = de hele ronde in ${LV.ch ? LV.ch.days : 31} dagen.</p></article>
-    <article class="card"><h2>De route groeit mee</h2><p class="small muted" style="margin-bottom:12px">Hoe meer teams, hoe langer de ronde.</p>${ROUTE_TABLE.map(r => `<div class="cprow${r.key === ROUTE_INFO.key ? " done" : ""}" style="grid-template-columns:14px minmax(0,1fr) auto"><i></i><span><b class="sb">${esc(r.name)}</b><br><span class="small muted">${r.teams} · ${r.provs} provincies</span></span><span class="km">${fmt(r.km)} km</span></div>`).join("")}</article></aside></div></div>`;
+  <aside class="route-side" aria-label="Over de route"><article class="card"><span class="eyebrow">Vóór de start</span><p style="margin:10px 0 0">Op 1 januari vertrekken alle teams uit Beverwijk. Hoe verder je team loopt, hoe meer plaatsen jullie onderweg tegenkomen.</p><p class="small muted" style="margin-top:12px">Gemiddeld ${fmt(15000)} stappen per teamlid per dag = de hele ronde in ${LV.ch ? LV.ch.days : 31} dagen. Elke stap telt als 0,75 meter.</p></article>
+    ${ROUTE_INFO.key === "walk" ? `<article class="card"><h2>Op maat gemaakt</h2><p style="margin-top:8px">${ROUTE_INFO.days} dagen × ${fmt(15000)} stappen × 0,75 m = <b>${fmt(ROUTE_KM)} km</b> over echte wandel- en fietspaden.</p><p class="small muted" style="margin-top:10px">Met ${ROUTE_INFO.people} deelnemers komen jullie langs ${ROUTE_INFO.stops} plaatsen. Hoe meer deelnemers, hoe meer plaatsen onderweg.</p><p class="small muted" style="margin-top:10px">Looproutes: © OpenStreetMap-bijdragers.</p></article>` : `<article class="card"><h2>De route groeit mee</h2><p class="small muted" style="margin-bottom:12px">Hoe meer teams, hoe langer de ronde.</p>${ROUTE_TABLE.map(r => `<div class="cprow${r.key === ROUTE_INFO.key ? " done" : ""}" style="grid-template-columns:14px minmax(0,1fr) auto"><i></i><span><b class="sb">${esc(r.name)}</b><br><span class="small muted">${r.teams} · ${r.provs} provincies</span></span><span class="km">${fmt(r.km)} km</span></div>`).join("")}</article>`}</aside></div></div>`;
 }
 function viewLvProfile() {
   const T = liveTeams(), my = T.find(t => t.id === LV.me.team_id);
