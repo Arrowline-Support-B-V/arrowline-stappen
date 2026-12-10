@@ -991,7 +991,7 @@ const ROUTES = {
 };
 const routeLen = k => { if (ROUTES[k].target) return ROUTES[k].target; const l = [...ROUTES[k].ids.map(id => PL[id]), PL.beverwijk]; return l.reduce((s, w, i) => i ? s + gcd(l[i - 1].coord, w.coord) : 0, 0); };
 const ROUTE_TABLE = [["S", "2–3 teams"], ["M", "4–7 teams"], ["L", "8–12 teams"]].map(([k, teams]) => ({ key: k, teams, name: ROUTES[k].name, km: routeLen(k), provs: new Set(ROUTES[k].ids.map(id => PL[id].prov).filter(Boolean)).size, places: ROUTES[k].ids.filter(id => !PL[id].hidden).length }));
-let PROG_STEPS = CFG.days * 15000;                        // 465.000 stappen gemiddeld per teamlid = de hele ronde, hoe lang die ook is
+const PROG_STEPS = CFG.days * 15000;                      // 465.000 stappen = de hele ronde: 0,75 m per stap, dus de km zijn echte loopafstand
 let STOPS, FINISH_STOP, WAY, ROUTE_KM, DEST, UD, ROUTE_PTS, ROUTE_CUM, ROUTE_INFO;
 function setRoute(key) {
   const R = ROUTES[key]; STOPS = R.ids.map(id => PL[id]);
@@ -1152,7 +1152,7 @@ function buildWorld(total) {
   state.mapTeam = ME.team;
 }
 const teamById = id => TEAMS.find(t => t.id === +id), personById = id => PEOPLE.find(p => p.id === +id), userTeam = () => teamById(ME.team);
-const rankTeams = () => { const rows = TEAMS.map(t => ({ t, score: t.score, avg: t.avgPts, bonus: t.bonusDays, ms: t.members.length })); rows.sort((a, b) => b.score - a.score || b.bonus - a.bonus || a.t.name.localeCompare(b.t.name)); rows.forEach((r, i) => r.rank = i + 1); return rows; };
+const rankTeams = () => { const rows = TEAMS.map(t => ({ t, score: t.score, avg: t.avgPts, bonus: t.bonusDays, ms: t.members.length })); rows.sort((a, b) => b.score - a.score || b.bonus - a.bonus || (b.t.km || 0) - (a.t.km || 0) || a.t.name.localeCompare(b.t.name)); rows.forEach((r, i) => r.rank = i + 1); return rows; };
 const rankPeople = () => { const rows = PEOPLE.map(p => ({ p, points: p.points, hit: p.hit })); rows.sort((a, b) => b.points - a.points || b.hit - a.hit || a.p.name.localeCompare(b.p.name)); rows.forEach((r, i) => r.rank = i + 1); return rows; };
 buildWorld(60);
 /* ───────── Components ───────── */
@@ -1919,7 +1919,7 @@ async function lvLoad() {
   const msg = me.error ? (me.error.message || "") : ""; LV.notReg = /Niet aangemeld/i.test(msg); LV.notAssigned = /Nog niet ingedeeld/i.test(msg); LV.closed = /gesloten/i.test(msg);
   const e = c.error || tm.error || (me.error && !LV.notReg && !LV.notAssigned && !LV.closed ? me.error : null); if (e) throw e;
   if (!c.data || !c.data.length) throw new Error("Challenge-instellingen ontbreken in de database");
-  LV.ch = c.data[0]; PROG_STEPS = (LV.ch.days || CFG.days) * 15000; LV.teams = tm.data || []; LV.me = me.error ? null : (Array.isArray(me.data) ? me.data[0] : me.data) || null; LV.loaded = true; LV.loadedFor = todayISO(); LV.loadedAt = Date.now();
+  LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = me.error ? null : (Array.isArray(me.data) ? me.data[0] : me.data) || null; LV.loaded = true; LV.loadedFor = todayISO(); LV.loadedAt = Date.now();
   N_TEAMS = Math.max(2, LV.teams.length); setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
   try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
