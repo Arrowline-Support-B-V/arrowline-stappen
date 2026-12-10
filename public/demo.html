@@ -1586,11 +1586,17 @@ const BUSTED = [
   "Dit is officieel de mooiste screenshot die we vandaag hebben afgekeurd. Gefeliciteerd, denken we.",
   "Goed nieuws: je creativiteit is uitstekend. Minder goed nieuws: dit is een stappenchallenge, geen kunstwedstrijd.",
   "Indrukwekkend. Je duim heeft vandaag duidelijk meer gelopen dan jij.",
+  "Mooie stappen! Alleen jammer dat ze in Photoshop zijn gezet.",
+  "Je stappenteller zegt ‘wauw’. Onze controle zegt ‘ho eens even’.",
+  "We geloven echt dat je het geprobeerd hebt. Alleen niet met lopen.",
+  "Spannend nieuws: deze screenshot gaat de geschiedenis in. Alleen niet in de ranglijst.",
 ];
 const BUSTED_AGAIN = [
   "Alweer? We beginnen je werk te herkennen. Misschien moet je een eigen tentoonstelling overwegen.",
   "Tweede poging, zelfde controle, zelfde uitslag. Je doorzettingsvermogen is bewonderenswaardig. Zet het eens in voor lopen.",
   "We hebben je screenshot ingelijst. In de map ‘Nice try’.",
+  "Je bent consequent, dat moet gezegd. Nu nog consequent lopen.",
+  "Onze controle stuurt je de groeten. Ze kent je inmiddels bij naam.",
 ];
 const bustedLine = (p, day, n) => (n >= 2 ? BUSTED_AGAIN : BUSTED)[(p.id * 7 + day) % (n >= 2 ? BUSTED_AGAIN.length : BUSTED.length)];
 function bustedCard(p) {
@@ -2135,7 +2141,7 @@ function viewLiveHome() {
   return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">${esc(cap1(fmtISO(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })))} · dag ${d} van ${LV.ch.days}</p><h1>${greet}, ${esc(LV.me.name.split(" ")[0])}.</h1>
     <p class="lede">Je loopt mee in ${esc(t.name)}${t.charity ? `, voor ${esc(t.charity)}` : ""}. ${mr ? `Jullie staan ${mr.rank}e van ${rk.length}, ${esc(whereText(t.km))}.` : ""}</p></div>
     <div class="count"><b class="tn">${LV.ch.days - d}</b><span>${LV.ch.days - d === 1 ? "dag" : "dagen"} te gaan</span></div></header>
-  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in het teamgemiddelde, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${LC.warn.length ? `<div class="lv-msg err" role="alert">Er is ${LC.warn.length === 1 ? "een screenshot" : LC.warn.length + " screenshots"} van je afgekeurd omdat hij bewerkt leek. Netjes je eigen stappen doorgeven, dan is er niks aan de hand.</div>` : ""}
+  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in het teamgemiddelde, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${lvBusted()}
   <div class="cols2 block">${act}
     <article class="card"><span class="eyebrow">Jouw stappen · laatste 7 dagen</span><div class="lv-days">${last7.join("")}</div><p class="small muted" style="margin-top:10px">Punten per goedgekeurde dag. “…” = in behandeling, “–” = niet doorgegeven.</p>
       <div class="kv" style="margin-top:14px"><div><span class="eyebrow">Jouw punten</span><b>${me ? me.points : 0}</b></div><div><span class="eyebrow">Dagen 10.000+</span><b>${me ? me.days_hit : 0}</b></div></div></article></div>
@@ -2143,6 +2149,18 @@ function viewLiveHome() {
     <article class="card"><span class="eyebrow">Stand${DONE ? ` na dag ${DONE}` : ""}</span>${rk.map(r => `<div class="mini-row${r.t.id === t.id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${esc(r.t.charity || "")}</small></span><span class="km">${DONE ? fmt1(r.t.score) + " pnt" : fmt1(r.t.km) + " km"}</span></div>`).join("")}${DONE ? "" : `<p class="small muted" style="margin-top:10px">De punten tellen na de eerste afgeronde dag.</p>`}<p class="small" style="margin-top:12px"><a class="link" href="#leaderboard">Volledige ranglijst</a></p></article></div></div>`;
 }
 
+/* Betrapt (live): de laatste afkeuring wegens bewerken/AI, met een sarcastische grap. Alleen zichtbaar voor de deelnemer zelf. */
+const bustKey = w => `al-bust-${LV.me && LV.me.id}-${w.day}-${w.at}`;
+function lvBusted(onSteps) {
+  const w = (LC.warn || []).slice(-1)[0]; if (!w) return "";
+  try { if (localStorage.getItem(bustKey(w))) return ""; } catch (e) {}
+  const n = w.nth || 1, pool = n >= 2 ? BUSTED_AGAIN : BUSTED, h = [...String(LV.me.id) + w.day].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const cur = myDay(w.day), open = w.day >= isoOf(Math.max(1, dayNo(todayISO()) - LV.ch.backfill_days)) && w.day <= todayISO() && !(cur && (cur.status === "ok" || cur.status === "pending"));
+  const when = fmtISO(w.day, { weekday: "long", day: "numeric", month: "long" });
+  return `<article class="card busted" role="alert" style="margin-bottom:20px"><div class="bz-ic" aria-hidden="true">🕵️</div><div><span class="eyebrow">Waarschuwing · ${esc(lvDayShort(w.day))}${n >= 2 ? ` · ${n}e keer` : ""}</span><h2>Betrapt.</h2><p class="bz-quote">${esc(pool[h % pool.length])}</p>
+    <p class="muted">Je screenshot van ${esc(when)} lijkt bewerkt of met AI gemaakt en telt niet mee. ${open ? "Upload een echte screenshot, dan telt je dag gewoon alsnog." : "Voor die dag is het te laat, maar morgen is er weer een nieuwe kans."}</p>
+    <div class="bz-act">${open ? (onSteps ? `<button class="btn" type="button" data-lv="pickday" data-v="${esc(w.day)}">Echte screenshot uploaden</button>` : `<a class="btn" href="#stappen" data-lv="bustpick" data-v="${esc(w.day)}">Echte screenshot uploaden</a>`) : ""}<button class="btn ghost" type="button" data-lv="bustok">Oké, oké</button></div><p class="small muted" style="margin-top:12px">Alleen jij ziet dit bericht.</p></div></article>`;
+}
 function viewLiveSteps() {
   LC.ocr = null;
   const d = liveDayNow(), first = Math.max(1, dayNo(todayISO()) - LV.ch.backfill_days), flash = LC.flash; LC.flash = null;
@@ -2150,7 +2168,7 @@ function viewLiveSteps() {
   const can = iso => { const s = myDay(iso); return !s || s.status !== "ok"; };
   const pick = LC.pick && days.includes(LC.pick) && can(LC.pick) ? LC.pick : days.find(can);
   const hist = []; for (let n = d; n >= 1; n--) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; hist.push(`<div class="lv-hrow"><span>${esc(lvDayShort(iso))}</span><span>${s ? (s.steps || st !== "pending" ? fmt(s.steps) : "?") : "–"}</span>${chip(st)}<span class="km">${s && st === "ok" ? ptsFor(s.steps) + " pnt" : ""}</span>${s && s.reason && st === "rejected" ? `<small class="muted" style="grid-column:1/-1">${esc(s.reason)}</small>` : ""}</div>`); }
-  return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, en upload hem. De app leest het aantal stappen zelf uit; jij controleert het. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, en upload hem. De app leest het aantal stappen zelf uit; jij controleert het. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>${lvBusted(true)}
   ${flash ? msgBox(flash) : ""}
   <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate><div id="lv-form-msg">${LC.msg ? msgBox(LC.msg) : ""}</div>
     ${pick ? `<span class="lab" id="lv-dayl" style="font-weight:600">Welke dag?</span><div class="lv-picks" role="radiogroup" aria-labelledby="lv-dayl">${days.map(iso => { const s = myDay(iso), st = s ? s.status : "none", ok = can(iso); return `<button type="button" class="lv-pick${iso === pick ? " on" : ""}" role="radio" aria-checked="${iso === pick}" data-lv="pickday" data-v="${iso}"${ok ? "" : " disabled"}><b>${esc(lvDayShort(iso))}</b>${chip(st)}</button>`; }).join("")}</div>
@@ -2465,6 +2483,8 @@ document.addEventListener("click", async e => {
       if (ok && !steps) { const q = card.querySelector(".lv-qsteps"); q.focus(); q.classList.add("lv-need"); break; }
       await lvAdmin(b, () => ok ? LV.sb.rpc("admin_approve", { p_participant: r.participant_id, p_day: r.day, p_steps: steps }) : LV.sb.rpc("admin_reject", { p_participant: r.participant_id, p_day: r.day, p_reason: why }),
         `${ok ? "Goedgekeurd" : "Afgekeurd"}: ${r.name}, ${lvDayShort(r.day)}.`); break; }
+    case "bustok": { const w = (LC.warn || []).slice(-1)[0]; if (w) { try { localStorage.setItem(bustKey(w), "1"); } catch (e) {} } const c = b.closest(".busted"); if (c) c.remove(); break; }
+    case "bustpick": LC.pick = v; break;
     case "routebuild": if (CONF.environment === "test" && LC.admin) { b.disabled = true; b.textContent = "Bezig…"; lvRouteBuild(); } break;
     case "qrevert": { const r = (LC.recent || [])[+v]; if (!r || LC.adminBusy) break;
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Terugdraaien"; } }, 4000); break; }
