@@ -1116,8 +1116,9 @@ function recalc() {                                                             
     const n = t.members.length, last = DONE - 1;
     t.dayAvg = Array.from({ length: D }, (_, i) => t.members.reduce((s, m) => s + m.pts[i], 0) / n);                  // average points per team member
     t.allIn = Array.from({ length: D }, (_, i) => t.members.every(m => m.status[i] === "ok" && m.steps[i] >= CFG.min)); // everyone on 10,000+ → team bonus
-    t.dayScore = t.dayAvg.map((a, i) => a + (t.allIn[i] ? CFG.bonus : 0));
-    t.score = t.dayScore.slice(0, DONE).reduce((a, b) => a + b, 0);                                                    // final score = sum of the daily averages (+ bonuses), finished days only
+    t.dayTot = Array.from({ length: D }, (_, i) => t.members.reduce((s, m) => s + m.pts[i], 0));                       // opgetelde punten van het team
+    t.dayScore = t.dayTot.map((a, i) => a + (t.allIn[i] ? CFG.bonus : 0));
+    t.score = t.dayScore.slice(0, DONE).reduce((a, b) => a + b, 0);                                                    // eindscore = alle punten van het team opgeteld (+ bonussen), alleen afgeronde dagen
     t.bonusDays = t.allIn.slice(0, DONE).filter(Boolean).length;
     t.avgPts = t.dayAvg.slice(0, DONE).reduce((a, b) => a + b, 0) / DONE;
     t.okLast = t.members.filter(m => m.status[last] === "ok").length; t.inLast = t.members.filter(m => m.status[last] === "ok" && m.steps[last] >= CFG.min).length;
@@ -1544,7 +1545,7 @@ const TIPS = [
   "Onder de 10.000 stappen krijg je 0 punten voor die dag. Het minimum is dus geen advies, maar een spelregel.",
   "Boven de 20.000 stappen krijg je 13 punten, minder dan de 16 van 17.500 tot 19.999. Meer is niet altijd beter. Slim lopen wint.",
   "Halen alle teamleden op één dag minimaal 10.000 stappen? Dan verdient het team +5 bonuspunten. Check even of je collega’s er al zijn.",
-  "De teamscore is het gemiddelde aantal punten per teamlid. Zo telt iedereen mee, ook als de teams niet even groot zijn.",
+  "De teamscore is de optelsom van de punten van alle teamleden. Elke stap van elk teamlid telt mee.",
   "Dertig minuten wandelen is al snel zo’n 3.000 stappen. Drie rondjes verspreid over de dag en je zit op de helft.",
   "Bellen? Loop door. Een gesprek van tien minuten is zo’n duizend stappen.",
   "Elke dag telt. Een dag onder de 10.000 levert niets op, dus plan hem vooruit.",
@@ -1553,7 +1554,7 @@ const TIPS = [
   "Samen lopen maakt de teambonus makkelijker. Spreek een lunchrondje af.",
   "Een flinke wandelpas is zo’n 100 stappen per minuut. Dan haal je 10.000 stappen in een uur of anderhalf.",
   "Weekenddagen tellen precies zo mee als werkdagen. Zaterdag is een uitstekende dag voor een lang rondje.",
-  "Constante dagen winnen het van één piekdag. Het gemiddelde bepaalt de stand.",
+  "Constante dagen winnen het van één piekdag. Alle punten samen bepalen de stand.",
   "Lopend vergaderen mag. Het is bovendien bewezen minder slaapverwekkend dan zitten.",
   "Staan je stappen er niet? Open de app even en laat je telefoon synchroniseren.",
 ];
@@ -1672,9 +1673,9 @@ function viewTeams() {
   const members = N_TEAMS === 2 ? rows.map(r => `<article class="card"><h2>${mark(r.t, 28)} ${esc(r.t.name)}</h2><p class="small muted" style="margin-bottom:8px">Top 5 na dag ${DONE}.</p><div class="mlist">${memberRows(r.t, 5)}</div><a class="link small more-l" href="#team-${r.t.id}">Alle ${r.t.members.length} leden bekijken</a></article>`).join("")
     : `<article class="card"><h2>${mark(userTeam(), 28)} ${esc(userTeam().name)} · jouw team</h2><p class="small muted" style="margin-bottom:8px">Op volgorde van punten na dag ${DONE}.</p><div class="mlist">${memberRows(userTeam(), 5)}</div><a class="link small more-l" href="#team-${userTeam().id}">Alle ${userTeam().members.length} leden bekijken</a></article>
        <article class="card"><h2>Alle teams</h2><p class="small muted" style="margin-bottom:10px">Open een teampagina voor de leden en de dagscores.</p>${rows.map(r => `<a class="mini-row${r.t.id === ME.team ? " me" : ""}" href="#team-${r.t.id}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.ms} deelnemers</small></span><span class="km">${fmt1(r.score)} pnt</span></a>`).join("")}</article>`;
-  return `<div class="view"><header class="head"><div><p class="kicker">${TEAMS.length} teams · ${PEOPLE.length} deelnemers · na dag ${DONE}</p><h1>Teams</h1><p class="lede">De teamscore is het gemiddelde aantal punten per teamlid, elke dag opnieuw. Alle daggemiddelden samen, plus bonuspunten, vormen de eindscore.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">${TEAMS.length} teams · ${PEOPLE.length} deelnemers · na dag ${DONE}</p><h1>Teams</h1><p class="lede">De teamscore is de optelsom van de punten van alle teamleden, elke dag opnieuw. Alle dagen samen, plus bonuspunten, vormen de eindscore.</p></div></header>
   <div class="vs${N_TEAMS > 3 ? " many" : ""}">${rows.map(teamHero).join("")}</div>
-  <article class="card block"><h2>Dag voor dag</h2><p class="small muted">Gemiddelde punten per teamlid per dag, plus bonus. Een stip erboven betekent: iedereen haalde ${fmt(CFG.min)}+ en het team kreeg +${CFG.bonus}.${N_TEAMS > 3 ? " Hier: jouw team en de top drie." : ""}</p>
+  <article class="card block"><h2>Dag voor dag</h2><p class="small muted">Punten van het hele team per dag, plus bonus. Een stip erboven betekent: iedereen haalde ${fmt(CFG.min)}+ en het team kreeg +${CFG.bonus}.${N_TEAMS > 3 ? " Hier: jouw team en de top drie." : ""}</p>
     <div class="legend">${chart.map(t => `<span>${mark(t, 18)} ${esc(t.name)}</span>`).join("")}<span class="lg-b"><i></i> Teambonus</span></div>${dayChart(chart)}</article>
   <div class="cols2 block">${members}</div></div>`;
 }
@@ -1690,7 +1691,7 @@ function viewTeam(id) {
   <article class="card block"><h2>Route</h2>${strip(t.km)}<p class="small muted" style="margin-bottom:12px">Voortgang is het gemiddelde aantal getelde stappen per teamlid (maximaal ${fmt(CFG.cap)} per dag). Volgende plaats: <b class="sb">${esc(li.next.name)}</b>, nog ${fmt1(li.toGo)} km.</p>
     <div class="chips">${DEST.filter((d, i) => i > 0 && d.id !== "finish").map(d => { const di = DEST.indexOf(d); return `<span class="chip${d.cum <= t.km ? " done" : ""}"><i></i>${esc(d.name)}${t.arrive[di] ? ` · ${dFmt(t.arrive[di])}` : ""}</span>`; }).join("")}</div></article>
   <div class="cols2 block"><article class="card"><h2>Leden</h2><div class="mlist">${memberRows(t)}</div></article>
-    <article class="card"><h2>Punten per dag</h2><p class="small muted">Gemiddelde punten per teamlid, plus bonus. Stip = teambonus.</p><div class="legend"><span>${mark(t, 18)} ${esc(t.name)}</span><span class="lg-b"><i></i> Teambonus</span></div>${(() => { const max = Math.max(...t.dayScore.slice(0, DONE)) * 1.05; return `<div class="dchart one" style="--n:${DONE}">${Array.from({ length: DONE }, (_, d) => `<div class="dcol"><i class="${t.allIn[d] ? "bonus" : ""}" style="--c:${t.color === "grey" ? C.greyD : C[t.color]};height:${Math.max(3, t.dayScore[d] / max * 100)}%" title="${dFmt(d + 1)} · ${fmt1(t.dayScore[d])} punten"></i><span>${d % 3 === 0 || d === DONE - 1 ? d + 1 : ""}</span></div>`).join("")}</div>`; })()}</article></div></div>`;
+    <article class="card"><h2>Punten per dag</h2><p class="small muted">Punten van het hele team, plus bonus. Stip = teambonus.</p><div class="legend"><span>${mark(t, 18)} ${esc(t.name)}</span><span class="lg-b"><i></i> Teambonus</span></div>${(() => { const max = Math.max(...t.dayScore.slice(0, DONE)) * 1.05; return `<div class="dchart one" style="--n:${DONE}">${Array.from({ length: DONE }, (_, d) => `<div class="dcol"><i class="${t.allIn[d] ? "bonus" : ""}" style="--c:${t.color === "grey" ? C.greyD : C[t.color]};height:${Math.max(3, t.dayScore[d] / max * 100)}%" title="${dFmt(d + 1)} · ${fmt1(t.dayScore[d])} punten"></i><span>${d % 3 === 0 || d === DONE - 1 ? d + 1 : ""}</span></div>`).join("")}</div>`; })()}</article></div></div>`;
 }
 
 function viewLeaderboard() {
@@ -1699,7 +1700,7 @@ function viewLeaderboard() {
   let body;
   if (state.lb === "teams") body = `<div class="lb teams2"><div class="lb-head"><span>#</span><span>Team</span><span class="num-r">Punten</span><span class="num-r">Gem. per dag</span><span class="num-r">Bonusdagen</span></div>${rankTeams().map(r => `<a class="lb-row${r.t.id === ME.team ? " me" : ""}" href="#team-${r.t.id}">${pos(r.rank)}<div class="cell-main">${mark(r.t, 32)}<div class="t"><b>${esc(r.t.name)}</b><span class="small muted">${esc(r.t.charity)} · ${r.ms} deelnemers</span></div></div><span class="num-r"><b>${fmt1(r.score)}</b></span><span class="num-r">${fmt1(r.avg)}</span><span class="num-r">${r.bonus}</span></a>`).join("")}</div>`;
   else body = `<div class="lb people2"><div class="lb-head"><span>#</span><span>Deelnemer</span><span>Team</span><span class="num-r">Punten</span><span class="num-r">Dagen gehaald</span></div>${rankPeople().map(r => { const t = teamById(r.p.team); return `<a class="lb-row${r.p.id === ME.id ? " me" : ""}" href="#team-${t.id}">${pos(r.rank)}<div class="cell-main">${avP(r.p, 38)}<div class="t"><b>${esc(r.p.name)}${r.p.id === ME.id ? " (jij)" : ""}</b></div></div><div class="cell-main">${mark(t, 22)}<span class="t" style="white-space:nowrap">${esc(t.name)}</span></div><span class="num-r"><b>${fmt(r.points)}</b></span><span class="num-r">${r.hit} van ${DONE}</span></a>`; }).join("")}</div>`;
-  return `<div class="view"><header class="head"><div><p class="kicker">Januarichallenge · ${DONE} van ${CFG.days} dagen afgerond · ${TEAMS.length} teams · ${PEOPLE.length} deelnemers</p><h1>Ranglijst</h1><p class="lede">Het team met de hoogste eindscore wint. De teamscore is het gemiddelde aantal punten per teamlid, per dag, plus de teambonus. Beide teams lopen voor hun eigen goede doel.</p></div></header>${head}${body}
+  return `<div class="view"><header class="head"><div><p class="kicker">Januarichallenge · ${DONE} van ${CFG.days} dagen afgerond · ${TEAMS.length} teams · ${PEOPLE.length} deelnemers</p><h1>Ranglijst</h1><p class="lede">Het team met de hoogste eindscore wint. De teamscore is de optelsom van de punten van alle teamleden, plus de teambonus. Beide teams lopen voor hun eigen goede doel.</p></div></header>${head}${body}
   <p class="tie-note">Punten per persoon per dag: onder ${fmt(CFG.min)} stappen 0, daarna 10, 12, 14 en 16, en vanaf ${fmt(CFG.cap)} stappen 13. De stand telt alleen afgeronde dagen. Bij een gelijke stand beslist het aantal bonusdagen (aanname voor dit prototype: de spelregels melden er niets over).</p></div>`;
 }
 
@@ -1729,7 +1730,7 @@ function viewRules() {
   ${sec("2", "Verplicht dagdoel", [`Minimaal ${fmt(CFG.min)} stappen per dag is verplicht.`, `Minder dan ${fmt(CFG.min)} stappen = 0 punten voor die dag.`, `Het doel is dus niet vrijblijvend: elke dag telt mee.`])}
   <article class="rule-card wide"><div class="rc-h"><span>3</span><h2>Puntentelling per persoon per dag</h2></div><table class="pts"><thead><tr><th>Aantal stappen per dag</th><th>Aantal punten</th></tr></thead><tbody>${TIERS.map(([a, b, p]) => `<tr${b == null ? ' class="over"' : ""}><td>${fmt(a)}${b == null ? "+ stappen" : " – " + fmt(b) + " stappen"}</td><td>${p} punten</td></tr>`).join("")}</tbody></table>
     <p class="callout">Boven de 20.000 stappen krijg je dus minpunten ten opzichte van de hoogste score. Zo houden we het fanatiek én leuk.</p></article>
-  ${sec("4", "Teamscore", [`De teamscore wordt berekend op basis van het gemiddelde aantal punten per teamlid.`, `Zo telt iedereen mee en blijft het eerlijk, ook bij verschillen in teamgrootte.`, `De daggemiddelden van alle dagen samen bepalen de eindscore van het team.`])}
+  ${sec("4", "Teamscore", [`De teamscore is de optelsom van de punten van alle teamleden.`, `Elke dag tellen de punten van iedereen in het team bij elkaar op, plus de teambonus als iedereen ${fmt(CFG.min)}+ haalde.`, `Alle dagen samen bepalen de eindscore van het team.`])}
   ${sec("5", "Extra teambonus", [`Als alle teamleden op één dag minimaal ${fmt(CFG.min)} stappen halen, verdient het team +${CFG.bonus} bonuspunten.`, `Het team met de hoogste eindscore wint de challenge.`, `Alle teams zetten zich in voor hun eigen goede doel.`])}
   ${sec("6", "Stappen doorgeven", [`Maak elke dag een screenshot van je stappenteller waarop de datum of dag en je aantal stappen goed zichtbaar zijn.`, `Upload die screenshot in de app. Wij controleren hem en voegen je stappen toe.`, `Alleen gecontroleerde stappen tellen mee. Geen screenshot of een onleesbare screenshot betekent 0 punten voor die dag.`, `<b>Echtheidscontrole:</b> elke screenshot wordt automatisch gecontroleerd op bewerkingen en op beelden die met AI zijn gemaakt. Een bewerkte of nagemaakte screenshot wordt afgekeurd.`, `<b>Betrapt?</b> Dan telt die screenshot niet en krijg je een waarschuwing, met een opmerking waar je niet trots op zult zijn. Alleen jij ziet die. Upload gewoon een echte screenshot, dan telt je dag alsnog mee.`, `Voorstel voor dit prototype: uploaden kan vanaf 18:00 op de dag zelf tot en met 23:59 op de dag erna.`])}
   </div>
@@ -1742,7 +1743,7 @@ function viewJoin() {
     const mine = !pre && ME.team === t.id, on = pre ? sel === t.id : mine, n = t.members.length;
     const inner = `<span class="chtop"><span class="eyebrow">Team</span>${pre ? `<span class="chrad${on ? " on" : ""}" aria-hidden="true"><i></i></span>` : `<span class="chst${mine ? " on" : ""}">${mine ? "Jouw team" : "Niet gekozen"}</span>`}</span>
       <span class="chn" style="display:flex;gap:12px;align-items:center">${mark(t, 40)} ${esc(t.name)}</span><span class="chdates">${esc(t.charity)}</span><span class="chkm"><b>${n}</b> deelnemers</span>
-      <span class="small chdesc">Je loopt mee voor het goede doel van dit team. De teamscore is het gemiddelde aantal punten per teamlid, dus grotere en kleinere teams doen eerlijk mee.</span><span class="small muted chcount">${pre ? "Nog plek voor nieuwe deelnemers" : `${fmt1(t.score)} punten na dag ${DONE}`}</span>`;
+      <span class="small chdesc">Je loopt mee voor het goede doel van dit team. De teamscore is de optelsom van de punten van alle teamleden.</span><span class="small muted chcount">${pre ? "Nog plek voor nieuwe deelnemers" : `${fmt1(t.score)} punten na dag ${DONE}`}</span>`;
     return pre ? `<button class="chcard${on ? " on" : ""}" data-action="pickch" data-v="${t.id}" role="radio" aria-checked="${on}">${inner}</button>` : `<article class="chcard${mine ? " on" : " off"}">${inner}</article>`;
   }).join("");
   const label = sel ? teamById(sel).name : "Kies een team";
@@ -2138,7 +2139,7 @@ function viewLiveHome() {
   return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">${esc(cap1(fmtISO(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })))} · dag ${d} van ${LV.ch.days}</p><h1>${greet}, ${esc(LV.me.name.split(" ")[0])}.</h1>
     <p class="lede">Je loopt mee in ${esc(t.name)}${t.charity ? `, voor ${esc(t.charity)}` : ""}. ${mr ? `Jullie staan ${mr.rank}e van ${rk.length}, ${esc(whereText(t.km))}.` : ""}</p></div>
     <div class="count"><b class="tn">${LV.ch.days - d}</b><span>${LV.ch.days - d === 1 ? "dag" : "dagen"} te gaan</span></div></header>
-  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in het teamgemiddelde, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${lvBusted()}
+  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in de teamscore, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${lvBusted()}
   <div class="cols2 block">${act}
     <article class="card"><span class="eyebrow">Jouw stappen · laatste 7 dagen</span><div class="lv-days">${last7.join("")}</div><p class="small muted" style="margin-top:10px">Punten per goedgekeurde dag. “…” = in behandeling, “–” = niet doorgegeven.</p>
       <div class="kv" style="margin-top:14px"><div><span class="eyebrow">Jouw punten</span><b>${me ? me.points : 0}</b></div><div><span class="eyebrow">Dagen 10.000+</span><b>${me ? me.days_hit : 0}</b></div></div></article></div>
@@ -2488,7 +2489,7 @@ document.addEventListener("click", async e => {
       await lvAdmin(b, () => LV.sb.rpc("admin_revert", { p_participant: r.participant_id, p_day: r.day }), `Teruggedraaid: ${r.name}, ${lvDayShort(r.day)} staat weer in de wachtrij.`); break; }
     case "pactive": { const p = (LC.ppl || [])[+v]; if (!p || LC.adminBusy) break;
       if (p.active && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Uit de telling"; } }, 4000); break; }
-      await lvAdmin(b, () => LV.sb.rpc("admin_set_active", { p_participant: p.participant_id, p_active: !p.active }), p.active ? `${p.name} telt niet meer mee in het teamgemiddelde.` : `${p.name} telt weer mee.`); break; }
+      await lvAdmin(b, () => LV.sb.rpc("admin_set_active", { p_participant: p.participant_id, p_active: !p.active }), p.active ? `${p.name} telt niet meer mee in de teamscore.` : `${p.name} telt weer mee.`); break; }
     case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} liveRoute(); break;
   }
 });
