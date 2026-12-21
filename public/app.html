@@ -790,6 +790,25 @@ table.pts tr.over td{font-weight:600}
 html.live .demo-scale{display:none}
 [hidden]{display:none!important}
 
+.mbx-attr{position:absolute;right:6px;bottom:4px;z-index:3;font-size:10px;line-height:1.4;color:#5d6461;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;pointer-events:auto}.mbx-attr a{color:inherit;text-decoration:none}.mbx-attr a:hover{text-decoration:underline}
+.lv-st{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:#F1ECEA;color:#5d6461;white-space:nowrap}.lv-st.ok{background:#E8F3EB;color:#1f4d2c}.lv-st.pending{background:#FFF4D6;color:#6b4b00}.lv-st.rejected{background:#FDE7E7;color:#7a1d28}
+.lv-act{box-shadow:inset 0 0 0 2px #BF2E3F}.lv-act h2{margin:8px 0 6px}.lv-act .btn{margin-top:14px}
+.lv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}.lv-day{border-radius:12px;padding:8px 4px;text-align:center;background:#F6F2F0}.lv-day small{display:block;font-size:.7rem;color:#5d6461}.lv-day b{font-size:1.15rem}.lv-day.ok{background:#BF2E3F;color:#fff}.lv-day.ok small{color:#fff}.lv-day.pending{background:#FFF4D6}.lv-day.rejected{background:#FDE7E7}
+.lv-picks{display:flex;flex-wrap:wrap;gap:8px}.lv-pick{font:inherit;display:grid;gap:4px;justify-items:start;padding:10px 12px;border-radius:14px;border:1.5px solid #E4DEDC;background:#fff;cursor:pointer;color:inherit}.lv-pick.on{border-color:#BF2E3F;background:#FFF8F8}.lv-pick[disabled]{opacity:.5;cursor:default}
+.lv-form input[type=file]{font:inherit;padding:10px;border:1.5px dashed #BBB8B5;border-radius:14px;background:#FFFBF8;width:100%}.lv-agree{display:grid!important;grid-template-columns:20px minmax(0,1fr);gap:10px;font-weight:400!important;align-items:start}.lv-agree input{width:18px;height:18px;margin-top:3px;accent-color:#BF2E3F}
+.lv-hist{display:grid;margin-top:10px}.lv-hrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto 64px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #F1ECEA}.lv-hrow:first-child{border-top:0}.lv-hrow .km{text-align:right}
+.lv-queue{display:grid;gap:16px}.lv-q{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}.lv-qimg img{width:100%;border-radius:12px;background:#F1ECEA;min-height:200px;object-fit:contain}.lv-qbody h2{margin:4px 0 12px}.lv-qbody input{font:inherit;font-size:1.1rem;padding:10px 14px;border-radius:12px;border:1.5px solid #BBB8B5;width:160px;display:block;margin:6px 0 14px}.lv-qact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lv-qact select{font:inherit;padding:10px;border-radius:12px;border:1.5px solid #BBB8B5;background:#fff;max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.lv-q{grid-template-columns:1fr}.lv-hrow{grid-template-columns:minmax(0,1fr) auto auto}.lv-hrow .km{display:none}}
+.lv-qwarn{margin:-6px 0 12px;font-size:.875rem;background:#FDE7E7;color:#7a1d28;padding:8px 10px;border-radius:10px;font-weight:600}.lv-qsrc{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:2px}.lv-adm{margin-top:28px}.lv-adm h2{margin-bottom:6px}.lv-arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #F1ECEA}.lv-arow:first-of-type{border-top:0}.lv-arow .btn{padding:8px 14px;font-size:.875rem}.lv-arow.off{opacity:.6}.lv-arow .warnc{color:#7a1d28;font-weight:600}.lv-pw{display:grid;gap:8px;margin-top:14px}.lv-pw input{font:inherit;padding:9px 12px;border-radius:10px;border:0;background:#FFF4ED;color:#28302D}.lv-pw .btn{justify-self:start}.lv-final .podium{display:grid;gap:12px;margin-top:8px}.lv-final .pod{display:grid;grid-template-columns:48px auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#F6F2F0}.lv-final .pod.first{background:#28302D;color:#FFF4ED}.lv-final .pod .rk{font-size:1.8rem;font-weight:700;text-align:center}.lv-final .pod .sc{font-weight:700;font-size:1.15rem}.lv-final .pod small{display:block;opacity:.75;font-weight:400}
+.lv-quick{margin:0 0 22px;padding:14px;border-radius:16px;background:#28302D;color:#FFF4ED}.lv-quick .eyebrow{color:#F23F3F;margin:0 0 10px}.lv-quick-list{display:flex;flex-wrap:wrap;gap:8px}.lv-quick .btn.ghost{color:#FFF4ED;box-shadow:inset 0 0 0 1.5px #FFF4ED;padding:9px 16px;font-size:.9375rem}
+.lv-ocr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:14px;background:#FFF8F4;margin:2px 0 6px}.lv-ocr img{width:72px;height:96px;object-fit:cover;object-position:top;border-radius:10px;background:#F1ECEA}.lv-ocr p{margin:0;font-size:.9375rem;line-height:1.45}.lv-filled{border-color:#2f7a45!important;box-shadow:0 0 0 3px rgba(47,122,69,.14)!important}.lv-spin{display:inline-block;width:14px;height:14px;border:2px solid #E4DEDC;border-top-color:#BF2E3F;border-radius:50%;vertical-align:-2px;animation:lvspin .8s linear infinite}@keyframes lvspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.lv-spin{animation:none}}
+.lv-read{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1.5px solid #E4DEDC;background:#FBF9F8}.lv-read b{font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lv-read small{color:#5d6461;font-size:.875rem;line-height:1.4}.lv-read.ok{border-color:#2f7a45;background:#F3F9F4}.lv-read.none{border-color:#E8B4B4;background:#FFF7F7}.lv-read.none b{font-size:1.15rem;color:#7a1d28}.lv-read.busy b{color:#8A8F8C}.lv-need{border-color:#BF2E3F!important;box-shadow:0 0 0 3px rgba(191,46,63,.15)}
+.lv-date{display:block;margin-top:4px}.lv-date:empty{display:none}.lv-date.ok{color:#1f4d2c!important}.lv-date.warn{color:#6b4b00!important}.lv-date.bad{color:#7a1d28!important}.lv-date .link{margin-left:4px}.lv-qnote{margin:-6px 0 12px;font-size:.875rem;color:#5d6461;background:#F6F2F0;padding:8px 10px;border-radius:10px}.lv-qnote.bad{background:#FDE7E7;color:#7a1d28}
+.strip{container-type:inline-size}.strip.bare{height:24px}
+.tick.mid span{display:none}
+@container (min-width:440px){.tick.mid span{display:block}}
+.tick.mid{width:9px;height:9px;margin-left:-4.5px;top:-2.5px}
 </style>
 </head>
 <body>
@@ -843,7 +862,7 @@ const nextTier = s => s < 10000 ? { at: 10000, pts: 10 } : s < 12500 ? { at: 125
 const dayDate = n => new Date(Date.UTC(2027, 0, n));
 const dFmt = (n, o = { day: "numeric", month: "short" }) => dayDate(n).toLocaleDateString(LOC, { ...o, timeZone: "UTC" });
 const dFull = n => dayDate(n).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const D = CFG.demoDay, DONE = D - 1;                     // today (day D) is still running: its points are provisional
+let D = CFG.demoDay, DONE = D - 1;                     // today (day D) is still running: its points are provisional
 
 /* ───────── Routes: een rondje Nederland dat meegroeit met het aantal teams ───────── */
 const R_EARTH = 6371.0088, gcd = (a, b) => d3.geoDistance(a, b) * R_EARTH;
@@ -961,6 +980,14 @@ add("goes", "Goes", 3.8886, 51.504, "Zeeland", ["Op Zuid-Beveland, waar Goes lig
 add("middelburg", "Middelburg", 3.6109, 51.4988, "Zeeland", ["Middelburg is de hoofdstad van Zeeland.", "De Abdij van Middelburg wordt overtorend door de Lange Jan."], 0);
 add("zierikzee", "Zierikzee", 3.92, 51.65, "Zeeland", ["De Zeelandbrug bij Zierikzee, geopend in 1965, was lange tijd de langste brug van Europa.", "Zierikzee is een oude havenstad op Schouwen-Duiveland."]);
 add("hellevoetsluis", "Hellevoetsluis", 4.129, 51.824, "Zuid-Holland", ["Hellevoetsluis was eeuwenlang een belangrijke marinehaven.", "De Haringvlietdam, voltooid in 1971, sloot de zeearm af."]);
+/* Dorpen rond Beverwijk, voor korte rondes (zoals een pilot van een week) */
+add("heemskerk", "Heemskerk", 4.6714, 52.5111, "Noord-Holland", ["Slot Assumburg in Heemskerk is een middeleeuws kasteel. Tegenwoordig kun je er overnachten: er zit een hostel in.", "Schilder Maarten van Heemskerck werd hier in 1498 geboren en nam de naam van zijn dorp mee."]);
+add("castricum", "Castricum", 4.6694, 52.5486, "Noord-Holland", ["Castricum ligt aan de rand van het Noordhollands Duinreservaat, een van de grootste duingebieden van Nederland.", "Vanuit het dorp loop je door de duinen naar Castricum aan Zee."]);
+add("uitgeest", "Uitgeest", 4.7097, 52.5294, "Noord-Holland", ["Uitgeest ligt aan het Uitgeestermeer, geliefd bij zeilers en, als het hard vriest, bij schaatsers.", "Station Uitgeest is een knooppunt: hier komen de lijnen naar Alkmaar, Haarlem en Zaandam samen."]);
+add("egmond", "Egmond aan Zee", 4.6267, 52.6203, "Noord-Holland", ["De vuurtoren van Egmond aan Zee heet J.C.J. van Speijk, naar een marineofficier die in 1831 zijn eigen schip opblies.", "Egmond aan Zee is van oudsher een vissersdorp aan de Noordzee."]);
+add("bloemendaal", "Bloemendaal", 4.6219, 52.4064, "Noord-Holland", ["In Nationaal Park Zuid-Kennemerland bij Bloemendaal lopen wisenten, Europese bizons, vrij rond.", "Bloemendaal ligt tussen Haarlem en de duinen: vanaf hier loop je zo naar het strand."]);
+add("spaarndam", "Spaarndam", 4.6853, 52.4128, "Noord-Holland", ["In Spaarndam staat een beeldje van Hansje Brinker, het jongetje dat volgens de legende met zijn vinger een gat in de dijk dichthield.", "Spaarndam ligt aan het Spaarne, op de plek waar vroeger een dam het water tegenhield."]);
+add("krommenie", "Krommenie", 4.7625, 52.4994, "Noord-Holland", ["In Krommenie wordt al sinds 1899 linoleum gemaakt.", "Krommenie ligt in de Zaanstreek, een van de eerste industriegebieden van Europa."]);
 PL.ketelbrug = V("ketelbrug", "Ketelbrug", 5.615, 52.585);
 const ROUTES = {
   S: { name: "Randstad-ronde", ids: STOPS0.map(s => s.id), target: CFG.days * 15000 * CFG.stepKm },
@@ -969,7 +996,7 @@ const ROUTES = {
 };
 const routeLen = k => { if (ROUTES[k].target) return ROUTES[k].target; const l = [...ROUTES[k].ids.map(id => PL[id]), PL.beverwijk]; return l.reduce((s, w, i) => i ? s + gcd(l[i - 1].coord, w.coord) : 0, 0); };
 const ROUTE_TABLE = [["S", "2–3 teams"], ["M", "4–7 teams"], ["L", "8–12 teams"]].map(([k, teams]) => ({ key: k, teams, name: ROUTES[k].name, km: routeLen(k), provs: new Set(ROUTES[k].ids.map(id => PL[id].prov).filter(Boolean)).size, places: ROUTES[k].ids.filter(id => !PL[id].hidden).length }));
-const PROG_STEPS = CFG.days * 15000;                        // 465.000 stappen gemiddeld per teamlid = de hele ronde, hoe lang die ook is
+const PROG_STEPS = CFG.days * 15000;                      // 465.000 stappen = de hele ronde: 0,75 m per stap, dus de km zijn echte loopafstand
 let STOPS, FINISH_STOP, WAY, ROUTE_KM, DEST, UD, ROUTE_PTS, ROUTE_CUM, ROUTE_INFO;
 function setRoute(key) {
   const R = ROUTES[key]; STOPS = R.ids.map(id => PL[id]);
@@ -1012,7 +1039,31 @@ function legInfo(km) {
   return { prev: DEST[i], next: DEST[nextI], toGo: Math.max(0, DEST[nextI].cum - km), fromPrev: km - DEST[i].cum, reached: DEST.filter((d, k) => k > 0 && d.cum <= km), finished: km >= ROUTE_KM };
 }
 const whereText = km => { const li = legInfo(km); return li.finished ? "bij de finish in Beverwijk" : li.fromPrev < 1.5 ? `in ${li.prev.name}` : li.toGo < 1.5 ? `bij ${li.next.name}` : `tussen ${li.prev.name} en ${li.next.name}`; };
-const kmOf = steps => Math.min(steps / PROG_STEPS, 1) * ROUTE_KM;
+const kmOf = steps => Math.min(steps * CFG.stepKm, ROUTE_KM);                 // echte loopafstand: 0,75 m per stap
+
+/* ───────── Wandelronde op maat: lengte = dagen × 15.000 stappen, meer deelnemers = meer plaatsen ─────────
+   De looproutes tussen plaatsen komen van OpenStreetMap (voetganger) en staan vast in data/route-legs.json;
+   welke plaatsen bij welke lengte en welk aantal passen, staat in data/route-table.json (vooraf berekend). */
+let WALKP = null;
+const walkData = () => WALKP || (WALKP = Promise.all(["./data/route-legs.json", "./data/route-table.json"].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))).catch(() => { WALKP = null; return null; }));
+const walkStops = people => Math.max(4, Math.min(16, Math.round(3 + people / 3)));
+function polyDec(p) { const o = []; let i = 0, la = 0, ln = 0; while (i < p.length) { for (let k = 0; k < 2; k++) { let sh = 0, r = 0, b; do { b = p.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const d = r & 1 ? ~(r >> 1) : r >> 1; if (k) ln += d; else la += d; } o.push([ln / 1e5, la / 1e5]); } return o; }
+function setWalkRoute(data, days, people) {
+  if (!data) return false; const [L, T] = data, d = Math.max(5, Math.min(40, days)), n = walkStops(people), ids = T.routes[d + "_" + n];
+  if (!ids || !ids.every(id => PL[id])) return false;
+  const seq = ["beverwijk", ...ids, "beverwijk"], way = ["beverwijk", ...ids].map(id => ({ ...PL[id], minK: 0, hidden: false })), pts = [], cum = []; let acc = 0;
+  for (let i = 1; i < seq.length; i++) {
+    const a = seq[i - 1], b = seq[i], fw = L.legs[a + "|" + b], leg = fw || L.legs[b + "|" + a]; if (!leg) return false;
+    let c = polyDec(leg[1]); if (!fw) c.reverse(); c = [PL[a].coord, ...c, PL[b].coord];
+    let geo = 0; for (let j = 1; j < c.length; j++) geo += gcd(c[j - 1], c[j]); const f = leg[0] / Math.max(geo, 1e-6);   // afstand volgens de looproute
+    way[i - 1].cum = acc;
+    for (let j = i === 1 ? 0 : 1; j < c.length; j++) { if (j) acc += gcd(c[j - 1], c[j]) * f; pts.push(c[j]); cum.push(acc); }
+  }
+  STOPS = way.slice(); FINISH_STOP = { id: "finish", name: "Beverwijk", note: "Finish", coord: PL.beverwijk.coord, minK: 0, hidden: false, facts: PL.beverwijk.facts, cum: acc };
+  WAY = [...way, FINISH_STOP]; ROUTE_KM = acc; ROUTE_PTS = pts; ROUTE_CUM = cum; DEST = WAY.slice(); UD = DEST.filter(x => x.id !== "finish");
+  ROUTE_INFO = { key: "walk", name: "Wandelronde", provs: [...new Set(UD.map(x => x.prov).filter(Boolean))], days: d, people, stops: UD.length - 1 };
+  return true;
+}
 
 /* ───────── Avatars (built-in library, no photos) ───────── */
 const C = { arrow: "#F23F3F", line: "#BF2E3F", paper: "#FFF4ED", ink: "#28302D", grey: "#E4DEDC", greyD: "#BBB8B5" };
@@ -1065,8 +1116,9 @@ function recalc() {                                                             
     const n = t.members.length, last = DONE - 1;
     t.dayAvg = Array.from({ length: D }, (_, i) => t.members.reduce((s, m) => s + m.pts[i], 0) / n);                  // average points per team member
     t.allIn = Array.from({ length: D }, (_, i) => t.members.every(m => m.status[i] === "ok" && m.steps[i] >= CFG.min)); // everyone on 10,000+ → team bonus
-    t.dayScore = t.dayAvg.map((a, i) => a + (t.allIn[i] ? CFG.bonus : 0));
-    t.score = t.dayScore.slice(0, DONE).reduce((a, b) => a + b, 0);                                                    // final score = sum of the daily averages (+ bonuses), finished days only
+    t.dayTot = Array.from({ length: D }, (_, i) => t.members.reduce((s, m) => s + m.pts[i], 0));                       // opgetelde punten van het team
+    t.dayScore = t.dayTot.map((a, i) => a + (t.allIn[i] ? CFG.bonus : 0));
+    t.score = t.dayScore.slice(0, DONE).reduce((a, b) => a + b, 0);                                                    // eindscore = alle punten van het team opgeteld (+ bonussen), alleen afgeronde dagen
     t.bonusDays = t.allIn.slice(0, DONE).filter(Boolean).length;
     t.avgPts = t.dayAvg.slice(0, DONE).reduce((a, b) => a + b, 0) / DONE;
     t.okLast = t.members.filter(m => m.status[last] === "ok").length; t.inLast = t.members.filter(m => m.status[last] === "ok" && m.steps[last] >= CFG.min).length;
@@ -1130,7 +1182,7 @@ function buildWorld(total) {
   state.mapTeam = ME.team;
 }
 const teamById = id => TEAMS.find(t => t.id === +id), personById = id => PEOPLE.find(p => p.id === +id), userTeam = () => teamById(ME.team);
-const rankTeams = () => { const rows = TEAMS.map(t => ({ t, score: t.score, avg: t.avgPts, bonus: t.bonusDays, ms: t.members.length })); rows.sort((a, b) => b.score - a.score || b.bonus - a.bonus || a.t.name.localeCompare(b.t.name)); rows.forEach((r, i) => r.rank = i + 1); return rows; };
+const rankTeams = () => { const rows = TEAMS.map(t => ({ t, score: t.score, avg: t.avgPts, bonus: t.bonusDays, ms: t.members.length })); rows.sort((a, b) => b.score - a.score || b.bonus - a.bonus || (b.t.km || 0) - (a.t.km || 0) || a.t.name.localeCompare(b.t.name)); rows.forEach((r, i) => r.rank = i + 1); return rows; };
 const rankPeople = () => { const rows = PEOPLE.map(p => ({ p, points: p.points, hit: p.hit })); rows.sort((a, b) => b.points - a.points || b.hit - a.hit || a.p.name.localeCompare(b.p.name)); rows.forEach((r, i) => r.rank = i + 1); return rows; };
 buildWorld(60);
 /* ───────── Components ───────── */
@@ -1147,12 +1199,12 @@ function ribs(v, { target = CFG.min, cap = CFG.cap, n = 20, size = "", labels = 
   return `<div class="ribwrap ${size}" role="img" aria-label="${fmt(v)} stappen, dagminimum ${fmt(target)}"><div class="ribs">${h}</div>${labels ? `<div class="rl"><span style="left:5px">0</span><span class="tg" style="left:${tp}%">${fmt(target)}</span><span style="right:5px">${fmt(cap)}</span></div>` : ""}</div>`;
 }
 function strip(km, { labels = true, you = true } = {}) {
-  const pct = x => (x / ROUTE_KM * 100).toFixed(2), show = new Set(); { let last = -99; DEST.forEach((d, i) => { const p = d.cum / ROUTE_KM * 100; if (i > 0 && d.id !== "finish" && d.minK === 0 && p - last >= 14 && p < 88) { show.add(d.id); last = p; } }); }
+  const pct = x => (x / ROUTE_KM * 100).toFixed(2), show = new Set(); { let last = 0; DEST.forEach((d, i) => { const p = d.cum / ROUTE_KM * 100; if (i > 0 && d.id !== "finish" && d.minK === 0 && p - last >= 16 && p <= 82) { show.add(d.id); last = p; } }); }
   const ticks = DEST.map((d, i) => {
-    const cls = ["tick", d.cum <= km ? "done" : "", i === 0 ? "first" : "", d.id === "finish" ? "last" : "", labels && (show.has(d.id) || i === 0 || d.id === "finish") ? "" : "dim"].join(" ");
+    const cls = ["tick", d.cum <= km ? "done" : "", i === 0 ? "first" : "", d.id === "finish" ? "last" : "", labels && (i === 0 || d.id === "finish") ? "" : labels && show.has(d.id) ? "mid" : "dim"].join(" ");
     return `<b class="${cls}" style="left:${pct(d.cum)}%" title="${esc(d.name)} · ${fmt1(d.cum)} km"><span>${esc(d.id === "finish" ? "Finish" : d.name)}</span></b>`;
   }).join("");
-  return `<div class="strip" role="img" aria-label="${fmt1(km)} van ${fmt2(ROUTE_KM)} km afgelegd"><div class="strip-line"><i class="strip-fill" style="width:${pct(km)}%"></i>${ticks}${you ? `<em class="you" style="left:${pct(km)}%"></em>` : ""}</div></div>`;
+  return `<div class="strip${labels ? "" : " bare"}" role="img" aria-label="${fmt1(km)} van ${fmt2(ROUTE_KM)} km afgelegd"><div class="strip-line"><i class="strip-fill" style="width:${pct(km)}%"></i>${ticks}${you ? `<em class="you" style="left:${pct(km)}%"></em>` : ""}</div></div>`;
 }
 function bars(values, { target, cap, startDay }) {
   const n = values.length, ty = target / cap * 100;
@@ -1268,11 +1320,36 @@ function loadImgs() {
 }
 const textW = (() => { const cache = new Map(); return (ctx, font, s) => { const key = font + "|" + s; let w = cache.get(key); if (w == null) { ctx.font = font; w = ctx.measureText(s).width; cache.set(key, w); } return w; }; })();
 
+/* ───── Mapbox-ondergrond (raster tiles in dezelfde Web Mercator-projectie als de kaart) ───── */
+const MBX_TOKEN = ((window.ARROWLINE_CONFIG || {}).mapboxToken || window.ARROWLINE_MAPBOX || "").trim();
+const MBX_STYLE = "mapbox/light-v11", MBX_TILES = new Map();
+function mbxTile(z, x, y, redraw) {
+  const key = z + "/" + x + "/" + y; let t = MBX_TILES.get(key);
+  if (!t) { t = new Image(); t.decoding = "async"; t.onload = () => { t._ok = true; redraw(); }; t.onerror = () => { t._bad = true; };
+    t.src = `https://api.mapbox.com/styles/v1/${MBX_STYLE}/tiles/512/${z}/${x}/${y}@2x?access_token=${encodeURIComponent(MBX_TOKEN)}`;
+    MBX_TILES.set(key, t); if (MBX_TILES.size > 600) MBX_TILES.delete(MBX_TILES.keys().next().value); }
+  return t._ok ? t : null;
+}
+function drawMapbox(ctx, k, tx, ty, W, H, dpr, z, redraw) {
+  const zt = Math.max(0, Math.min(20, Math.round(z - 1)));                    // 512-px tiles: één niveau lager dan 256-px zoom
+  const vx0 = -tx / k, vy0 = -ty / k, vx1 = (W - tx) / k, vy1 = (H - ty) / k;
+  ctx.save(); ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  for (const lv of [zt - 2, zt - 1, zt]) {                                     // grovere niveaus eerst: geen gaten tijdens het laden
+    if (lv < 0) continue; const n = 2 ** lv, ts = WS / n, seam = .6 / k;
+    const x0 = Math.max(0, Math.floor(vx0 / ts)), x1 = Math.min(n - 1, Math.floor(vx1 / ts)), y0 = Math.max(0, Math.floor(vy0 / ts)), y1 = Math.min(n - 1, Math.floor(vy1 / ts));
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 64) continue;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const img = lv === zt ? mbxTile(lv, x, y, redraw) : (MBX_TILES.get(lv + "/" + x + "/" + y)?._ok ? MBX_TILES.get(lv + "/" + x + "/" + y) : null); if (img) ctx.drawImage(img, x * ts, y * ts, ts + seam, ts + seam); }
+  }
+  ctx.restore();
+  ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "#FFF1E8"; ctx.fillRect(0, 0, W, H); ctx.restore();   // warme Arrowline-tint
+  return true;
+}
 function createMap(host, o) {
   o = Object.assign({ selected: null, onSelect() {}, onStop() {}, wheel: false, touchPan: true, initial: "route" }, o);
   let W, H, dpr, cv, ctx, svg, g, zoom, k = 1, tx = 0, ty = 0, sel = o.selected, selStop = null, routeT, base = {}, ro, tr = d3.zoomIdentity, interacting = false, raf = 0, obstacles = [], dead = false;
   const lead = [...TEAMS].sort((a, b) => b.km - a.km)[0], path = d3.geoPath(PM), stopSet = new Set(UD.map(d => d.name));
   const tipEl = document.createElement("div"); tipEl.className = "map-tip"; tipEl.hidden = true; host.appendChild(tipEl);
+  if (MBX_TOKEN && !host.querySelector(".mbx-attr")) host.insertAdjacentHTML("beforeend", `<div class="mbx-attr">© <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> <a href="https://www.mapbox.com/map-feedback/" target="_blank" rel="noopener">Kaart verbeteren</a></div>`);
   const [[bx0, by0], [bx1, by1]] = VIEW_BOX;
   const kmin = () => Math.max(W / (bx1 - bx0), H / (by1 - by0));
   const clampT = t => { const kk = Math.max(t.k, kmin()); return d3.zoomIdentity.translate(Math.min(-kk * bx0, Math.max(W - kk * bx1, t.x)), Math.min(-kk * by0, Math.max(H - kk * by1, t.y))).scale(kk); };
@@ -1382,6 +1459,7 @@ function createMap(host, o) {
   function draw1() {
     const z = zOf(k), full = !interacting;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#EAE4E1"; ctx.fillRect(0, 0, W, H);
+    if (MBX_TOKEN) { drawMapbox(ctx, k, tx, ty, W, H, dpr, z, schedule); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawScale(z); return; }
     if (!L.ready) return;
     ctx.save(); ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "low";
     const vx0 = -tx / k, vy0 = -ty / k, vx1 = (W - tx) / k, vy1 = (H - ty) / k;
@@ -1467,7 +1545,7 @@ const TIPS = [
   "Onder de 10.000 stappen krijg je 0 punten voor die dag. Het minimum is dus geen advies, maar een spelregel.",
   "Boven de 20.000 stappen krijg je 13 punten, minder dan de 16 van 17.500 tot 19.999. Meer is niet altijd beter. Slim lopen wint.",
   "Halen alle teamleden op één dag minimaal 10.000 stappen? Dan verdient het team +5 bonuspunten. Check even of je collega’s er al zijn.",
-  "De teamscore is het gemiddelde aantal punten per teamlid. Zo telt iedereen mee, ook als de teams niet even groot zijn.",
+  "De teamscore is de optelsom van de punten van alle teamleden. Elke stap van elk teamlid telt mee.",
   "Dertig minuten wandelen is al snel zo’n 3.000 stappen. Drie rondjes verspreid over de dag en je zit op de helft.",
   "Bellen? Loop door. Een gesprek van tien minuten is zo’n duizend stappen.",
   "Elke dag telt. Een dag onder de 10.000 levert niets op, dus plan hem vooruit.",
@@ -1476,7 +1554,7 @@ const TIPS = [
   "Samen lopen maakt de teambonus makkelijker. Spreek een lunchrondje af.",
   "Een flinke wandelpas is zo’n 100 stappen per minuut. Dan haal je 10.000 stappen in een uur of anderhalf.",
   "Weekenddagen tellen precies zo mee als werkdagen. Zaterdag is een uitstekende dag voor een lang rondje.",
-  "Constante dagen winnen het van één piekdag. Het gemiddelde bepaalt de stand.",
+  "Constante dagen winnen het van één piekdag. Alle punten samen bepalen de stand.",
   "Lopend vergaderen mag. Het is bovendien bewezen minder slaapverwekkend dan zitten.",
   "Staan je stappen er niet? Open de app even en laat je telefoon synchroniseren.",
 ];
@@ -1506,11 +1584,17 @@ const BUSTED = [
   "Dit is officieel de mooiste screenshot die we vandaag hebben afgekeurd. Gefeliciteerd, denken we.",
   "Goed nieuws: je creativiteit is uitstekend. Minder goed nieuws: dit is een stappenchallenge, geen kunstwedstrijd.",
   "Indrukwekkend. Je duim heeft vandaag duidelijk meer gelopen dan jij.",
+  "Mooie stappen! Alleen jammer dat ze in Photoshop zijn gezet.",
+  "Je stappenteller zegt ‘wauw’. Onze controle zegt ‘ho eens even’.",
+  "We geloven echt dat je het geprobeerd hebt. Alleen niet met lopen.",
+  "Spannend nieuws: deze screenshot gaat de geschiedenis in. Alleen niet in de ranglijst.",
 ];
 const BUSTED_AGAIN = [
   "Alweer? We beginnen je werk te herkennen. Misschien moet je een eigen tentoonstelling overwegen.",
   "Tweede poging, zelfde controle, zelfde uitslag. Je doorzettingsvermogen is bewonderenswaardig. Zet het eens in voor lopen.",
   "We hebben je screenshot ingelijst. In de map ‘Nice try’.",
+  "Je bent consequent, dat moet gezegd. Nu nog consequent lopen.",
+  "Onze controle stuurt je de groeten. Ze kent je inmiddels bij naam.",
 ];
 const bustedLine = (p, day, n) => (n >= 2 ? BUSTED_AGAIN : BUSTED)[(p.id * 7 + day) % (n >= 2 ? BUSTED_AGAIN.length : BUSTED.length)];
 function bustedCard(p) {
@@ -1535,7 +1619,7 @@ function viewDashboard() {
     <div class="count"><b class="tn">${left}</b><span>dagen tot de finish</span></div></header>
   ${bustedCard(ME)}
   <section class="stage"><div class="map-host hero-map" data-map="dash">
-    <div class="map-ui map-chip">${esc(ROUTE_INFO.name)} <span>${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies</span></div>
+    <div class="map-ui map-chip">${esc(ROUTE_INFO.name)} <span>${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}</span></div>
     <div class="map-ui map-open"><a href="#map">Open volledige kaart</a></div>
     <div class="map-ui map-place" data-place hidden></div>
     <div class="map-ui map-cap" data-caption>${mapCaption(teamById(state.mapTeam))}</div>${mapCtl()}</div></section>
@@ -1589,9 +1673,9 @@ function viewTeams() {
   const members = N_TEAMS === 2 ? rows.map(r => `<article class="card"><h2>${mark(r.t, 28)} ${esc(r.t.name)}</h2><p class="small muted" style="margin-bottom:8px">Top 5 na dag ${DONE}.</p><div class="mlist">${memberRows(r.t, 5)}</div><a class="link small more-l" href="#team-${r.t.id}">Alle ${r.t.members.length} leden bekijken</a></article>`).join("")
     : `<article class="card"><h2>${mark(userTeam(), 28)} ${esc(userTeam().name)} · jouw team</h2><p class="small muted" style="margin-bottom:8px">Op volgorde van punten na dag ${DONE}.</p><div class="mlist">${memberRows(userTeam(), 5)}</div><a class="link small more-l" href="#team-${userTeam().id}">Alle ${userTeam().members.length} leden bekijken</a></article>
        <article class="card"><h2>Alle teams</h2><p class="small muted" style="margin-bottom:10px">Open een teampagina voor de leden en de dagscores.</p>${rows.map(r => `<a class="mini-row${r.t.id === ME.team ? " me" : ""}" href="#team-${r.t.id}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.ms} deelnemers</small></span><span class="km">${fmt1(r.score)} pnt</span></a>`).join("")}</article>`;
-  return `<div class="view"><header class="head"><div><p class="kicker">${TEAMS.length} teams · ${PEOPLE.length} deelnemers · na dag ${DONE}</p><h1>Teams</h1><p class="lede">De teamscore is het gemiddelde aantal punten per teamlid, elke dag opnieuw. Alle daggemiddelden samen, plus bonuspunten, vormen de eindscore.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">${TEAMS.length} teams · ${PEOPLE.length} deelnemers · na dag ${DONE}</p><h1>Teams</h1><p class="lede">De teamscore is de optelsom van de punten van alle teamleden, elke dag opnieuw. Alle dagen samen, plus bonuspunten, vormen de eindscore.</p></div></header>
   <div class="vs${N_TEAMS > 3 ? " many" : ""}">${rows.map(teamHero).join("")}</div>
-  <article class="card block"><h2>Dag voor dag</h2><p class="small muted">Gemiddelde punten per teamlid per dag, plus bonus. Een stip erboven betekent: iedereen haalde ${fmt(CFG.min)}+ en het team kreeg +${CFG.bonus}.${N_TEAMS > 3 ? " Hier: jouw team en de top drie." : ""}</p>
+  <article class="card block"><h2>Dag voor dag</h2><p class="small muted">Punten van het hele team per dag, plus bonus. Een stip erboven betekent: iedereen haalde ${fmt(CFG.min)}+ en het team kreeg +${CFG.bonus}.${N_TEAMS > 3 ? " Hier: jouw team en de top drie." : ""}</p>
     <div class="legend">${chart.map(t => `<span>${mark(t, 18)} ${esc(t.name)}</span>`).join("")}<span class="lg-b"><i></i> Teambonus</span></div>${dayChart(chart)}</article>
   <div class="cols2 block">${members}</div></div>`;
 }
@@ -1607,7 +1691,7 @@ function viewTeam(id) {
   <article class="card block"><h2>Route</h2>${strip(t.km)}<p class="small muted" style="margin-bottom:12px">Voortgang is het gemiddelde aantal getelde stappen per teamlid (maximaal ${fmt(CFG.cap)} per dag). Volgende plaats: <b class="sb">${esc(li.next.name)}</b>, nog ${fmt1(li.toGo)} km.</p>
     <div class="chips">${DEST.filter((d, i) => i > 0 && d.id !== "finish").map(d => { const di = DEST.indexOf(d); return `<span class="chip${d.cum <= t.km ? " done" : ""}"><i></i>${esc(d.name)}${t.arrive[di] ? ` · ${dFmt(t.arrive[di])}` : ""}</span>`; }).join("")}</div></article>
   <div class="cols2 block"><article class="card"><h2>Leden</h2><div class="mlist">${memberRows(t)}</div></article>
-    <article class="card"><h2>Punten per dag</h2><p class="small muted">Gemiddelde punten per teamlid, plus bonus. Stip = teambonus.</p><div class="legend"><span>${mark(t, 18)} ${esc(t.name)}</span><span class="lg-b"><i></i> Teambonus</span></div>${(() => { const max = Math.max(...t.dayScore.slice(0, DONE)) * 1.05; return `<div class="dchart one" style="--n:${DONE}">${Array.from({ length: DONE }, (_, d) => `<div class="dcol"><i class="${t.allIn[d] ? "bonus" : ""}" style="--c:${t.color === "grey" ? C.greyD : C[t.color]};height:${Math.max(3, t.dayScore[d] / max * 100)}%" title="${dFmt(d + 1)} · ${fmt1(t.dayScore[d])} punten"></i><span>${d % 3 === 0 || d === DONE - 1 ? d + 1 : ""}</span></div>`).join("")}</div>`; })()}</article></div></div>`;
+    <article class="card"><h2>Punten per dag</h2><p class="small muted">Punten van het hele team, plus bonus. Stip = teambonus.</p><div class="legend"><span>${mark(t, 18)} ${esc(t.name)}</span><span class="lg-b"><i></i> Teambonus</span></div>${(() => { const max = Math.max(...t.dayScore.slice(0, DONE)) * 1.05; return `<div class="dchart one" style="--n:${DONE}">${Array.from({ length: DONE }, (_, d) => `<div class="dcol"><i class="${t.allIn[d] ? "bonus" : ""}" style="--c:${t.color === "grey" ? C.greyD : C[t.color]};height:${Math.max(3, t.dayScore[d] / max * 100)}%" title="${dFmt(d + 1)} · ${fmt1(t.dayScore[d])} punten"></i><span>${d % 3 === 0 || d === DONE - 1 ? d + 1 : ""}</span></div>`).join("")}</div>`; })()}</article></div></div>`;
 }
 
 function viewLeaderboard() {
@@ -1616,7 +1700,7 @@ function viewLeaderboard() {
   let body;
   if (state.lb === "teams") body = `<div class="lb teams2"><div class="lb-head"><span>#</span><span>Team</span><span class="num-r">Punten</span><span class="num-r">Gem. per dag</span><span class="num-r">Bonusdagen</span></div>${rankTeams().map(r => `<a class="lb-row${r.t.id === ME.team ? " me" : ""}" href="#team-${r.t.id}">${pos(r.rank)}<div class="cell-main">${mark(r.t, 32)}<div class="t"><b>${esc(r.t.name)}</b><span class="small muted">${esc(r.t.charity)} · ${r.ms} deelnemers</span></div></div><span class="num-r"><b>${fmt1(r.score)}</b></span><span class="num-r">${fmt1(r.avg)}</span><span class="num-r">${r.bonus}</span></a>`).join("")}</div>`;
   else body = `<div class="lb people2"><div class="lb-head"><span>#</span><span>Deelnemer</span><span>Team</span><span class="num-r">Punten</span><span class="num-r">Dagen gehaald</span></div>${rankPeople().map(r => { const t = teamById(r.p.team); return `<a class="lb-row${r.p.id === ME.id ? " me" : ""}" href="#team-${t.id}">${pos(r.rank)}<div class="cell-main">${avP(r.p, 38)}<div class="t"><b>${esc(r.p.name)}${r.p.id === ME.id ? " (jij)" : ""}</b></div></div><div class="cell-main">${mark(t, 22)}<span class="t" style="white-space:nowrap">${esc(t.name)}</span></div><span class="num-r"><b>${fmt(r.points)}</b></span><span class="num-r">${r.hit} van ${DONE}</span></a>`; }).join("")}</div>`;
-  return `<div class="view"><header class="head"><div><p class="kicker">Januarichallenge · ${DONE} van ${CFG.days} dagen afgerond · ${TEAMS.length} teams · ${PEOPLE.length} deelnemers</p><h1>Ranglijst</h1><p class="lede">Het team met de hoogste eindscore wint. De teamscore is het gemiddelde aantal punten per teamlid, per dag, plus de teambonus. Beide teams lopen voor hun eigen goede doel.</p></div></header>${head}${body}
+  return `<div class="view"><header class="head"><div><p class="kicker">Januarichallenge · ${DONE} van ${CFG.days} dagen afgerond · ${TEAMS.length} teams · ${PEOPLE.length} deelnemers</p><h1>Ranglijst</h1><p class="lede">Het team met de hoogste eindscore wint. De teamscore is de optelsom van de punten van alle teamleden, plus de teambonus. Beide teams lopen voor hun eigen goede doel.</p></div></header>${head}${body}
   <p class="tie-note">Punten per persoon per dag: onder ${fmt(CFG.min)} stappen 0, daarna 10, 12, 14 en 16, en vanaf ${fmt(CFG.cap)} stappen 13. De stand telt alleen afgeronde dagen. Bij een gelijke stand beslist het aantal bonusdagen (aanname voor dit prototype: de spelregels melden er niets over).</p></div>`;
 }
 
@@ -1630,7 +1714,7 @@ function viewJourney() {
     return `<details class="leg2${passed ? " done" : ""}${cur ? " cur" : ""}"${open ? " open" : ""}><summary><span class="dot"><i></i></span><div class="lg-h"><b>${esc(d.name)}${i === 0 ? " · start" : ""}</b><span class="small muted">${sub}</span></div><span class="lg-t">${tag}</span><span class="km">${fmt1(d.cum)} km</span><span class="chev" aria-hidden="true"></span></summary>
       <ul class="facts">${(d.facts || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>${TEAMS.length > 1 ? `<p class="small muted arr">${TEAMS.map(x => x.arrive[i] ? `${esc(x.name)} ${i === 0 ? "gestart" : "kwam aan"} op ${dFmt(x.arrive[i])}` : `${esc(x.name)}: nog niet`).slice(0, 6).join(" · ")}</p>` : ""}</details>`;
   }).join("");
-  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
   <div class="route-layout"><article class="card"><div class="legs-head"><h2>Plaatsen op de route</h2><button class="link small" data-action="legsall">Alle weetjes tonen</button></div><div class="legs2">${legs}</div></article>
   <aside class="route-side" aria-label="Jouw team op de route"><article class="card"><span class="eyebrow">${esc(t.name)} nu</span><p class="big">${fmt1(t.km)}<span class="of">km</span></p><p class="small muted" style="margin:-4px 0 14px">${fmt(pct)}% van de ronde · ${esc(whereText(t.km))}</p>${strip(t.km, { labels: false })}
       <div class="kpi"><span class="eyebrow">Volgende plaats</span><p><b style="font-size:1.3rem">${esc(li.next.name)}</b> <span class="small muted">nog ${fmt1(li.toGo)} km${eta ? `, ongeveer ${eta} ${eta === 1 ? "dag" : "dagen"}` : ""}</span></p></div>
@@ -1646,7 +1730,7 @@ function viewRules() {
   ${sec("2", "Verplicht dagdoel", [`Minimaal ${fmt(CFG.min)} stappen per dag is verplicht.`, `Minder dan ${fmt(CFG.min)} stappen = 0 punten voor die dag.`, `Het doel is dus niet vrijblijvend: elke dag telt mee.`])}
   <article class="rule-card wide"><div class="rc-h"><span>3</span><h2>Puntentelling per persoon per dag</h2></div><table class="pts"><thead><tr><th>Aantal stappen per dag</th><th>Aantal punten</th></tr></thead><tbody>${TIERS.map(([a, b, p]) => `<tr${b == null ? ' class="over"' : ""}><td>${fmt(a)}${b == null ? "+ stappen" : " – " + fmt(b) + " stappen"}</td><td>${p} punten</td></tr>`).join("")}</tbody></table>
     <p class="callout">Boven de 20.000 stappen krijg je dus minpunten ten opzichte van de hoogste score. Zo houden we het fanatiek én leuk.</p></article>
-  ${sec("4", "Teamscore", [`De teamscore wordt berekend op basis van het gemiddelde aantal punten per teamlid.`, `Zo telt iedereen mee en blijft het eerlijk, ook bij verschillen in teamgrootte.`, `De daggemiddelden van alle dagen samen bepalen de eindscore van het team.`])}
+  ${sec("4", "Teamscore", [`De teamscore is de optelsom van de punten van alle teamleden.`, `Elke dag tellen de punten van iedereen in het team bij elkaar op, plus de teambonus als iedereen ${fmt(CFG.min)}+ haalde.`, `Alle dagen samen bepalen de eindscore van het team.`])}
   ${sec("5", "Extra teambonus", [`Als alle teamleden op één dag minimaal ${fmt(CFG.min)} stappen halen, verdient het team +${CFG.bonus} bonuspunten.`, `Het team met de hoogste eindscore wint de challenge.`, `Alle teams zetten zich in voor hun eigen goede doel.`])}
   ${sec("6", "Stappen doorgeven", [`Maak elke dag een screenshot van je stappenteller waarop de datum of dag en je aantal stappen goed zichtbaar zijn.`, `Upload die screenshot in de app. Wij controleren hem en voegen je stappen toe.`, `Alleen gecontroleerde stappen tellen mee. Geen screenshot of een onleesbare screenshot betekent 0 punten voor die dag.`, `<b>Echtheidscontrole:</b> elke screenshot wordt automatisch gecontroleerd op bewerkingen en op beelden die met AI zijn gemaakt. Een bewerkte of nagemaakte screenshot wordt afgekeurd.`, `<b>Betrapt?</b> Dan telt die screenshot niet en krijg je een waarschuwing, met een opmerking waar je niet trots op zult zijn. Alleen jij ziet die. Upload gewoon een echte screenshot, dan telt je dag alsnog mee.`, `Voorstel voor dit prototype: uploaden kan vanaf 18:00 op de dag zelf tot en met 23:59 op de dag erna.`])}
   </div>
@@ -1659,7 +1743,7 @@ function viewJoin() {
     const mine = !pre && ME.team === t.id, on = pre ? sel === t.id : mine, n = t.members.length;
     const inner = `<span class="chtop"><span class="eyebrow">Team</span>${pre ? `<span class="chrad${on ? " on" : ""}" aria-hidden="true"><i></i></span>` : `<span class="chst${mine ? " on" : ""}">${mine ? "Jouw team" : "Niet gekozen"}</span>`}</span>
       <span class="chn" style="display:flex;gap:12px;align-items:center">${mark(t, 40)} ${esc(t.name)}</span><span class="chdates">${esc(t.charity)}</span><span class="chkm"><b>${n}</b> deelnemers</span>
-      <span class="small chdesc">Je loopt mee voor het goede doel van dit team. De teamscore is het gemiddelde aantal punten per teamlid, dus grotere en kleinere teams doen eerlijk mee.</span><span class="small muted chcount">${pre ? "Nog plek voor nieuwe deelnemers" : `${fmt1(t.score)} punten na dag ${DONE}`}</span>`;
+      <span class="small chdesc">Je loopt mee voor het goede doel van dit team. De teamscore is de optelsom van de punten van alle teamleden.</span><span class="small muted chcount">${pre ? "Nog plek voor nieuwe deelnemers" : `${fmt1(t.score)} punten na dag ${DONE}`}</span>`;
     return pre ? `<button class="chcard${on ? " on" : ""}" data-action="pickch" data-v="${t.id}" role="radio" aria-checked="${on}">${inner}</button>` : `<article class="chcard${mine ? " on" : " off"}">${inner}</article>`;
   }).join("");
   const label = sel ? teamById(sel).name : "Kies een team";
@@ -1849,10 +1933,16 @@ const msgBox = m => m ? `<div class="lv-msg ${m.kind}" role="${m.kind === "err" 
 const nameFromEmail = e => (e || "").split("@")[0].split(/[._-]+/).filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const started = () => LV.ch && todayISO() >= LV.ch.start_date;
+const endISO = () => { const d = new Date(Date.parse(LV.ch.start_date + "T12:00:00Z") + (LV.ch.days - 1) * 864e5); return d.toISOString().slice(0, 10); };
+const finished = () => LV.ch && todayISO() > endISO();
 function lvErr(e) {
   const t = (e && (e.message || e.msg || e.error_description)) || String(e);
+  if (/jwt|not authenticated|invalid claim|session.*(missing|expired|not found)|refresh token|auth session/i.test(t)) return "Je sessie is verlopen. Log opnieuw in en kies je screenshot daarna opnieuw.";
   if (/Failed to fetch|NetworkError|Load failed|network/i.test(t)) return "Geen verbinding. Controleer je internet en probeer het opnieuw.";
-  if (/not allowed|otp_disabled|signups? not allowed|user not found/i.test(t)) return "Dit e-mailadres is (nog) niet uitgenodigd. Gebruik je werkadres, of vraag de organisatie om een uitnodiging.";
+  if (/al doorgegeven voor|niet goed geüpload|Te laat:|in de toekomst|al goedgekeurd|hoort niet bij|Te veel aanmeldingen|Niets om terug te draaien|Alleen voor beheerders/i.test(t)) return t;
+  if (/mime|content type|not supported|invalid_mime/i.test(t)) return "Dit bestandstype kan niet. Upload een screenshot als PNG of JPG.";
+  if (/payload too large|exceeded the maximum|too large|413/i.test(t)) return "Dit bestand is te groot (max. 12 MB).";
+  if (/Niet aangemeld|not allowed|otp_disabled|signups? not allowed|user not found/i.test(t)) return "We vinden geen aanmelding met dit e-mailadres. Meld je eerst aan via het aanmeldformulier, met precies dit adres.";
   if (/expired|invalid|incorrect/i.test(t)) return "Deze code klopt niet of is verlopen. Controleer hem, of vraag een nieuwe code aan.";
   if (/rate|too many|security purposes|seconds/i.test(t)) return "Even wachten: je hebt net al een code aangevraagd. Probeer het over een minuut opnieuw.";
   if (/gesloten/i.test(t)) return "Inschrijven is gesloten: de challenge is gestart.";
@@ -1861,15 +1951,18 @@ function lvErr(e) {
 }
 
 async function lvLoad() {
-  const [c, tm, me] = await Promise.all([LV.sb.from("challenge").select("*").limit(1), LV.sb.rpc("public_teams"), LV.sb.from("participants").select("*").limit(1)]);
-  const e = c.error || tm.error || me.error; if (e) throw e;
+  const [c, tm, me] = await Promise.all([LV.sb.from("challenge").select("*").limit(1), LV.sb.rpc("public_teams"), LV.sb.rpc("claim_registration")]);   // koppel het account aan de aanmelding (de organisatie deelt in)
+  const msg = me.error ? (me.error.message || "") : ""; LV.notReg = /Niet aangemeld/i.test(msg); LV.notAssigned = /Nog niet ingedeeld/i.test(msg); LV.closed = /gesloten/i.test(msg);
+  const e = c.error || tm.error || (me.error && !LV.notReg && !LV.notAssigned && !LV.closed ? me.error : null); if (e) throw e;
   if (!c.data || !c.data.length) throw new Error("Challenge-instellingen ontbreken in de database");
-  LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = (me.data || [])[0] || null; LV.loaded = true;
-  N_TEAMS = Math.max(2, LV.teams.length); setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
+  LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = me.error ? null : (Array.isArray(me.data) ? me.data[0] : me.data) || null; LV.loaded = true; LV.loadedFor = todayISO(); LV.loadedAt = Date.now();
+  N_TEAMS = Math.max(2, LV.teams.length); const walk = await walkData(), people = LV.teams.reduce((s, t) => s + (+t.members || 0), 0);
+  if (!setWalkRoute(walk, LV.ch.days, people)) setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
   try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
 async function startLive() {
   document.documentElement.classList.add("live");
+  if (CONF.environment === "test") document.body.insertAdjacentHTML("afterbegin", `<div role="note" style="position:relative;z-index:60;background:#28302D;color:#FFF4ED;text-align:center;font-size:.8125rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))"><b style="color:#F23F3F">Testomgeving</b> · niet de echte challenge, gegevens worden na de test gewist</div>`);
   $("#foot").innerHTML = `<p><b>Arrowline Stappenchallenge</b> · januari 2027 · Start 2027 goed, loop samen, loop voor een goed doel.</p>`;
   const miss = SETUP_MISSING();
   if (miss.length) {                                                       // nooit stilletjes de demo tonen: zeg precies wat er ontbreekt
@@ -1879,36 +1972,63 @@ async function startLive() {
   }
   LV.sb = window.supabase.createClient(CONF.supabaseUrl, CONF.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   try { const { data } = await LV.sb.auth.getSession(); LV.user = data.session ? data.session.user : null; } catch (e) { LV.user = null; }
-  LV.sb.auth.onAuthStateChange((ev, s) => { const u = s ? s.user : null; if ((u && u.id) !== (LV.user && LV.user.id)) { LV.user = u; LV.loaded = false; LV.me = null; liveRoute(); } });
+  LV.sb.auth.onAuthStateChange((ev, s) => { const u = s ? s.user : null; if ((u && u.id) !== (LV.user && LV.user.id)) { if (!u && LV.user && !LV.loggingOut) LV.login.msg = { kind: "err", text: "Je sessie is verlopen. Log opnieuw in." }; LV.loggingOut = false; LV.user = u; LV.loaded = false; LC.loaded = false; LC.queue = null; LV.me = null; liveRoute(); } });
   liveRoute();
 }
 function liveNav(key) {
   const pre = !started();
-  $$(".nav [data-nav], .top nav [data-nav]").forEach(a => { if (a.closest(".tabbar")) return; a.hidden = !!LV.user && pre && !["dashboard", "route", "regels"].includes(a.dataset.nav); if (!LV.user) a.hidden = true; });
+  $$(".nav [data-nav], .top nav [data-nav]").forEach(a => { if (a.closest(".tabbar")) return; a.hidden = !LV.user || !LV.me || (pre ? !["dashboard", "route", "regels"].includes(a.dataset.nav) : a.dataset.nav === "teams"); });
+  const topnav = $(".top nav"); if (topnav && !pre && LC.admin && !topnav.querySelector('[data-nav="beheer"]')) topnav.insertAdjacentHTML("beforeend", `<a href="#beheer" data-nav="beheer">Beheer</a>`);
   $$("[data-nav]").forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const me = $(".me"); if (me) { me.hidden = !LV.user; const n = $(".me-name"); if (n) n.textContent = LV.me ? LV.me.name.split(" ")[0] : ""; }
-  const tb = $(".tabbar"); if (tb && !tb.dataset.live) { tb.dataset.live = "1";
+  const tb = $(".tabbar"), phase = pre ? "pre" : "run"; if (tb && tb.dataset.live !== phase) { tb.dataset.live = phase;
     const I = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
     tb.innerHTML = `<a href="#dashboard" data-nav="dashboard">${I('<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z"/>')}<span>Home</span></a>`
-      + `<a href="#route" data-nav="route">${I('<path d="M6 20a2.5 2.5 0 1 1 0-5c3 0 3.5-3 6-3s3 3 6 3"/><circle cx="18" cy="6.5" r="2.5"/><path d="M18 9v6"/>')}<span>Route</span></a>`
+      + (pre ? `<a href="#route" data-nav="route">${I('<path d="M6 20a2.5 2.5 0 1 1 0-5c3 0 3.5-3 6-3s3 3 6 3"/><circle cx="18" cy="6.5" r="2.5"/><path d="M18 9v6"/>')}<span>Route</span></a>`
       + `<a href="#regels" data-nav="regels">${I('<path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 14.5h6M9 8h3"/>')}<span>Spelregels</span></a>`
+      : `<a href="#stappen" data-nav="stappen">${I('<path d="M7.6 4.5c1.9 0 3 1.9 3 4.5s-1 4.8-2.9 4.8S4.8 11.6 4.8 9c0-2.6.9-4.5 2.8-4.5Z"/><path d="M5.9 16.2h3.6v1.9a1.8 1.8 0 0 1-3.6 0v-1.9Z"/><path d="M16.4 2.5c1.9 0 2.8 1.9 2.8 4.5s-1.1 4.8-3 4.8-2.9-2.2-2.9-4.8c0-2.6 1.2-4.5 3.1-4.5Z"/><path d="M14.5 14.2h3.6v1.9a1.8 1.8 0 0 1-3.6 0v-1.9Z"/>')}<span>Stappen</span></a>`
+      + `<a href="#map" data-nav="map">${I('<path d="M6 20a2.5 2.5 0 1 1 0-5c3 0 3.5-3 6-3s3 3 6 3"/><circle cx="18" cy="6.5" r="2.5"/><path d="M18 9v6"/>')}<span>Kaart</span></a>`
+      + `<a href="#leaderboard" data-nav="leaderboard">${I('<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M12 13v3.5"/><path d="M8.5 20h7"/>')}<span>Ranglijst</span></a>`)
       + `<a href="#profile" data-nav="profile">${I('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.8 3.5-6.2 7-6.2s6.3 2.4 7 6.2"/>')}<span>Ik</span></a>`;
-    tb.style.gridTemplateColumns = "repeat(4,minmax(0,1fr))"; }
+    tb.style.gridTemplateColumns = `repeat(${pre ? 4 : 5},minmax(0,1fr))`; }
   if (tb) { tb.hidden = !LV.user; $$("[data-nav]", tb).forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); }
 }
-function lvRender(html, key) { activeMap && activeMap.destroy(); activeMap = null; $("#view").innerHTML = html; liveNav(key); refreshChrome(); }
+function lvRender(html, key) { activeMap && activeMap.destroy(); activeMap = null; $("#view").innerHTML = html; liveNav(key); refreshChrome();
+  const host = $(".map-host"); if (host && TEAMS.length) { const dash = host.dataset.map === "dash"; activeMap = createMap(host, { selected: state.mapTeam, initial: dash ? "team" : "route", wheel: !dash, touchPan: !dash, onSelect: id => selectTeam(id, false), onStop: id => { showPlace(id); } }); } }
 let lvFirst = true;
 async function liveRoute() {
   const h = (location.hash || "#dashboard").slice(1).split(/[&=]/)[0] || "dashboard", prevScroll = lvFirst;
   if (!LV.user) { lvRender(viewLogin(), "login"); lvFocus(prevScroll); return; }
   if (!LV.loaded) { lvRender(`<div class="view"><p class="muted" role="status" style="padding:80px 0">Even laden…</p></div>`, ""); try { await lvLoad(); } catch (e) { lvRender(viewLvError(e), ""); return; } }
-  if (!LV.me && h !== "regels" && h !== "route") { lvRender(started() ? viewClosed() : viewSignup(), "dashboard"); lvFocus(prevScroll); return; }
-  const V = { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"], aanmelden: [started() ? viewClosed : viewSignup, "dashboard"] };
-  const [fn, key] = V[h] || [started() ? viewStarted : viewPreStart, "dashboard"];
-  lvRender(fn(), key); scrollTo(0, 0); lvFocus(prevScroll);
-  document.title = `${({ route: "Route", regels: "Spelregels", profile: "Profiel", aanmelden: "Aanmelden" })[h] || "Home"} · Arrowline Stappenchallenge`;
+  if (!LV.me && h !== "regels" && h !== "route") { lvRender(LV.closed ? viewClosed() : LV.notAssigned ? viewNotAssigned() : viewNotRegistered(), "dashboard"); lvFocus(prevScroll); return; }
+  if (started() && !LC.loaded) { try { await lvLoadLive(); LC.loaded = true; } catch (e) { lvRender(viewLvError(e), ""); return; } }
+  const V = started()
+    ? { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"], stappen: [viewLiveSteps, "stappen"], leaderboard: [viewLiveRank, "leaderboard"], teams: [viewLiveRank, "leaderboard"], map: [viewMap, "map"], beheer: [viewLiveAdmin, "beheer"] }
+    : { route: [viewLvRoute, "route"], regels: [viewRules, "regels"], profile: [viewLvProfile, "profile"] };
+  const [fn, key] = V[h] || [started() ? (finished() ? viewFinal : viewLiveHome) : viewPreStart, "dashboard"];
+  lvRender(fn(), key); if (!LC.quiet) scrollTo(0, 0); lvFocus(prevScroll);
+  document.title = `${({ route: "Route", regels: "Spelregels", profile: "Profiel", stappen: "Stappen doorgeven", leaderboard: "Ranglijst", map: "Kaart", beheer: "Beheer" })[h] || "Home"} · Arrowline Stappenchallenge`;
+  if (h === "beheer" && LC.queue) lvShots();
+  if (h === "stappen" && started()) lvUseShared();
+  else if (started() && LV.me && h !== "stappen" && await lvSharedWaiting()) { location.hash = "#stappen"; return; }   // na inloggen alsnog naar de gedeelde screenshot
 }
-function lvFocus(first) { lvFirst = false; if (!first) focusTitle(); }
+function lvFocus(first) { lvFirst = false; if (!first && !LC.quiet) focusTitle(); }
+function lvBusyHere() {                                             // nooit verversen terwijl iemand iets aan het invullen is
+  const h = location.hash || "";
+  if (h.startsWith("#stappen") && (LC.busy || LC.ocr === "busy" || ($("#lv-shot") && $("#lv-shot").files && $("#lv-shot").files.length))) return true;
+  if (h.startsWith("#beheer") && LC.adminBusy) return true;
+  const a = document.activeElement; return !!(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.closest("#view"));
+}
+async function lvRefresh(maxAge) {
+  if (!LIVE || !LV.user || !LV.me || document.visibilityState !== "visible" || lvBusyHere()) return;
+  const stale = Date.now() - (LC.loadedAt || LV.loadedAt || 0) > maxAge, newDay = (LC.loadedFor || LV.loadedFor) && (LC.loadedFor || LV.loadedFor) !== todayISO();
+  if (!stale && !newDay) return;
+  const y = scrollY; LC.loaded = false; LC.queue = null; if (newDay) { LV.loaded = false; LV.loadedFor = null; }
+  LC.quiet = true; try { await liveRoute(); } finally { LC.quiet = false; } if (!newDay) scrollTo(0, y);
+}
+document.addEventListener("visibilitychange", () => lvRefresh(60000));
+addEventListener("pageshow", e => { if (e.persisted) lvRefresh(60000); });
+setInterval(() => { if (!(location.hash || "").startsWith("#beheer")) lvRefresh(300000); }, 30000);
 
 /* ───── schermen ───── */
 function viewLogin() {
@@ -1916,7 +2036,10 @@ function viewLogin() {
   const email = `<form class="lv-form" data-lv-form="email" novalidate><label for="lv-email">Je werkmailadres</label><input id="lv-email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(L.email)}" placeholder="naam@arrowline.nl"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Stuur mij een code"}</button></form>`;
   const code = `<form class="lv-form" data-lv-form="code" novalidate><label for="lv-code">Code uit de e-mail</label><p class="small muted" style="margin:0 0 10px">Gestuurd naar <b>${esc(L.email)}</b>. Kijk ook even in je ongewenste e-mail.</p><input id="lv-code" name="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Controleren…" : "Inloggen"}</button>
     <p class="small" style="margin-top:16px"><button type="button" class="link small" data-lv="resend">Nieuwe code sturen</button> · <button type="button" class="link small" data-lv="otheremail">Ander e-mailadres</button></p></form>`;
-  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">${L.step === "email" ? "Vul je werkmailadres in. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Typ de code uit de e-mail. Het kan een minuutje duren voordat hij binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
+  const quick = CONF.environment === "test" && CONF.testPassword && (CONF.testUsers || []).length
+    ? `<div class="lv-quick"><p class="eyebrow">Testomgeving · inloggen zonder e-mail</p><div class="lv-quick-list">${CONF.testUsers.map(u => `<button type="button" class="btn ghost" data-lv="testlogin" data-v="${esc(u.email)}">${esc(u.name)}</button>`).join("")}</div>
+      <details style="margin-top:12px"><summary class="small" style="cursor:pointer">Beheerder? Log in met je eigen wachtwoord</summary><form class="lv-pw" data-lv-form="pwlogin" novalidate><label class="sr-only" for="lv-pwe">E-mailadres</label><input id="lv-pwe" name="email" type="email" autocomplete="username" placeholder="naam@arrowline.nl"><label class="sr-only" for="lv-pwp">Wachtwoord</label><input id="lv-pwp" name="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord"><button class="btn ghost" type="submit">Inloggen</button></form></details></div>` : "";
+  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1>${quick}<p class="lede">${L.step === "email" ? "Vul je werkmailadres in. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Open de e-mail en klik op de knop of link, in deze browser. Staat er een code in? Typ die dan hieronder. Het kan een minuutje duren voordat de e-mail binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
 }
 function viewSignup() {
   const T = liveTeams(), S = LV.su, sel = S.team != null ? S.team : LV.me ? LV.me.team_id : null, nm = S.name != null ? S.name : LV.me ? LV.me.name : nameFromEmail(LV.user.email);
@@ -1936,21 +2059,29 @@ function viewPreStart() {
     <div class="count"><b class="tn">${Math.max(0, d)}</b><span>${d === 1 ? "dag" : "dagen"} tot de start</span></div></header>
   ${flash ? msgBox(flash) : ""}
   <div class="cols2 block"><article class="card"><span class="eyebrow">Jouw team</span>${my ? `<h2 style="display:flex;gap:12px;align-items:center;margin-top:10px">${mark(my, 36)} ${esc(my.name)}</h2><p class="muted" style="margin:6px 0 14px">${esc(my.charity || "Goed doel volgt")} · ${my.members} ${my.members === 1 ? "deelnemer" : "deelnemers"}</p>` : ""}
-      <p class="small muted">Tot de start kun je nog van team wisselen. <a class="link" href="#aanmelden">Team wijzigen</a></p></article>
+      <p class="small muted">De organisatie heeft je in dit team ingedeeld.</p></article>
     <article class="card"><span class="eyebrow">Zo werkt het</span><ul class="facts" style="margin-top:12px"><li>Loop elke dag minimaal ${fmt(LV.ch.min_steps)} stappen.</li><li>Maak ’s avonds een screenshot van je stappenteller en upload hem in de app.</li><li>Haalt iedereen in je team ${fmt(LV.ch.min_steps)}+, dan krijgt het team +${LV.ch.team_bonus} bonuspunten.</li></ul><p class="small" style="margin-top:12px"><a class="link" href="#regels">Alle spelregels</a></p></article></div>
-  <div class="cols2 block">${install}<article class="card"><span class="eyebrow">De ronde</span><h2 style="margin-top:10px">${esc(ROUTE_INFO.name)}</h2><p class="muted" style="margin:6px 0 14px">${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies. Alle teams starten in Beverwijk.</p>${strip(0, { you: false })}<p class="small" style="margin-top:10px"><a class="link" href="#route">Bekijk de route en de weetjes</a></p></article></div>
-  <article class="card block"><span class="eyebrow">Teams · ${T.reduce((a, t) => a + t.members, 0)} aanmeldingen</span>${T.map((t, i) => `<div class="mini-row${t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${i + 1}</span>${mark(t, 28)}<span class="nm">${esc(t.name)}<small class="muted" style="display:block;font-weight:400">${esc(t.charity || "Goed doel volgt")}</small></span><span class="km">${t.members}</span></div>`).join("")}</article></div>`;
+  <div class="cols2 block">${install}<article class="card"><span class="eyebrow">De ronde</span><h2 style="margin-top:10px">${esc(ROUTE_INFO.name)}</h2><p class="muted" style="margin:6px 0 14px">${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}. Alle teams starten in Beverwijk.</p>${strip(0, { you: false })}<p class="small" style="margin-top:10px"><a class="link" href="#route">Bekijk de route en de weetjes</a></p></article></div>
+  <article class="card block"><span class="eyebrow">Teams · ${T.reduce((a, t) => a + t.members, 0)} deelnemers in de app</span>${T.map((t, i) => `<div class="mini-row${t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${i + 1}</span>${mark(t, 28)}<span class="nm">${esc(t.name)}<small class="muted" style="display:block;font-weight:400">${esc(t.charity || "Goed doel volgt")}</small></span><span class="km">${t.members}</span></div>`).join("")}</article></div>`;
 }
+const FORM_URL = CONF.registrationUrl || "./";
+function viewNotRegistered() { return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Bijna</p><h1>Meld je eerst aan</h1><p class="lede">We vinden geen aanmelding bij <b>${esc(LV.user.email)}</b>. Meld je aan via het formulier, met precies dit e-mailadres.</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(FORM_URL)}">Naar het aanmeldformulier</a><button class="btn ghost" type="button" data-lv="retry">Opnieuw proberen</button></p><p class="small muted" style="margin-top:14px">Ander e-mailadres gebruikt? <button class="link small" type="button" data-lv="logout">Uitloggen</button> en log in met het adres van je aanmelding.</p></div></div>`; }
+function viewNotAssigned() { const d = daysBetween(todayISO(), LV.ch.start_date);
+  return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">Je bent aangemeld</p><h1>Bijna zover.</h1><p class="lede">De organisatie deelt de teams in. Zodra jouw team bekend is, zie je het hier, met het goede doel waarvoor jullie lopen.</p></div>
+    <div class="count"><b class="tn">${Math.max(0, d)}</b><span>${d === 1 ? "dag" : "dagen"} tot de start</span></div></header>
+  <div class="cols2 block"><article class="card"><span class="eyebrow">Alvast</span><ul class="facts" style="margin-top:12px"><li>Loop elke dag minimaal ${fmt(LV.ch.min_steps)} stappen.</li><li>Geef ’s avonds je stappen door met een screenshot van je stappenteller.</li><li>Haalt iedereen in je team ${fmt(LV.ch.min_steps)}+, dan krijgt het team bonuspunten.</li></ul><p class="small" style="margin-top:12px"><a class="link" href="#regels">Alle spelregels</a> · <a class="link" href="#route">De route</a></p></article>
+    <article class="card"><span class="eyebrow">Al ingedeeld?</span><p style="margin:12px 0 16px">Heb je bericht gekregen dat de teams bekend zijn? Kijk dan hier opnieuw.</p><button class="btn" type="button" data-lv="retry">Opnieuw kijken</button></article></div></div>`; }
 function viewStarted() { return `<div class="view"><header class="head"><div><p class="kicker">De challenge is begonnen</p><h1>Hij loopt!</h1><p class="lede">Stappen doorgeven, de stand en de kaart komen in de volgende versie van de app.</p></div></header></div>`; }
 function viewClosed() { return `<div class="view"><header class="head"><div><p class="kicker">Aanmelden</p><h1>Inschrijven is gesloten</h1><p class="lede">De challenge is al gestart. Wil je toch meedoen? Neem contact op met de organisatie.</p></div></header><p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></p></div>`; }
 function viewLvError(e) { return `<div class="view"><header class="head"><div><p class="kicker">Oeps</p><h1>Laden lukte niet</h1><p class="lede">${esc(lvErr(e))}</p></div></header><p style="display:flex;gap:10px"><button class="btn" type="button" data-lv="retry">Opnieuw proberen</button><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></p></div>`; }
 function viewLvRoute() {
   const legs = DEST.map((d, i) => d.id === "finish" ? `<div class="leg2 fin"><span class="dot"><i></i></span><div class="lg-h"><b>Finish: Beverwijk</b><span class="small muted">${fmt1(d.cum - DEST[i - 1].cum)} km vanaf ${esc(DEST[i - 1].name)}</span></div><span class="km">${fmt1(d.cum)} km</span></div>`
     : `<details class="leg2"${i === 0 ? " open" : ""}><summary><span class="dot"><i></i></span><div class="lg-h"><b>${esc(d.name)}${i === 0 ? " · start" : ""}</b><span class="small muted">${d.prov ? esc(d.prov) + " · " : ""}${i === 0 ? "Arrowline-kantoor" : `${fmt1(d.cum - DEST[i - 1].cum)} km vanaf ${esc(DEST[i - 1].name)}`}</span></div><span class="lg-t"></span><span class="km">${fmt1(d.cum)} km</span><span class="chev" aria-hidden="true"></span></summary><ul class="facts">${(d.facts || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul></details>`).join("");
-  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} provincies</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">${esc(ROUTE_INFO.name)} · ${fmt2(ROUTE_KM)} km · ${UD.length} plaatsen · ${ROUTE_INFO.provs.length} ${ROUTE_INFO.provs.length === 1 ? "provincie" : "provincies"}</p><h1>Route</h1><p class="lede">Van Beverwijk naar Beverwijk, door ${ROUTE_INFO.provs.join(", ").replace(/, ([^,]*)$/, " en $1")}. Klik op een plaats voor de weetjes.</p></div></header>
   <div class="route-layout"><article class="card"><div class="legs-head"><h2>Plaatsen op de route</h2><button class="link small" data-action="legsall">Alle weetjes tonen</button></div><div class="legs2">${legs}</div></article>
-  <aside class="route-side" aria-label="Over de route"><article class="card"><span class="eyebrow">Vóór de start</span><p style="margin:10px 0 0">Op 1 januari vertrekken alle teams uit Beverwijk. Hoe verder je team loopt, hoe meer plaatsen jullie onderweg tegenkomen.</p><p class="small muted" style="margin-top:12px">Gemiddeld ${fmt(15000)} stappen per teamlid per dag = de hele ronde in ${LV.ch ? LV.ch.days : 31} dagen.</p></article>
-    <article class="card"><h2>De route groeit mee</h2><p class="small muted" style="margin-bottom:12px">Hoe meer teams, hoe langer de ronde.</p>${ROUTE_TABLE.map(r => `<div class="cprow${r.key === ROUTE_INFO.key ? " done" : ""}" style="grid-template-columns:14px minmax(0,1fr) auto"><i></i><span><b class="sb">${esc(r.name)}</b><br><span class="small muted">${r.teams} · ${r.provs} provincies</span></span><span class="km">${fmt(r.km)} km</span></div>`).join("")}</article></aside></div></div>`;
+  <aside class="route-side" aria-label="Over de route"><article class="card"><span class="eyebrow">Vóór de start</span><p style="margin:10px 0 0">Op 1 januari vertrekken alle teams uit Beverwijk. Hoe verder je team loopt, hoe meer plaatsen jullie onderweg tegenkomen.</p><p class="small muted" style="margin-top:12px">Gemiddeld ${fmt(15000)} stappen per teamlid per dag = de hele ronde in ${LV.ch ? LV.ch.days : 31} dagen. Elke stap telt als 0,75 meter.</p></article>
+    ${ROUTE_INFO.key === "walk" ? `<article class="card"><h2>Op maat gemaakt</h2><p style="margin-top:8px">${ROUTE_INFO.days} dagen × ${fmt(15000)} stappen × 0,75 m = <b>${fmt(ROUTE_KM)} km</b> over echte wandel- en fietspaden.</p><p class="small muted" style="margin-top:10px">Met ${ROUTE_INFO.people} deelnemers komen jullie langs ${ROUTE_INFO.stops} plaatsen. Hoe meer deelnemers, hoe meer plaatsen onderweg.</p><p class="small muted" style="margin-top:10px">Looproutes: © OpenStreetMap-bijdragers.</p></article>` : `<article class="card"><h2>De route groeit mee</h2><p class="small muted" style="margin-bottom:12px">Hoe meer teams, hoe langer de ronde.</p>${ROUTE_TABLE.map(r => `<div class="cprow${r.key === ROUTE_INFO.key ? " done" : ""}" style="grid-template-columns:14px minmax(0,1fr) auto"><i></i><span><b class="sb">${esc(r.name)}</b><br><span class="small muted">${r.teams} · ${r.provs} provincies</span></span><span class="km">${fmt(r.km)} km</span></div>`).join("")}</article>`}</aside></div></div>`;
 }
 function viewLvProfile() {
   const T = liveTeams(), my = T.find(t => t.id === LV.me.team_id);
@@ -1959,23 +2090,352 @@ function viewLvProfile() {
       <div class="chrow on"><span><b class="sb">Team</b></span><span style="display:inline-flex;gap:8px;align-items:center">${my ? mark(my, 20) + " " + esc(my.name) : "–"}</span></div>
       <div class="chrow on"><span><b class="sb">Goed doel</b></span><span>${esc((my && my.charity) || "Goed doel volgt")}</span></div>
       <div class="chrow on"><span><b class="sb">Start</b></span><span>${fmtISO(LV.ch.start_date, { weekday: "long", day: "numeric", month: "long" })}</span></div>
-      <p class="small" style="margin-top:14px">${started() ? "Je teamkeuze staat vast." : `<a class="link" href="#aanmelden">Naam of team wijzigen</a> (kan tot de start)`}</p></article>
+      <p class="small" style="margin-top:14px">De organisatie heeft je ingedeeld.</p></article>
     <article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één. Hij verschijnt in je team, op de ranglijst en op de kaart.</p><div class="picker">${AVATARS.map((_, i) => `<button type="button" data-lv="avatar" data-v="${i}" aria-pressed="${state.avatar === i}" aria-label="Avatar ${i + 1}">${av(i, 56)}</button>`).join("")}</div></article></div>
   <div class="cols2 block"><article class="card"><h2>Privacy</h2><div class="stack" style="max-width:52ch"><p>Arrowline gebruikt <b class="sb">alleen de screenshot die je zelf uploadt</b> om je dagelijkse stappen te controleren.</p><p>Je e-mailadres is alleen zichtbaar voor jou en de beheerders.</p></div></article>
     <article class="card"><h2>Uitloggen</h2><p class="muted" style="margin-bottom:16px">Je blijft normaal ingelogd. Op een gedeelde computer kun je hier uitloggen.</p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></article></div></div>`;
 }
 
+
+/* ═════════════ LIVE · tijdens de challenge (stappen doorgeven, stand, kaart, beheer) ═════════════ */
+const LC = { scores: [], people: [], prog: [], status: [], mine: [], admin: false, queue: null, warn: [], busy: false, msg: null, pick: null, flash: null };
+const ST_LABEL = { ok: "Goedgekeurd", pending: "In behandeling", rejected: "Afgekeurd", none: "Niet doorgegeven" };
+const dayNo = iso => daysBetween(LV.ch.start_date, iso) + 1;
+const isoOf = n => { const d = new Date(Date.parse(LV.ch.start_date + "T12:00:00Z") + (n - 1) * 86400000); return d.toISOString().slice(0, 10); };
+const lvDay = iso => cap1(fmtISO(iso, { weekday: "long", day: "numeric", month: "long" }));
+const lvDayShort = iso => fmtISO(iso, { weekday: "short", day: "numeric", month: "short" });
+const myDay = iso => LC.mine.find(s => s.day === iso);
+function liveDayNow() { return Math.max(1, Math.min(LV.ch.days, dayNo(todayISO()))); }
+async function lvLoadLive() {
+  const today = todayISO(), y = isoOf(Math.max(1, liveDayNow() - 1));
+  const r = await Promise.all([LV.sb.rpc("public_team_scores"), LV.sb.rpc("public_person_scores"), LV.sb.rpc("public_team_progress"), LV.sb.rpc("public_team_day_status", { p_day: y }),
+    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings")]);
+  const e = r.find(x => x.error); if (e) throw e.error;
+  [LC.scores, LC.people, LC.prog, LC.status, LC.mine] = r.slice(0, 5).map(x => x.data || []); LC.admin = r[5].data === true; LC.warn = r[6].data || [];
+  D = liveDayNow(); DONE = Math.max(0, Math.min(D - 1, dayNo(today) - 1));
+  TEAMS = LC.prog.map((p, i) => {
+    const sc = LC.scores.find(s => s.team_id === p.team_id) || {}, st = LC.status.find(s => s.team_id === p.team_id) || {}, km = kmOf(+p.avg_steps || 0);
+    return { id: p.team_id, name: p.name, charity: p.charity, color: TEAM_STYLE[i % 12][0], shape: TEAM_STYLE[i % 12][1], n: p.members,
+      members: Array.from({ length: p.members }, () => ({ status: [], steps: [] })), km, pos: positionAt(km), score: +sc.score || 0, avgPts: +sc.avg_points || 0, bonusDays: sc.bonus_days || 0,
+      pace: DONE ? km / DONE : 0, dayPts: [], arrive: DEST.map(d => d.cum === 0 ? 1 : null), dayScore: [], allIn: [], avgCum: [0],
+      okLast: st.qualified || 0, inLast: st.qualified || 0, pendLast: st.pending || 0, missLast: st.missing || 0 };
+  });
+  state.mapTeam = LV.me.team_id; LC.loadedAt = Date.now(); LC.loadedFor = today;
+}
+const lvMyTeam = () => TEAMS.find(t => t.id === LV.me.team_id) || TEAMS[0];
+const lvTeamRank = () => [...TEAMS].sort((a, b) => b.score - a.score || b.bonusDays - a.bonusDays || b.km - a.km).map((t, i) => ({ t, rank: i + 1 }));
+const chip = st => `<span class="lv-st ${st}">${ST_LABEL[st] || st}</span>`;
+
+function viewLiveHome() {
+  const t = lvMyTeam(), today = todayISO(), d = liveDayNow(), hr = +new Intl.DateTimeFormat("nl-NL", { hour: "numeric", timeZone: "Europe/Amsterdam" }).format(new Date());
+  const greet = hr < 12 ? "Goedemorgen" : hr < 18 ? "Goedemiddag" : "Goedenavond", flash = LC.flash; LC.flash = null;
+  const open = []; for (let n = Math.max(1, d - LV.ch.backfill_days); n <= d; n++) { const iso = isoOf(n), s = myDay(iso); if (!s || s.status === "rejected") open.push(iso); }
+  const y = d > 1 ? isoOf(d - 1) : null, ys = y && myDay(y);
+  const act = y && (!ys || ys.status === "rejected")
+    ? `<article class="card lv-act"><span class="eyebrow">Actie nodig</span><h2>Geef je stappen van gisteren door</h2><p class="muted">${esc(lvDay(y))}. Zonder screenshot krijg je 0 punten voor die dag.${ys && ys.reason ? ` Afgekeurd: ${esc(ys.reason)}.` : ""}</p><a class="btn" href="#stappen">Stappen doorgeven</a></article>`
+    : `<article class="card"><span class="eyebrow">Vandaag</span><h2>${open.includes(today) ? "Loop lekker!" : "Vandaag al doorgegeven"}</h2><p class="muted">${open.includes(today) ? "Geef vanavond je stappen van vandaag door, of morgen. Je kunt tot " + LV.ch.backfill_days + " dagen terug." : "Je screenshot van vandaag ligt bij de controle."}</p><a class="btn ghost" href="#stappen">Naar stappen doorgeven</a></article>`;
+  const last7 = []; for (let n = Math.max(1, d - 6); n <= d; n++) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; last7.push(`<div class="lv-day ${st}" title="${esc(lvDay(iso))} · ${ST_LABEL[st]}"><small>${esc(fmtISO(iso, { weekday: "short" }))}</small><b>${s && st === "ok" ? ptsFor(s.steps) : st === "pending" ? "…" : "–"}</b></div>`); }
+  const me = LC.people.find(p => p.participant_id === LV.me.id), rk = lvTeamRank(), mr = rk.find(r => r.t.id === t.id), li = legInfo(t.km);
+  return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">${esc(cap1(fmtISO(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })))} · dag ${d} van ${LV.ch.days}</p><h1>${greet}, ${esc(LV.me.name.split(" ")[0])}.</h1>
+    <p class="lede">Je loopt mee in ${esc(t.name)}${t.charity ? `, voor ${esc(t.charity)}` : ""}. ${mr ? `Jullie staan ${mr.rank}e van ${rk.length}, ${esc(whereText(t.km))}.` : ""}</p></div>
+    <div class="count"><b class="tn">${LV.ch.days - d}</b><span>${LV.ch.days - d === 1 ? "dag" : "dagen"} te gaan</span></div></header>
+  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in de teamscore, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${lvBusted()}
+  <div class="cols2 block">${act}
+    <article class="card"><span class="eyebrow">Jouw stappen · laatste 7 dagen</span><div class="lv-days">${last7.join("")}</div><p class="small muted" style="margin-top:10px">Punten per goedgekeurde dag. “…” = in behandeling, “–” = niet doorgegeven.</p>
+      <div class="kv" style="margin-top:14px"><div><span class="eyebrow">Jouw punten</span><b>${me ? me.points : 0}</b></div><div><span class="eyebrow">Dagen 10.000+</span><b>${me ? me.days_hit : 0}</b></div></div></article></div>
+  <div class="cols2 block"><article class="card"><span class="eyebrow">${esc(t.name)} op de route</span><h2 style="margin-top:10px">${fmt1(t.km)} km <small class="muted" style="font-size:1rem">van ${fmt(ROUTE_KM)}</small></h2><p class="muted" style="margin:6px 0 14px">Volgende plaats: ${esc(li.next.name)}, nog ${fmt1(li.toGo)} km.</p>${strip(t.km, { you: false })}<p class="small" style="margin-top:12px"><a class="link" href="#map">Bekijk de kaart</a></p></article>
+    <article class="card"><span class="eyebrow">Stand${DONE ? ` na dag ${DONE}` : ""}</span>${rk.map(r => `<div class="mini-row${r.t.id === t.id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${esc(r.t.charity || "")}</small></span><span class="km">${DONE ? fmt1(r.t.score) + " pnt" : fmt1(r.t.km) + " km"}</span></div>`).join("")}${DONE ? "" : `<p class="small muted" style="margin-top:10px">De punten tellen na de eerste afgeronde dag.</p>`}<p class="small" style="margin-top:12px"><a class="link" href="#leaderboard">Volledige ranglijst</a></p></article></div></div>`;
+}
+
+/* Betrapt (live): de laatste afkeuring wegens bewerken/AI, met een sarcastische grap. Alleen zichtbaar voor de deelnemer zelf. */
+const bustKey = w => `al-bust-${LV.me && LV.me.id}-${w.day}-${w.at}`;
+function lvBusted(onSteps) {
+  const w = (LC.warn || []).slice(-1)[0]; if (!w) return "";
+  try { if (localStorage.getItem(bustKey(w))) return ""; } catch (e) {}
+  const n = w.nth || 1, pool = n >= 2 ? BUSTED_AGAIN : BUSTED, h = [...String(LV.me.id) + w.day + (w.at || "")].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const cur = myDay(w.day), open = w.day >= isoOf(Math.max(1, dayNo(todayISO()) - LV.ch.backfill_days)) && w.day <= todayISO() && !(cur && (cur.status === "ok" || cur.status === "pending"));
+  const when = fmtISO(w.day, { weekday: "long", day: "numeric", month: "long" });
+  return `<article class="card busted" role="alert" style="margin-bottom:20px"><div class="bz-ic" aria-hidden="true">🕵️</div><div><span class="eyebrow">Waarschuwing · ${esc(lvDayShort(w.day))}${n >= 2 ? ` · ${n}e keer` : ""}</span><h2>Betrapt.</h2><p class="bz-quote">${esc(pool[h % pool.length])}</p>
+    <p class="muted">Je screenshot van ${esc(when)} lijkt bewerkt of met AI gemaakt en telt niet mee. ${open ? "Upload een echte screenshot, dan telt je dag gewoon alsnog." : "Voor die dag is het te laat, maar morgen is er weer een nieuwe kans."}</p>
+    <div class="bz-act">${open ? (onSteps ? `<button class="btn" type="button" data-lv="pickday" data-v="${esc(w.day)}">Echte screenshot uploaden</button>` : `<a class="btn" href="#stappen" data-lv="bustpick" data-v="${esc(w.day)}">Echte screenshot uploaden</a>`) : ""}<button class="btn ghost" type="button" data-lv="bustok">Oké, oké</button></div><p class="small muted" style="margin-top:12px">Alleen jij ziet dit bericht.</p></div></article>`;
+}
+function viewLiveSteps() {
+  LC.ocr = null;
+  const d = liveDayNow(), first = Math.max(1, dayNo(todayISO()) - LV.ch.backfill_days), flash = LC.flash; LC.flash = null;
+  const days = []; for (let n = d; n >= first; n--) days.push(isoOf(n));
+  const can = iso => { const s = myDay(iso); return !s || s.status !== "ok"; };
+  const pick = LC.pick && days.includes(LC.pick) && can(LC.pick) ? LC.pick : days.find(can);
+  const hist = []; for (let n = d; n >= 1; n--) { const iso = isoOf(n), s = myDay(iso), st = s ? s.status : "none"; hist.push(`<div class="lv-hrow"><span>${esc(lvDayShort(iso))}</span><span>${s ? (s.steps || st !== "pending" ? fmt(s.steps) : "?") : "–"}</span>${chip(st)}<span class="km">${s && st === "ok" ? ptsFor(s.steps) + " pnt" : ""}</span>${s && s.reason && st === "rejected" ? `<small class="muted" style="grid-column:1/-1">${esc(s.reason)}</small>` : ""}</div>`); }
+  return `<div class="view"><header class="head"><div><p class="kicker">Dag ${d} van ${LV.ch.days}</p><h1>Stappen doorgeven</h1><p class="lede">Maak een screenshot van je stappenteller met het dagtotaal en de datum, en upload hem. De app leest het aantal stappen zelf uit; jij controleert het. Je kunt tot ${LV.ch.backfill_days} dagen terug.</p></div></header>${lvBusted(true)}
+  ${flash ? msgBox(flash) : ""}
+  <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate><div id="lv-form-msg">${LC.msg ? msgBox(LC.msg) : ""}</div>
+    ${pick ? `<span class="lab" id="lv-dayl" style="font-weight:600">Welke dag?</span><div class="lv-picks" role="radiogroup" aria-labelledby="lv-dayl">${days.map(iso => { const s = myDay(iso), st = s ? s.status : "none", ok = can(iso); return `<button type="button" class="lv-pick${iso === pick ? " on" : ""}" role="radio" aria-checked="${iso === pick}" data-lv="pickday" data-v="${iso}"${ok ? "" : " disabled"}><b>${esc(lvDayShort(iso))}</b>${chip(st)}</button>`; }).join("")}</div>
+    <label for="lv-shot" style="margin-top:12px">Screenshot van je stappenteller</label><input id="lv-shot" name="shot" type="file" accept="image/png,image/jpeg,image/webp" required data-lv-shot>
+    <div class="lv-ocr" id="lv-ocr" hidden><img id="lv-prev" alt="Voorbeeld van je screenshot"><p id="lv-ocr-msg" role="status" aria-live="polite"></p></div>
+    <span class="lab" id="lv-steps-l" style="font-weight:600">Aantal stappen op de screenshot</span>
+    <div class="lv-read" id="lv-read" aria-labelledby="lv-steps-l" role="status" aria-live="polite"><b id="lv-steps-out">–</b><small id="lv-steps-note">Wordt automatisch uitgelezen zodra je een screenshot kiest.</small><small id="lv-date-note" class="lv-date"></small></div>
+    <input type="hidden" id="lv-steps" name="steps" value="">
+    <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen stappenteller, van deze dag.</span></label>
+    <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
+    <p class="small muted">Een beheerder controleert je screenshot. Na goedkeuring tellen je punten mee in de stand, zodra de dag voorbij is.</p>`
+    : first > d ? `<h2>Doorgeven is gesloten</h2><p class="muted">De challenge is voorbij en de termijn om ontbrekende dagen door te geven is verstreken.</p>` : `<h2>Alles doorgegeven</h2><p class="muted">Voor de dagen die nog open staan is alles al goedgekeurd. Kom vanavond terug voor vandaag.</p>`}</form>
+    <article class="card"><span class="eyebrow">Jouw dagen</span><div class="lv-hist">${hist.join("")}</div></article></div></div>`;
+}
+
+function viewLiveRank() {
+  const rk = lvTeamRank();
+  return `<div class="view"><header class="head"><div><p class="kicker">${DONE ? `Stand na dag ${DONE}` : "Nog geen afgeronde dag"}</p><h1>Ranglijst</h1><p class="lede">Alleen goedgekeurde stappen tellen. De punten van een dag tellen mee zodra die dag voorbij is.</p></div></header>
+  <div class="cols2 block"><article class="card"><h2>Teams</h2>${rk.map(r => `<div class="mini-row${r.t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.t.n} deelnemers · ${fmt1(r.t.km)} km · ${r.t.bonusDays} bonusdagen</small></span><span class="km">${fmt1(r.t.score)} pnt</span></div>`).join("")}</article>
+    <article class="card"><h2>Individueel</h2>${LC.people.length ? LC.people.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${t ? mark(t, 24) : ""}<span class="nm">${esc(p.name)}<small class="muted" style="display:block;font-weight:400">${p.days_hit} van ${p.days_total} dagen 10.000+</small></span><span class="km">${p.points} pnt</span></div>`; }).join("") : `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`}</article></div></div>`;
+}
+
+function viewFinal() {
+  const rk = lvTeamRank(), my = lvMyTeam(), me = LC.people.find(p => p.participant_id === LV.me.id);
+  const tie = rk.length > 1 && rk[0].t.score === rk[1].t.score && rk[0].t.bonusDays === rk[1].t.bonusDays, win = !tie && rk[0] && rk[0].t.score > 0 ? rk[0].t : null;
+  const until = (() => { const d = new Date(Date.parse(endISO() + "T12:00:00Z") + LV.ch.backfill_days * 864e5); return d.toISOString().slice(0, 10); })(), prov = todayISO() <= until;
+  const mine = rk.find(r => r.t.id === my.id), pts = me ? me.points : 0, hit = me ? me.days_hit : 0;
+  return `<div class="view lv-final"><header class="intro lv-intro"><div><p class="kicker">${prov ? `Voorlopige eindstand · definitief na ${esc(fmtISO(until, { weekday: "long", day: "numeric", month: "long" }))}` : "Eindstand"} · ${LV.ch.days} dagen</p><h1>${win ? `${esc(win.name)} wint${prov ? " (voorlopig)" : ""}!` : tie && rk[0].t.score > 0 ? "Gelijk op!" : "Het zit erop!"}</h1>
+    <p class="lede">Bedankt voor het meelopen, ${esc(LV.me.name.split(" ")[0])}. ${mine ? `${esc(my.name)} eindigde als ${mine.rank}e van ${rk.length}${my.charity ? `, voor ${esc(my.charity)}` : ""}.` : ""}${prov ? ` Je kunt nog tot en met ${esc(fmtISO(until, { weekday: "long", day: "numeric", month: "long" }))} ontbrekende dagen doorgeven.` : ""}</p></div>
+    <div class="count"><b class="tn">${pts}</b><span>jouw punten</span></div></header>
+  <div class="cols2 block"><article class="card"><span class="eyebrow">Teams</span><div class="podium">${rk.map(r => `<div class="pod${r.rank === 1 ? " first" : ""}"><span class="rk">${r.rank}</span>${mark(r.t, 32)}<span><b class="sb">${esc(r.t.name)}</b><small>${esc(r.t.charity || "Goed doel volgt")} · ${r.t.bonusDays} bonusdagen · ${fmt1(r.t.km)} km</small></span><span class="sc">${fmt1(r.t.score)}</span></div>`).join("")}</div></article>
+    <article class="card"><span class="eyebrow">Jij</span><div class="kv" style="margin-top:14px"><div><span class="eyebrow">Punten</span><b>${pts}</b></div><div><span class="eyebrow">Dagen 10.000+</span><b>${hit} / ${LV.ch.days}</b></div><div><span class="eyebrow">Plek</span><b>${me ? me.rank : "–"}</b></div></div>
+      ${prov ? `<p style="margin-top:16px"><a class="btn" href="#stappen">Ontbrekende dag doorgeven</a></p>` : ""}<p class="small" style="margin-top:14px"><a class="link" href="#leaderboard">Volledige ranglijst</a> · <a class="link" href="#map">De kaart</a></p></article></div></div>`;
+}
+
+const REJECT_REASONS = ["Datum niet zichtbaar op de screenshot", "Aantal stappen niet leesbaar", "Geen screenshot van een stappenteller", "Ingevuld aantal klopt niet met de screenshot", "Bewerkt of met AI gemaakt"];
+function viewLiveAdmin() {
+  if (!LC.admin) return `<div class="view"><header class="head"><div><h1>Geen toegang</h1><p class="lede">Deze pagina is alleen voor beheerders.</p></div></header></div>`;
+  const q = LC.queue;
+  if (!q) { setTimeout(lvLoadQueue, 0); return `<div class="view"><header class="head"><div><p class="kicker">Beheer</p><h1>Wachtrij</h1></div></header><p class="muted" role="status">Even laden…</p></div>`; }
+  const rows = q.map((r, i) => { const t = TEAMS.find(x => x.id === r.team_id);
+    return `<article class="card lv-q" data-q="${i}"><div class="lv-qimg"><a data-shot="${esc(r.screenshot_path || "")}" target="_blank" rel="noopener"><img alt="Screenshot van ${esc(r.name)}, ${esc(lvDayShort(r.day))}"></a></div>
+      <div class="lv-qbody"><p class="eyebrow">${t ? esc(t.name) : ""} · ${esc(lvDay(r.day))}${r.fraud_rejections ? ` · <b style="color:var(--line)">${r.fraud_rejections}× eerder bewerkt</b>` : ""}</p><h2>${esc(r.name)}</h2>
+        ${r.warning ? `<p class="lv-qwarn">Let op: ${esc(r.warning)}</p>` : ""}${r.reason ? `<p class="lv-qnote${/LET OP/.test(r.reason) ? " bad" : ""}"><span class="lv-qsrc">Volgens het toestel van de deelnemer</span>${esc(r.reason)}</p>` : ""}
+        <label for="q-st-${i}">Stappen op de screenshot</label><input id="q-st-${i}" class="lv-qsteps" type="text" inputmode="numeric" value="${r.steps || ""}" placeholder="niet gelezen">
+        <div class="lv-qact"><button class="btn" type="button" data-lv="qok" data-v="${i}">Goedkeuren</button>
+          <label class="sr-only" for="q-rs-${i}">Reden van afkeuren</label><select id="q-rs-${i}" class="lv-qreason">${REJECT_REASONS.map(x => `<option>${esc(x)}</option>`).join("")}</select><button class="btn ghost" type="button" data-lv="qno" data-v="${i}">Afkeuren</button></div></div></article>`; }).join("");
+  const rec = LC.recent || [], ppl = LC.ppl || [], flash = LC.flash; LC.flash = null;
+  const recent = rec.length ? rec.map((r, i) => `<div class="lv-arow"><span><b class="sb">${esc(r.name)}</b> · ${esc(lvDayShort(r.day))} ${chip(r.status || "none")}<small class="muted" style="display:block">${r.action === "approve" ? `Goedgekeurd: ${fmt(r.steps || 0)} stappen` : `Afgekeurd: ${esc(r.reason || "")}`} · ${esc(new Date(r.at).toLocaleString(LOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</small></span><button class="btn ghost" type="button" data-lv="qrevert" data-v="${i}"${r.status === "pending" ? " disabled" : ""}>Terugdraaien</button></div>`).join("") : `<p class="muted">Nog niets beoordeeld.</p>`;
+  const people = ppl.length ? ppl.map((p, i) => { const t = TEAMS.find(x => x.id === p.team_id), stuck = p.linked && p.missing >= 3;
+    return `<div class="lv-arow${p.active ? "" : " off"}"><span>${t ? mark(t, 18) + " " : ""}<b class="sb">${esc(p.name)}</b><small class="muted" style="display:block">${!p.linked ? "Nog nooit ingelogd · telt niet mee" : `${p.submitted} doorgegeven${p.missing ? ` · <span class="${stuck ? "warnc" : ""}">${p.missing} ${p.missing === 1 ? "dag" : "dagen"} niets</span>` : ""}${p.active ? "" : " · telt niet mee"}`}</small></span>${p.linked ? `<button class="btn ghost" type="button" data-lv="pactive" data-v="${i}">${p.active ? "Uit de telling" : "Weer laten meetellen"}</button>` : "<span></span>"}</div>`; }).join("") : `<p class="muted">Nog geen deelnemers.</p>`;
+  return `<div class="view"><header class="head"><div><p class="kicker">Beheer · ${q.length} in de wachtrij</p><h1>Wachtrij</h1><p class="lede">Kijk altijd naar de screenshot zelf: de notitie en het getal komen van het toestel van de deelnemer en kunnen niet blind worden vertrouwd. Pas het aantal aan als het niet klopt, en keur goed of af.</p></div></header>${flash ? msgBox(flash) : ""}
+  ${q.length ? `<div class="lv-queue">${rows}</div>` : `<article class="card"><h2>Niks te doen</h2><p class="muted">Alle inzendingen zijn beoordeeld.</p></article>`}
+  <p style="margin-top:16px"><button class="btn ghost" type="button" data-lv="qreload">Vernieuwen</button></p>
+  <div class="cols2 lv-adm"><article class="card"><h2>Recent beoordeeld</h2><p class="small muted" style="margin-bottom:8px">Vergissing? Terugdraaien zet de inzending terug in de wachtrij.</p>${recent}</article>
+    ${CONF.environment === "test" ? `<article class="card" style="grid-column:1/-1"><h2>Wandelroutes berekenen</h2><p class="small muted" style="margin-bottom:10px">Alleen in de testomgeving. Je browser vraagt bij OpenStreetMap de looproutes tussen de plaatsen op (± 1 per seconde) en slaat ze op. Daarna maak ik er de vaste routes van. Je kunt dit venster gewoon open laten staan; afbreken en later verdergaan kan.</p><p id="lv-rb" class="small" role="status">${esc(RB.msg || "")}</p><button class="btn ghost" type="button" data-lv="routebuild"${RB.busy ? " disabled" : ""}>${RB.busy ? "Bezig…" : "Start berekenen"}</button></article>` : ""}
+    <article class="card"><h2>Deelnemers</h2><p class="small muted" style="margin-bottom:8px">Alleen wie ingelogd heeft telt mee. Haal iemand die gestopt is uit de telling, zodat het team niet elke dag de bonus mist. Dit geldt voor de hele challenge.</p>${people}</article></div></div>`;
+}
+const RB = { busy: false, msg: "" };
+function rbPairs() {                                                // elke plaats met zijn 6 dichtstbijzijnde buren, binnen 75 km van Beverwijk
+  const home = PL.beverwijk.coord, pool = Object.values(PL).filter(p => !p.hidden && gcd(home, p.coord) <= 75), set = new Set();
+  pool.forEach(p => pool.filter(q => q !== p).map(q => [q, gcd(p.coord, q.coord)]).filter(x => x[1] <= 45).sort((x, y) => x[1] - y[1]).slice(0, 6)
+    .forEach(([q]) => set.add([p.id, q.id].sort().join("|"))));
+  return [...set].map(k => k.split("|"));
+}
+async function lvRouteBuild() {
+  if (RB.busy) return; RB.busy = true; const out = () => { const el = $("#lv-rb"); if (el) el.textContent = RB.msg; };
+  try {
+    const done = new Set(((await LV.sb.rpc("admin_route_legs_done")).data || []).map(x => typeof x === "string" ? x : Object.values(x)[0]));
+    const todo = rbPairs().filter(([a, b]) => !done.has(a + "|" + b)); let n = 0, fail = 0;
+    for (const [a, b] of todo) {
+      if (!(location.hash || "").startsWith("#beheer")) { RB.msg = `Gepauzeerd: ${n} van ${todo.length} klaar. Open Beheer en klik opnieuw om verder te gaan.`; break; }
+      const A = PL[a].coord, B = PL[b].coord, url = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${A[0]},${A[1]};${B[0]},${B[1]}?overview=full&geometries=polyline`;
+      let ok = false;
+      for (let t = 0; t < 3 && !ok; t++) { try { const r = await fetch(url); if (r.ok) { const j = await r.json(), rt = j.routes && j.routes[0];
+            if (rt) { const { error } = await LV.sb.rpc("admin_save_route_leg", { p_a: a, p_b: b, p_km: +(rt.distance / 1000).toFixed(3), p_poly: rt.geometry }); ok = !error; } }
+          } catch (e) {} if (!ok) await new Promise(r => setTimeout(r, 3000)); }
+      n++; if (!ok) fail++; RB.msg = `${n} van ${todo.length} routes${fail ? ` (${fail} mislukt)` : ""}: ${PL[a].name} – ${PL[b].name}`; out();
+      await new Promise(r => setTimeout(r, 1100));
+    }
+    if (n === todo.length) RB.msg = todo.length ? `Klaar: ${todo.length - fail} routes opgeslagen${fail ? `, ${fail} mislukt (klik nog een keer om die opnieuw te proberen)` : ""}.` : "Alle routes staan al klaar.";
+  } catch (e) { RB.msg = lvErr(e); }
+  RB.busy = false; liveRoute();
+}
+async function lvLoadQueue() {
+  const [q, r, p] = await Promise.all([LV.sb.rpc("admin_queue"), LV.sb.rpc("admin_recent", { p_limit: 20 }), LV.sb.rpc("admin_participants")]);
+  const error = q.error || r.error || p.error; LC.queue = q.error ? [] : q.data || []; LC.recent = r.data || []; LC.ppl = p.data || []; if (error) LC.flash = { kind: "err", text: lvErr(error) };
+  if ((location.hash || "").startsWith("#beheer")) { liveRoute(); lvShots(); }
+}
+async function lvAdmin(btn, call, okText) {                       // één beheeractie tegelijk, alle knoppen even uit
+  if (LC.adminBusy) return; LC.adminBusy = true; $$("#view .lv-q button, #view .lv-arow button").forEach(x => x.disabled = true); if (btn) btn.textContent = "Even geduld…";
+  const { error } = await call();
+  LC.flash = error ? { kind: "err", text: lvErr(error) } : { kind: "ok", text: okText };
+  LC.queue = null; LC.loaded = false; await lvLoadLive().catch(() => {}); LC.loaded = true; LC.adminBusy = false; liveRoute();
+}
+async function lvShots() {
+  for (const a of $$("[data-shot]")) { const p = a.dataset.shot; if (!p) continue;
+    const { data } = await LV.sb.storage.from("screenshots").createSignedUrl(p, 900); if (data && data.signedUrl) { a.href = data.signedUrl; const img = a.querySelector("img"); if (img) img.src = data.signedUrl; } }
+}
+async function lvTakeShared() {                                    // screenshot die via "Delen" binnenkwam (Android)
+  if (!("caches" in window)) return null;
+  try { const c = await caches.open("arrowline-share"), res = await c.match("./shared-shot"); if (!res) return null;
+    const age = Date.now() - +(res.headers.get("X-Shared-At") || 0), blob = await res.blob(), name = decodeURIComponent(res.headers.get("X-File-Name") || "screenshot.png");
+    await c.delete("./shared-shot"); return age < 3 * 864e5 ? new File([blob], name, { type: blob.type || "image/png" }) : null; } catch (e) { return null; }
+}
+async function lvUseShared() {
+  const inp = $("#lv-shot"); if (!inp) return;
+  const file = await lvTakeShared(); if (!file) return;
+  try { const dt = new DataTransfer(); dt.items.add(file); inp.files = dt.files; } catch (e) { return; }
+  LC.flash = null; const fm = $("#lv-form-msg"); if (fm) fm.innerHTML = msgBox({ kind: "ok", text: "Screenshot ontvangen via Delen. Hij wordt nu uitgelezen." });
+  inp.dispatchEvent(new Event("change", { bubbles: true }));
+}
+async function lvSharedWaiting() { if (!("caches" in window)) return false; try { return !!(await (await caches.open("arrowline-share")).match("./shared-shot")); } catch (e) { return false; } }
+const OK_TYPE = /^image\/(png|jpe?g|webp)$/;
+const BAD_TYPE = f => /heic|heif/i.test(f.type + f.name) ? "Foto’s in HEIC-formaat werken niet. Maak een screenshot van je stappenteller (die is PNG)." : /^image\//.test(f.type) ? "Dit bestandstype kan niet. Upload een screenshot (PNG of JPG)." : "Dit is geen afbeelding. Upload een screenshot (PNG of JPG).";
+async function sha256(file) { try { const b = await crypto.subtle.digest("SHA-256", await file.arrayBuffer()); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); } catch (e) { return null; } }
+async function lvSubmitSteps(f) {
+  const file = f.elements.namedItem("shot").files[0], steps = +String(f.elements.namedItem("steps").value).replace(/\D/g, ""), echt = f.elements.namedItem("echt").checked;
+  const day = (LC.pick && $(`[data-lv=pickday][data-v="${LC.pick}"]`) ? LC.pick : ($(".lv-pick.on") || {}).dataset?.v);
+  LC.msg = null;
+  if (!day) LC.msg = { kind: "err", text: "Kies een dag." };
+  else if (!file) LC.msg = { kind: "err", text: "Kies een screenshot." };
+  else if (!OK_TYPE.test(file.type)) LC.msg = { kind: "err", text: BAD_TYPE(file) };
+  else if (file.size > 12 * 1024 * 1024) LC.msg = { kind: "err", text: "Dit bestand is te groot (max. 12 MB)." };
+  else if (LC.ocr === "busy") LC.msg = { kind: "err", text: "Even wachten: je screenshot wordt nog uitgelezen." };
+  else if (LC.dateOk === false) LC.msg = { kind: "err", text: "De datum op je screenshot past niet bij de gekozen dag. Kies de goede dag, een andere screenshot, of geef aan dat de datum verkeerd is gelezen." };
+  else if (!echt) LC.msg = { kind: "err", text: "Bevestig dat het een onbewerkte screenshot van je eigen stappenteller is." };
+  const showMsg = m => { LC.msg = null; const slot = $("#lv-form-msg"); if (slot) { slot.innerHTML = msgBox(m); slot.scrollIntoView({ block: "center", behavior: "smooth" }); } };
+  if (LC.msg) { showMsg(LC.msg); return; }
+  const btn = f.querySelector("button[type=submit]"); LC.busy = true; LC.pick = day; if (btn) { btn.disabled = true; btn.textContent = "Bezig met uploaden…"; }
+  try {
+    const ext = ({ "image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg", "image/webp": "webp" })[file.type] || "png";
+    const sig = [day, file.name, file.size, file.lastModified].join("|"), hash = await sha256(file);
+    let path = LC.uploaded && LC.uploaded.sig === sig ? LC.uploaded.path : null;
+    if (!path) { path = `${LV.me.id}/${day}-${Date.now()}.${ext}`;
+      const up = await LV.sb.storage.from("screenshots").upload(path, file, { contentType: file.type, upsert: false }); if (up.error) throw up.error;
+      LC.uploaded = { sig, path }; }
+    const d = LC.ocrDate, note = [steps ? `Gelezen: ${fmt(steps)} stappen` : "Aantal niet gelezen", !d ? "datum niet gevonden" : d.iso === day ? `datum ${lvDayShort(d.iso)} (klopt${d.how === "rel" ? `, “${d.text}”` : ""})` : d.how === "rel" ? `datum “${d.text}” (controleren)` : `LET OP datum op screenshot ${lvDayShort(d.iso)}, gekozen ${lvDayShort(day)}${LC.dateOverride ? " (deelnemer: verkeerd gelezen)" : ""}`].join(" · ");
+    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: steps, p_path: path, p_note: note, p_hash: hash });
+    if (error) { if (!/fetch|network|load failed/i.test(error.message || "")) { LC.uploaded = null; LV.sb.storage.from("screenshots").remove([path]).catch(() => {}); } throw error; }
+    LC.uploaded = null;
+    const m = await LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"); if (!m.error) LC.mine = m.data || LC.mine;
+    LC.flash = { kind: "ok", text: steps ? `Doorgegeven: ${fmt(steps)} stappen voor ${lvDayShort(day)}. Een beheerder kijkt er zo snel mogelijk naar.` : `Doorgegeven voor ${lvDayShort(day)}. De beheerder leest het aantal stappen af en keurt hem goed.` }; LC.pick = null; LC.queue = null;
+  } catch (e) { LC.busy = false; if (btn) { btn.disabled = false; btn.textContent = "Doorgeven"; } showMsg({ kind: "err", text: lvErr(e) }); return; }
+  LC.busy = false; liveRoute();
+}
+
+
+/* ───── Screenshot uitlezen op het toestel zelf (Tesseract, zelf gehost; de afbeelding verlaat het toestel niet) ───── */
+let OCR_WORKER = null;
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("laden mislukt")); document.head.appendChild(el); }); }
+async function ocrWorker() {
+  if (OCR_WORKER) { clearTimeout(OCR_IDLE); return OCR_WORKER; }
+  await loadScript("vendor/tesseract/tesseract.min.js");
+  const base = new URL("vendor/tesseract/", location.href).href;
+  clearTimeout(OCR_IDLE); OCR_WORKER = await Tesseract.createWorker("eng", 1, { workerPath: base + "worker.min.js", corePath: base, langPath: base, cacheMethod: "write", logger: () => {} });
+  await OCR_WORKER.setParameters({ tessedit_pageseg_mode: "11" });   // losse tekst verspreid over het scherm (app-schermen), anders mist hij grote losse getallen
+  return OCR_WORKER;
+}
+let OCR_IDLE = 0;
+function ocrRelease() { clearTimeout(OCR_IDLE); OCR_IDLE = setTimeout(async () => { const w = OCR_WORKER; OCR_WORKER = null; if (w) { try { await w.terminate(); } catch (e) {} } }, 60000); }
+async function loadImg(file) { const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode(); URL.revokeObjectURL(url); return img; }
+async function prepImage(img, maxSide, bin) {                      // schalen, grijs, donkere screenshots omkeren, en eventueel scherp zwart-wit
+  const sc = Math.min(1, maxSide / Math.max(img.width, img.height)), w = Math.round(img.width * sc), h = Math.round(img.height * sc);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0, w, h);
+  const d = cx.getImageData(0, 0, w, h), a = d.data; let sum = 0;
+  for (let i = 0; i < a.length; i += 4) { const g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = g; sum += g; }
+  const dark = sum / (a.length / 4) < 110; if (dark) for (let i = 0; i < a.length; i += 4) { a[i] = a[i + 1] = a[i + 2] = 255 - a[i]; }
+  if (bin) {                                                        // Otsu-drempel: lichtgrijze tekst (datum, "stappen") wordt zwart
+    const hist = new Array(256).fill(0), n = a.length / 4; for (let i = 0; i < a.length; i += 4) hist[a[i] | 0]++;
+    let all = 0; for (let t = 0; t < 256; t++) all += t * hist[t];
+    let sB = 0, wB = 0, best = 0, th = 160; for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += t * hist[t]; const v = wB * wF * (sB / wB - (all - sB) / wF) ** 2; if (v > best) { best = v; th = t; } }
+    th = Math.max(th, 200); for (let i = 0; i < a.length; i += 4) { const v = a[i] > th ? 255 : 0; a[i] = a[i + 1] = a[i + 2] = v; }
+  }
+  cx.putImageData(d, 0, 0); return cv;
+}
+const confW = c => c >= 80 ? 1 : c >= 60 ? 0.6 : c >= 40 ? 0.12 : 0.04;   // zekerheid van Tesseract weegt zwaar: vage "getallen" in foto's vallen af
+function pickSteps(results) {                                      // het meest waarschijnlijke dagtotaal: groot getal, liefst bij "stappen/steps"
+  const cands = [];
+  for (const { data, H } of results) {
+  const words = (data.words || []).filter(w => w.text), lines = data.lines || [];
+  const num = t => { const m = String(t).replace(/[’'`]/g, ".").match(/^\D{0,2}(\d{1,3}(?:[.,\s  ]\d{3})+|\d{3,6})\D{0,2}$/); if (!m) return null; const n = +m[1].replace(/\D/g, ""); return n >= 100 && n <= 99999 ? n : null; };
+  // getallen die over twee woorden zijn verdeeld (12 345)
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], nx = words[i + 1], one = num(w.text), two = nx && /^\d{1,3}[.,]?$/.test(w.text) && /^[.,]?\d{3}\D?$/.test(nx.text) && Math.abs(nx.bbox.y0 - w.bbox.y0) < (w.bbox.y1 - w.bbox.y0) * 0.5 ? num(w.text.replace(/[.,]$/, "") + " " + nx.text.replace(/^[.,]/, "")) : null;
+    for (const [n, h] of [[one, w.bbox.y1 - w.bbox.y0], [two, two ? w.bbox.y1 - w.bbox.y0 : 0]]) if (n) {
+      const ln = lines.find(l => l.words && l.words.includes(w)), lt = (ln ? ln.text : "").toLowerCase(), prev = (words[i - 1] || {}).text || "";
+      const around = words.filter(x => x !== w && Math.abs((x.bbox.y0 + x.bbox.y1) / 2 - (w.bbox.y0 + w.bbox.y1) / 2) < h * 1.8).map(x => x.text.toLowerCase()).join(" ");
+      const goal = /(doel|goal|ziel|target|objectif)/.test(lt) || /^\//.test(w.text) || prev === "/";
+      const other = /(kcal|cal\b|km|mi\b|min\b|uur|%|bpm|verdiep|floors|hartpunt)/.test(lt);
+      const score = (h / H) * (/(stap|step|schritt)/.test(lt + " " + around) ? 1.8 : 1) * (goal ? 0.15 : 1) * (other ? 0.25 : 1) * (n >= 1000 ? 1.2 : 1) * (n >= 2020 && n <= 2030 ? 0.2 : 1) * confW(two && n === two ? Math.min(w.confidence, nx.confidence) : w.confidence);
+      cands.push({ n, score });
+    }
+  }
+  }
+  if (!cands.length) return null;
+  const big = cands.filter(c => c.n >= 1000).map(c => String(c.n));
+  for (const c of cands) if (c.n < 1000 && big.some(b => b.endsWith(String(c.n).padStart(3, "0")))) c.score *= 0.1;   // "482" is een stuk van "13.482"
+  cands.sort((a, b) => b.score - a.score); return cands[0].n;
+}
+const MON = { jan: 1, feb: 2, mrt: 3, maa: 3, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dec: 12 };
+function readDate(results) {                                        // datum op de screenshot → { iso, how: "name"|"num"|"rel", text } of null
+  const today = todayISO(), T = Date.parse(today + "T12:00:00Z"), cands = [];
+  const near = (d, m, y) => { const ys = y ? [y < 100 ? 2000 + y : y] : [+today.slice(0, 4) - 1, +today.slice(0, 4), +today.slice(0, 4) + 1];
+    let best = null; for (const yy of ys) { const t = Date.UTC(yy, m - 1, d, 12); const dt = new Date(t); if (dt.getUTCMonth() !== m - 1) continue; const diff = Math.abs(t - T) / 864e5; if (!best || diff < best.diff) best = { iso: dt.toISOString().slice(0, 10), diff }; }
+    return best && best.diff <= 45 ? best.iso : null; };
+  for (const { data, H } of results) for (const ln of data.lines || []) {
+    const t = (ln.text || "").toLowerCase().replace(/[‘’`]/g, "'"), h = (ln.bbox.y1 - ln.bbox.y0) / H; let m;
+    const reN = /(?<!\d)(\d{1,2})\s*(jan|feb|mrt|maa|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\.?(?:\s*'?(\d{4}|\d{2})(?!\d))?/g;
+    while ((m = reN.exec(t))) { const iso = near(+m[1], MON[m[2]], m[3] ? +m[3] : null); if (iso) cands.push({ iso, how: "name", h, text: m[0].trim() }); }
+    const reE = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:,?\s*(\d{4}))?/g;
+    while ((m = reE.exec(t))) { const iso = near(+m[2], MON[m[1]], m[3] ? +m[3] : null); if (iso) cands.push({ iso, how: "name", h, text: m[0].trim() }); }
+    const reI = /(?<!\d)(20\d{2})-(\d{1,2})-(\d{1,2})(?!\d)/g;
+    while ((m = reI.exec(t))) { const iso = near(+m[3], +m[2], +m[1]); if (iso) cands.push({ iso, how: "num", h, text: m[0] }); }
+    const reD = /(?<![\d.,])(\d{1,2})[-./](\d{1,2})(?:[-./](\d{4}|\d{2}))?(?![\d.,])(?!\s*(?:km|mi|kcal|cal|%|u\b|h\b))/g;
+    while ((m = reD.exec(t))) { if (!m[3] && t[m.index + m[0].length] === ":") continue; const iso = near(+m[1], +m[2], m[3] ? +m[3] : null); if (iso) cands.push({ iso, how: "num", h, text: m[0] }); }
+    if (/\b(vandaag|today|heute)\b/.test(t)) cands.push({ iso: today, how: "rel", h, text: "vandaag" });
+    if (/\b(gisteren|yesterday|gestern)\b/.test(t)) cands.push({ iso: new Date(T - 864e5).toISOString().slice(0, 10), how: "rel", h, text: "gisteren" });
+  }
+  if (!cands.length) return null;
+  const rank = { name: 3, num: 2, rel: 1 }; cands.sort((a, b) => rank[b.how] - rank[a.how] || b.h - a.h);
+  return cands[0];
+}
+function dateCheck() {                                              // vergelijk gelezen datum met de gekozen dag
+  const note = $("#lv-date-note"), d = LC.ocrDate, day = LC.pick || ($(".lv-pick.on") || {}).dataset?.v; if (!note) return;
+  LC.dateOk = true; note.className = "lv-date";
+  if (!d) { note.textContent = LC.ocr === "busy" ? "" : "Datum niet gevonden op de screenshot. De beheerder controleert de datum."; note.className = "lv-date warn"; return; }
+  const label = lvDayShort(d.iso);
+  if (d.iso === day) { note.innerHTML = `✓ Datum op je screenshot: <b>${esc(label)}</b>${d.how === "rel" ? ` (“${esc(d.text)}”)` : ""}.`; note.className = "lv-date ok"; return; }
+  if (d.how === "rel") { note.innerHTML = `Op je screenshot staat “${esc(d.text)}”. Controleer of je de goede dag hebt gekozen; de beheerder kijkt mee.`; note.className = "lv-date warn"; return; }
+  LC.dateOk = LC.dateOverride === true; note.className = "lv-date bad";
+  note.innerHTML = `Op je screenshot staat <b>${esc(label)}</b>, maar je kiest <b>${esc(lvDayShort(day))}</b>. Kies de goede dag of een andere screenshot.${LC.dateOverride ? " <i>Je hebt aangegeven dat de datum verkeerd is gelezen; de beheerder beslist.</i>" : ` <button type="button" class="link small" data-lv="dateoverride">De datum is verkeerd gelezen</button>`}`;
+}
+document.addEventListener("change", async e => {
+  const inp = e.target.closest("[data-lv-shot]"); if (!inp || !LIVE) return;
+  const file = inp.files && inp.files[0], box = $("#lv-ocr"), msg = $("#lv-ocr-msg"), prev = $("#lv-prev"), field = $("#lv-steps");
+  if (!file || !box) return; box.hidden = false; if (prev.src && prev.src.startsWith("blob:")) URL.revokeObjectURL(prev.src); prev.src = URL.createObjectURL(file); LC.uploaded = null; const fm = $("#lv-form-msg"); if (fm) fm.innerHTML = "";
+  if (!OK_TYPE.test(file.type)) { msg.textContent = BAD_TYPE(file); LC.ocr = "none"; return; }
+  const out = $("#lv-steps-out"), note = $("#lv-steps-note"), rd = $("#lv-read"); field.value = ""; LC.ocr = "busy"; LC.ocrDate = null; LC.dateOverride = false; LC.dateOk = true; dateCheck(); rd.className = "lv-read busy"; out.textContent = "…"; note.textContent = "Bezig met uitlezen.";
+  msg.innerHTML = `<span class="lv-spin" aria-hidden="true"></span> Screenshot wordt uitgelezen… (de eerste keer duurt dit even)`;
+  try {
+    const t0 = performance.now(), wk = await ocrWorker(), img = await loadImg(file), results = [];
+    for (const [side, bin] of [[1600, true], [720, false]]) { const cv = await prepImage(img, side, bin), { data } = await wk.recognize(cv); results.push({ data, H: cv.height }); }   // groot in zwart-wit (kleine grijze tekst) en klein in grijs (grote cijfers)
+    const n = pickSteps(results), dt = readDate(results);
+    if (inp.files[0] !== file) return;                                // inmiddels een andere screenshot gekozen
+    LC.ocrDate = dt;
+    if (dt && dt.how !== "rel") { const btn = $(`[data-lv=pickday][data-v="${dt.iso}"]`); if (btn && !btn.disabled && btn.dataset.v !== (LC.pick || ($(".lv-pick.on") || {}).dataset?.v)) { btn.click(); msg.dataset.switched = lvDayShort(dt.iso); } }
+    if (n) { field.value = n; LC.ocr = "ok"; rd.className = "lv-read ok"; out.textContent = fmt(n); note.textContent = "Uitgelezen van je screenshot. Klopt het niet? De beheerder controleert het en past het zo nodig aan."; msg.innerHTML = `Gelezen: <b>${fmt(n)} stappen</b>.${msg.dataset.switched ? ` Dag aangepast naar <b>${esc(msg.dataset.switched)}</b>, zoals op je screenshot.` : ""}`; delete msg.dataset.switched; }
+    else { LC.ocr = "none"; rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Kies een duidelijkere screenshot, of geef hem zo door: dan vult de beheerder het aantal in."; msg.textContent = "Het aantal stappen kon niet worden gelezen."; }
+    ocrRelease(); dateCheck(); console.info("[ocr]", Math.round(performance.now() - t0) + " ms", n, dt && dt.iso, dt && dt.how);
+  } catch (err) { ocrRelease(); if (inp.files[0] !== file) return; LC.ocr = "none"; field.value = ""; rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Uitlezen lukte niet op dit toestel. Geef hem zo door: dan vult de beheerder het aantal in."; msg.textContent = "Uitlezen lukte niet op dit toestel."; console.warn("[ocr]", err); }
+});
+
 /* ───── acties ───── */
 document.addEventListener("submit", async e => {
   const f = e.target.closest("[data-lv-form]"); if (!f || !LIVE) return; e.preventDefault();
   const kind = f.dataset.lvForm;
+  if (kind === "steps") { await lvSubmitSteps(f); return; }
+  if (kind === "pwlogin") { if (CONF.environment !== "test") return;
+    const { data, error } = await LV.sb.auth.signInWithPassword({ email: f.elements.namedItem("email").value.trim().toLowerCase(), password: f.elements.namedItem("pw").value });
+    if (error) { LV.login.msg = { kind: "err", text: /invalid login/i.test(error.message) ? "E-mailadres of wachtwoord klopt niet." : lvErr(error) }; liveRoute(); return; }
+    LV.user = data.user; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); return; }
   if (kind === "email") {
     const email = f.elements.namedItem("email").value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { LV.login.msg = { kind: "err", text: "Vul een geldig e-mailadres in." }; LV.login.email = email; liveRoute(); return; }
     LV.login = { ...LV.login, email, busy: true, msg: null }; liveRoute();
-    const { error } = await LV.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    const { error } = await LV.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
     LV.login.busy = false;
-    if (error) LV.login.msg = { kind: "err", text: lvErr(error) }; else { LV.login.step = "code"; LV.login.msg = { kind: "ok", text: "Code verstuurd. Hij is een tijdje geldig." }; }
+    if (error) LV.login.msg = { kind: "err", text: lvErr(error) }; else { LV.login.step = "code"; LV.login.msg = { kind: "ok", text: "E-mail verstuurd. De link of code is een tijdje geldig." }; }
     liveRoute(); setTimeout(() => { const i = $(LV.login.step === "code" ? "#lv-code" : "#lv-email"); i && i.focus(); }, 30);
   }
   if (kind === "code") {
@@ -2008,8 +2468,28 @@ document.addEventListener("click", async e => {
     case "pickteam": LV.su.team = +v; const n = $("#lv-name"); if (n) LV.su.name = n.value; liveRoute(); break;
     case "resend": LV.login.step = "email"; liveRoute(); setTimeout(() => { const f = $("[data-lv-form=email]"); f && f.requestSubmit(); }, 10); break;
     case "otheremail": LV.login = { step: "email", email: "", busy: false, msg: null }; liveRoute(); break;
-    case "logout": await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; location.hash = "#dashboard"; liveRoute(); break;
-    case "retry": LV.loaded = false; liveRoute(); break;
+    case "logout": LV.loggingOut = true; await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break;
+    case "retry": LV.loaded = false; LC.loaded = false; liveRoute(); break;
+    case "testlogin": { if (CONF.environment !== "test" || !CONF.testPassword) break; b.disabled = true;
+      const { data, error } = await LV.sb.auth.signInWithPassword({ email: v, password: CONF.testPassword });
+      if (error) { LV.login.msg = { kind: "err", text: lvErr(error) }; liveRoute(); break; }
+      LV.user = data.user; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break; }
+    case "pickday": LC.pick = v; LC.msg = null; $$(".lv-pick").forEach(x => { const on = x.dataset.v === v; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); LC.dateOverride = false; dateCheck(); break;
+    case "dateoverride": LC.dateOverride = true; dateCheck(); break;
+    case "qreload": LC.queue = null; liveRoute(); break;
+    case "qok": case "qno": { if (LC.adminBusy) break; const r = LC.queue[+v], card = b.closest(".lv-q"), steps = +String(card.querySelector(".lv-qsteps").value).replace(/\D/g, ""), why = card.querySelector(".lv-qreason").value, ok = b.dataset.lv === "qok";
+      if (ok && !steps) { const q = card.querySelector(".lv-qsteps"); q.focus(); q.classList.add("lv-need"); break; }
+      await lvAdmin(b, () => ok ? LV.sb.rpc("admin_approve", { p_participant: r.participant_id, p_day: r.day, p_steps: steps }) : LV.sb.rpc("admin_reject", { p_participant: r.participant_id, p_day: r.day, p_reason: why }),
+        `${ok ? "Goedgekeurd" : "Afgekeurd"}: ${r.name}, ${lvDayShort(r.day)}.`); break; }
+    case "bustok": { const w = (LC.warn || []).slice(-1)[0]; if (w) { try { localStorage.setItem(bustKey(w), "1"); } catch (e) {} } const c = b.closest(".busted"); if (c) c.remove(); break; }
+    case "bustpick": LC.pick = v; break;
+    case "routebuild": if (CONF.environment === "test" && LC.admin) { b.disabled = true; b.textContent = "Bezig…"; lvRouteBuild(); } break;
+    case "qrevert": { const r = (LC.recent || [])[+v]; if (!r || LC.adminBusy) break;
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Terugdraaien"; } }, 4000); break; }
+      await lvAdmin(b, () => LV.sb.rpc("admin_revert", { p_participant: r.participant_id, p_day: r.day }), `Teruggedraaid: ${r.name}, ${lvDayShort(r.day)} staat weer in de wachtrij.`); break; }
+    case "pactive": { const p = (LC.ppl || [])[+v]; if (!p || LC.adminBusy) break;
+      if (p.active && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Uit de telling"; } }, 4000); break; }
+      await lvAdmin(b, () => LV.sb.rpc("admin_set_active", { p_participant: p.participant_id, p_active: !p.active }), p.active ? `${p.name} telt niet meer mee in de teamscore.` : `${p.name} telt weer mee.`); break; }
     case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} liveRoute(); break;
   }
 });
