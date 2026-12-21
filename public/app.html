@@ -1956,7 +1956,9 @@ async function lvLoad() {
   const e = c.error || tm.error || (me.error && !LV.notReg && !LV.notAssigned && !LV.closed ? me.error : null); if (e) throw e;
   if (!c.data || !c.data.length) throw new Error("Challenge-instellingen ontbreken in de database");
   LV.ch = c.data[0]; LV.teams = tm.data || []; LV.me = me.error ? null : (Array.isArray(me.data) ? me.data[0] : me.data) || null; LV.loaded = true; LV.loadedFor = todayISO(); LV.loadedAt = Date.now();
-  N_TEAMS = Math.max(2, LV.teams.length); const walk = await walkData(), people = LV.teams.reduce((s, t) => s + (+t.members || 0), 0);
+  N_TEAMS = Math.max(2, LV.teams.length); const [walk, rt] = await Promise.all([walkData(), LV.sb.rpc("registration_teams")]);
+  // aantal ingedeelde aanmeldingen: ligt vast na het indelen, dus de route verandert niet als mensen later pas inloggen
+  const people = (!rt.error && rt.data && rt.data.length ? rt.data : LV.teams).reduce((s, t) => s + (+t.members || 0), 0);
   if (!setWalkRoute(walk, LV.ch.days, people)) setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
   try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
