@@ -1,13 +1,4 @@
 # Avatars
 
-Gemaakt met DiceBear (https://www.dicebear.com), vaste seeds, zie scripts/avatars/gen.mjs.
-
-| Stijl | Maker | Licentie |
-|---|---|---|
-| Avataaars | Pablo Stanley | Vrij voor persoonlijk en commercieel gebruik (avataaars.com) |
-| Bottts | Pablo Stanley | Vrij voor persoonlijk en commercieel gebruik (bottts.com) |
-| Adventurer | Lisa Wischofsky | CC BY 4.0 |
-| Big Smile ("Custom Avatar") | Ashley Seo | CC BY 4.0 |
-| ToonHead | Johan Melin | CC BY 4.0 |
-| Fun Emoji Set | Davis Uche | CC BY 4.0 |
-| Personas | Draftbit | CC BY 4.0 |
+Fluent Emoji 3D van Microsoft (https://github.com/microsoft/fluentui-emoji), MIT-licentie,
+Copyright (c) Microsoft Corporation. Verkleind naar 160 px WebP; selectie in scripts/avatars/fluent_names.txt.
