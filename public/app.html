@@ -1962,6 +1962,8 @@ async function lvLoad() {
   if (!setWalkRoute(walk, LV.ch.days, people)) setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
   try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
+const LINK = (() => { try { const q = new URLSearchParams(location.search), th = q.get("token_hash"), ty = q.get("type");
+  if (th && /^[A-Za-z0-9_-]{10,200}$/.test(th) && /^(email|magiclink|signup|invite|recovery|email_change)$/.test(ty || "email")) { history.replaceState(null, "", location.pathname + location.hash); return { token_hash: th, type: ty || "email" }; } } catch (e) {} return null; })();
 async function startLive() {
   document.documentElement.classList.add("live");
   if (CONF.environment === "test") document.body.insertAdjacentHTML("afterbegin", `<div role="note" style="position:relative;z-index:60;background:#28302D;color:#FFF4ED;text-align:center;font-size:.8125rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))"><b style="color:#F23F3F">Testomgeving</b> · niet de echte challenge, gegevens worden na de test gewist</div>`);
@@ -2035,6 +2037,7 @@ setInterval(() => { if (!(location.hash || "").startsWith("#beheer")) lvRefresh(
 /* ───── schermen ───── */
 function viewLogin() {
   const L = LV.login;
+  if (LINK && LINK.token_hash) return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">Je opende de link uit je e-mail. Klik op de knop om in te loggen.</p>${L.msg ? msgBox(L.msg) : ""}<p style="margin-top:18px"><button class="btn" type="button" data-lv="linklogin"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Inloggen"}</button></p><p class="small muted" style="margin-top:14px">Werkt het niet? <button type="button" class="link small" data-lv="linkcancel">Vraag een nieuwe code aan</button>.</p></div></div>`;
   const email = `<form class="lv-form" data-lv-form="email" novalidate><label for="lv-email">Je werkmailadres</label><input id="lv-email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(L.email)}" placeholder="naam@arrowline.nl"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Stuur mij een code"}</button></form>`;
   const code = `<form class="lv-form" data-lv-form="code" novalidate><label for="lv-code">Code uit de e-mail</label><p class="small muted" style="margin:0 0 10px">Gestuurd naar <b>${esc(L.email)}</b>. Kijk ook even in je ongewenste e-mail.</p><input id="lv-code" name="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Controleren…" : "Inloggen"}</button>
     <p class="small" style="margin-top:16px"><button type="button" class="link small" data-lv="resend">Nieuwe code sturen</button> · <button type="button" class="link small" data-lv="otheremail">Ander e-mailadres</button></p></form>`;
@@ -2443,6 +2446,11 @@ document.addEventListener("click", async e => {
     case "pickteam": LV.su.team = +v; const n = $("#lv-name"); if (n) LV.su.name = n.value; liveRoute(); break;
     case "resend": LV.login.step = "email"; liveRoute(); setTimeout(() => { const f = $("[data-lv-form=email]"); f && f.requestSubmit(); }, 10); break;
     case "otheremail": LV.login = { step: "email", email: "", busy: false, msg: null }; liveRoute(); break;
+    case "linklogin": { if (!LINK || LV.login.busy) break; LV.login.busy = true; LV.login.msg = null; liveRoute();
+      const { data, error } = await LV.sb.auth.verifyOtp({ token_hash: LINK.token_hash, type: LINK.type === "magiclink" ? "email" : LINK.type });
+      LV.login.busy = false; if (error) { LV.login.msg = { kind: "err", text: "Deze link is al gebruikt of verlopen. Vraag een nieuwe code aan." }; liveRoute(); break; }
+      LINK.token_hash = null; LV.user = data.user || (data.session && data.session.user); LV.loaded = false; liveRoute(); break; }
+    case "linkcancel": LINK.token_hash = null; LV.login = { step: "email", email: "", busy: false, msg: null }; liveRoute(); break;
     case "logout": LV.loggingOut = true; await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break;
     case "retry": LV.loaded = false; LC.loaded = false; liveRoute(); break;
     case "testlogin": { if (CONF.environment !== "test" || !CONF.testPassword) break; b.disabled = true;
