@@ -1,5 +1,9 @@
 import os, sys
-BASE = sys.argv[1] if len(sys.argv) > 1 else "https://arrowline-stappen.vercel.app/email"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "https://stappenmet.arrowline.nl/email"
+# Knoppen gaan naar de app met een token_hash; pas na een klik op "Inloggen" in de app wordt hij gebruikt.
+# Zo kunnen virusscanners (zoals Microsoft Safe Links) die links vooraf openen de code niet "opgebruiken".
+APP = "https://stappenmet.arrowline.nl/app.html"
+link = lambda t: APP + "?token_hash={{ .TokenHash }}&type=" + t
 RED, LINE, INK, MUTED, PAPER, TINT, RULE = "#F23F3F", "#BF2E3F", "#28302D", "#5D6461", "#FFF4ED", "#FCE9E3", "#F1ECEA"
 FONT = "Volksans, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
@@ -85,20 +89,20 @@ T["confirm_signup"] = ("Je inlogcode voor de Arrowline Stappenchallenge", layout
   "Welkom bij de Arrowline Stappenchallenge", "Je eerste inlogcode staat klaar. Welkom bij de Stappenchallenge!",
   "Welkom bij de Stappenchallenge", "Fijn dat je meedoet!",
   p("Je logt voor het eerst in. Typ de code hieronder in de app, dan staat je account meteen klaar en zie je in welk team je loopt.") + code() +
-  p("Werkt het overtypen niet? Log dan direct in met de knop.", 14, MUTED, 14) + button("{{ .ConfirmationURL }}", "Inloggen"),
+  p("Werkt het overtypen niet? Log dan in met de knop.", 14, MUTED, 14) + button(link("email"), "Inloggen"),
   after=steps(),
   footnote="Heb je je niet aangemeld? Dan kun je deze e-mail negeren; er gebeurt niets."))
 T["magic_link"] = ("Je inlogcode voor de Arrowline Stappenchallenge", layout(
   "Je inlogcode", "Je inlogcode voor de Arrowline Stappenchallenge staat klaar.",
   "Arrowline Stappenchallenge", "Je inlogcode",
   p("Typ deze code in de app om in te loggen. Een wachtwoord heb je niet nodig.") + code() +
-  p("Of log direct in met de knop, in dezelfde browser als de app.", 14, MUTED, 14) + button("{{ .ConfirmationURL }}", "Inloggen"),
+  p("Of log in met de knop, in dezelfde browser als de app.", 14, MUTED, 14) + button(link("email"), "Inloggen"),
   footnote="Heb je niet geprobeerd in te loggen? Dan kun je deze e-mail negeren; zonder de code kan niemand inloggen."))
 T["invite_user"] = ("Je bent uitgenodigd voor de Arrowline Stappenchallenge", layout(
   "Je bent uitgenodigd", "Doe mee met de Arrowline Stappenchallenge: 31 dagen, één ronde door Nederland.",
   "Uitnodiging · januari 2027", "Je bent uitgenodigd.",
   p("Van 1 tot en met 31 januari lopen we in teams een ronde door Nederland, en elk team loopt voor een eigen goed doel. Doe je mee?") +
-  button("{{ .ConfirmationURL }}", "Doe mee") +
+  button(link("invite"), "Doe mee") +
   p("<b style=\"font-weight:600;color:" + INK + ";\">Tip:</b> zet de app eerst op het beginscherm van je telefoon (iPhone: Safari → Deel → Zet op beginscherm; Android: Chrome → App installeren) en log daarna in met je e-mailadres. Je krijgt dan een code per mail.", 14, MUTED, 8, "margin-top:20px;") +
   p(f"De app: <a href=\"{{{{ .SiteURL }}}}\" style=\"color:{LINE};\">{{{{ .SiteURL }}}}</a>", 14, MUTED, 18),
   after=steps(),
@@ -107,13 +111,13 @@ T["change_email"] = ("Bevestig je nieuwe e-mailadres", layout(
   "Bevestig je nieuwe e-mailadres", "Bevestig je nieuwe e-mailadres voor de Arrowline Stappenchallenge.",
   "Arrowline Stappenchallenge", "Bevestig je nieuwe e-mailadres",
   p("Je wilt je e-mailadres wijzigen van <b style=\"font-weight:600;\">{{ .Email }}</b> naar <b style=\"font-weight:600;\">{{ .NewEmail }}</b>. Bevestig dat met de knop of met de code.") +
-  button("{{ .ConfirmationURL }}", "Bevestigen") + '<div style="height:18px;line-height:18px;">&nbsp;</div>' + code("Of gebruik deze code"),
+  button(link("email_change"), "Bevestigen") + '<div style="height:18px;line-height:18px;">&nbsp;</div>' + code("Of gebruik deze code"),
   footnote="Wil je je e-mailadres niet wijzigen? Negeer dan deze e-mail; er verandert niets."))
 T["reset_password"] = ("Inloggen bij de Arrowline Stappenchallenge", layout(
-  "Inloggen", "Je hebt geen wachtwoord nodig: log in met de knop.",
+  "Inloggen", "Je inlogcode voor de Arrowline Stappenchallenge staat klaar.",
   "Arrowline Stappenchallenge", "Je hebt geen wachtwoord nodig",
-  p("Bij de Stappenchallenge log je in met een code per e-mail, zonder wachtwoord. Met de knop hieronder ben je direct ingelogd.") +
-  button("{{ .ConfirmationURL }}", "Inloggen") +
+  p("Bij de Stappenchallenge log je in met een code per e-mail, zonder wachtwoord. Typ deze code in de app.") + code() +
+  p("Of log in met de knop, in dezelfde browser als de app.", 14, MUTED, 14) + button(link("recovery"), "Inloggen") +
   p("Volgende keer? Vul in de app gewoon je e-mailadres in, dan krijg je een code.", 14, MUTED, 18, "margin-top:18px;"),
   footnote="Heb je dit niet aangevraagd? Dan kun je deze e-mail negeren."))
 T["reauthentication"] = ("Bevestig dat jij het bent", layout(
