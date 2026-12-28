@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<script>/* Inloglink uit de e-mail kwam op het aanmeldformulier uit? Door naar de app, met het inloggegeven erbij. */
+(function () { var h = location.hash, q = location.search; if (/access_token=|refresh_token=|error_description=|type=(recovery|magiclink|signup|invite)/.test(h) || /[?&](code|token_hash)=/.test(q)) location.replace("app.html" + q + h); })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aanmelden · Arrowline Stappenchallenge januari 2027</title>
