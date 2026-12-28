@@ -1,0 +1,110 @@
+Person superhero
+Woman superhero
+Man superhero
+Person supervillain
+Woman supervillain
+Person mage
+Woman mage
+Man mage
+Person elf
+Woman elf
+Person fairy
+Woman fairy
+Person vampire
+Woman vampire
+Man genie
+Woman genie
+Man zombie
+Woman zombie
+Ninja
+Astronaut
+Woman astronaut
+Pilot
+Woman pilot
+Firefighter
+Woman firefighter
+Detective
+Woman detective
+Cook
+Woman cook
+Scientist
+Woman scientist
+Technologist
+Woman technologist
+Artist
+Woman artist
+Singer
+Woman singer
+Farmer
+Health worker
+Guard
+Prince
+Princess
+Person with crown
+Santa claus
+Mx claus
+Man beard
+Woman curly hair
+Man curly hair
+Woman red hair
+Man red hair
+Woman white hair
+Man white hair
+Woman blonde hair
+Man blonde hair
+Person bald
+Fox
+Cat face
+Panda
+Bear
+Lion
+Tiger face
+Unicorn
+Koala
+Monkey face
+Dog face
+Frog
+Rabbit face
+Owl
+Penguin
+Hamster
+Wolf
+Cow face
+Pig face
+Mouse face
+Dragon face
+Boar
+Sloth
+Otter
+Hedgehog
+Parrot
+Flamingo
+Octopus
+Shark
+T-rex
+Sauropod
+Turtle
+Whale
+Dolphin
+Chicken
+Honeybee
+Lady beetle
+Butterfly
+Smiling face with sunglasses
+Star-struck
+Cowboy hat face
+Partying face
+Nerd face
+Disguised face
+Smiling face with hearts
+Zany face
+Face with monocle
+Hugging face
+Robot
+Alien
+Alien monster
+Ghost
+Clown face
+Jack-o-lantern
+Snowman
+Troll

@@ -349,7 +349,13 @@ h3{font-size:1.1rem;line-height:1.25;letter-spacing:-.015em}
 
 /* ───── Profile ───── */
 .profile-head{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;max-height:340px;overflow-y:auto;padding:4px}
+.av3d{display:grid;place-items:center;width:100%;height:100%}.av3d img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22))}
+.avpick .avprev{display:flex;gap:18px;align-items:center;margin-bottom:16px}.avpick .avprev .av{box-shadow:0 0 0 4px #fff,0 0 0 6px var(--arrow,#F23F3F),0 12px 30px -12px rgba(242,63,63,.6)}
+.avtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.avtabs button{font:inherit;font-size:.875rem;font-weight:600;border:0;border-radius:999px;padding:8px 14px;background:#F6F2F0;color:#28302D;cursor:pointer}.avtabs button span{opacity:.55;font-weight:500}.avtabs button[aria-selected="true"]{background:#28302D;color:#FFF4ED}
+.picker button{position:relative;border:0;background:none;padding:4px;border-radius:50%;cursor:pointer;transition:transform .15s ease}.picker button:hover{transform:translateY(-3px) scale(1.06)}.picker button[aria-pressed="true"]{transform:scale(1.08)}.picker button[aria-pressed="true"] .av{box-shadow:0 0 0 3px #fff,0 0 0 5px #F23F3F}
+.picker button[aria-pressed="true"]::after{content:"✓";position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:#F23F3F;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+@media (prefers-reduced-motion:reduce){.picker button{transition:none}.picker button:hover{transform:none}}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px;max-height:380px;overflow-y:auto;padding:8px 4px}
 .picker button{display:flex;justify-content:center;padding:6px;border-radius:50%;transition:box-shadow .15s}
 .picker button:hover{box-shadow:inset 0 0 0 1.5px var(--hair)}
 .picker button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--arrow)}
@@ -1069,15 +1075,23 @@ function setWalkRoute(data, days, people) {
 }
 
 const C = { arrow: "#F23F3F", line: "#BF2E3F", paper: "#FFF4ED", ink: "#28302D", grey: "#E4DEDC", greyD: "#BBB8B5" };
-/* ───────── Avatars: 150 kleurrijke avatars (DiceBear-stijlen, zie avatars/CREDITS.md) ───────── */
-const AV_GROUPS_N = ["Avataaars", "Avonturiers", "Big Smile", "Toon", "Persona's", "Emoji", "Robots"];
-const AVATARS = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6].map(g => ({ g }));
-const AV_GROUPS = AV_GROUPS_N.map((n, k) => [n, k]);
-const avSrc = i => `avatars/${String(((i % AVATARS.length) + AVATARS.length) % AVATARS.length).padStart(3, "0")}.svg`;
-function avatarSVG(i) { return `<img src="${avSrc(i)}" alt="" width="100%" height="100%" loading="lazy" decoding="async" style="display:block;width:100%;height:100%">`; }
+/* ───────── Avatars: 161 stuks in 3D (Microsoft Fluent Emoji, MIT, zie avatars/CREDITS.md) ───────── */
+const AV_GROUPS = [["Mensen & helden", 0], ["Dieren", 1], ["Fun", 2]];
+const AVATARS = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2].map(g => ({ g }));
+const AV_BG = [["#F23F3F", "#FF8A65"], ["#28302D", "#55615B"], ["#2E6F95", "#5FB0D8"], ["#3E8E5E", "#8BD17C"], ["#6B4FA0", "#B48CF2"], ["#F2A33A", "#FFE08A"], ["#BF2E3F", "#F23F3F"], ["#FFD9C7", "#FFF4ED"]];
+const avIdx = i => ((+i || 0) % AVATARS.length + AVATARS.length) % AVATARS.length;
+const avSrc = i => `avatars/${String(avIdx(i)).padStart(3, "0")}.webp`;
+function avatarSVG(i) { const [a, b] = AV_BG[avIdx(i) % AV_BG.length]; return `<span class="av3d" style="background:radial-gradient(circle at 30% 25%,${b},${a})"><img src="${avSrc(i)}" alt="" loading="lazy" decoding="async"></span>`; }
 const av = (i, size = 32) => `<span class="av" style="width:${size}px;height:${size}px">${avatarSVG(i)}</span>`;
-const AV_CREDIT = `Avatars gemaakt met DiceBear: Avataaars en Bottts (Pablo Stanley), Adventurer (Lisa Wischofsky), Big Smile (Ashley Seo), ToonHead (Johan Melin), Persona's (Draftbit) en Fun Emoji (Davis Uche). Licenties: CC BY 4.0 of vrij te gebruiken.`;
-const avPicker = (cur, act) => AV_GROUPS.map(([lbl, k]) => `<p class="eyebrow" style="margin:18px 0 10px">${lbl}</p><div class="picker">${AVATARS.map((d, i) => d.g !== k ? "" : `<button type="button" data-${act}="avatar" data-v="${i}" aria-pressed="${cur === i}" aria-label="${lbl} ${i + 1}">${av(i, 52)}</button>`).join("")}</div>`).join("") + `<p class="small muted" style="margin-top:14px">${AV_CREDIT}</p>`;
+const AV_CREDIT = `3D-avatars: Fluent Emoji van Microsoft (MIT-licentie).`;
+let AV_TAB = null;
+const avPicker = (cur, act) => {
+  const tab = AV_TAB != null ? AV_TAB : AVATARS[avIdx(cur)].g;
+  return `<div class="avpick"><div class="avprev">${av(cur, 112)}<div><p class="eyebrow">Jouw avatar</p><p class="small muted" style="margin-top:6px">Tik er een aan, hij wordt meteen bewaard.</p></div></div>
+  <div class="avtabs" role="tablist">${AV_GROUPS.map(([lbl, k]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-${act}="avtab" data-v="${k}">${lbl} <span>${AVATARS.filter(d => d.g === k).length}</span></button>`).join("")}</div>
+  <div class="picker">${AVATARS.map((d, i) => d.g !== tab ? "" : `<button type="button" data-${act}="avatar" data-v="${i}" aria-pressed="${avIdx(cur) === i}" aria-label="Avatar ${i + 1}">${av(i, 60)}</button>`).join("")}</div>
+  <p class="small muted" style="margin-top:12px">${AV_CREDIT}</p></div>`;
+};
 
 
 /* ───────── Teams & deelnemers (gesimuleerd, 2 tot 12 teams) ───────── */
@@ -1761,7 +1775,7 @@ function viewProfile() {
       <div class="chrow on"><span><b class="sb">Goed doel</b></span><span>${esc(t.charity)}</span></div>
       <div class="chrow on"><span><b class="sb">Stappen doorgeven</b></span><a class="link" href="#stappen">${(n => n ? `${n} ${n === 1 ? "dag" : "dagen"} open` : "Alles ingediend")(ME.status.slice(0, DONE).filter(x => x === "none" || x === "rejected").length)}</a></div>
       <p class="small muted" style="margin-top:14px">Je teamkeuze staat vast sinds de start op 1 januari. <a class="link" href="#regels">Spelregels</a></p></article></div>
-  <div class="cols2 block"><article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één uit ${AVATARS.length}. Hij verschijnt bij je naam, ook op de ranglijst.</p>${avPicker(state.avatar, "action")}</article>
+  <div class="cols2 block"><article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één uit ${AVATARS.length}. Hij staat bij je naam, ook op de ranglijst.</p>${avPicker(state.avatar, "action")}</article>
     <article class="card"><h2>Privacy</h2><div class="stack" style="max-width:52ch"><p>Arrowline gebruikt <b class="sb">alleen de screenshot die je zelf uploadt</b> om je dagelijkse stappen te controleren. Zorg dat er geen andere gegevens op staan, zoals hartslag, slaap of locatie.</p><p>Wij typen alleen je stappenaantal over. Je screenshot is alleen zichtbaar voor de beheerders.</p><p>Je e-mailadres (${esc(ME.email)}) is alleen zichtbaar voor jou.</p></div></article></div></div>`;
 }
 
@@ -1864,6 +1878,7 @@ document.addEventListener("click", e => {
     case "placenext": showPlace(v, state.placeI + 1); break;
     case "placeclose": showPlace(null); break;
     case "showonmap": state.mapTeam = +v; location.hash = "#map"; break;
+    case "avtab": AV_TAB = +v; render(true); break;
     case "avatar": state.avatar = +v; render(true); break;
     case "note": state.noteOff = Math.max(0, Math.min(D - 1, state.noteOff - +v)); { const n = $("[data-note]"); n && (n.innerHTML = noteInner()); } break;
     case "pickch": state.signup.sel = +v; state.signup.done = false; render(true); break;
@@ -2088,7 +2103,7 @@ function viewLvProfile() {
       <div class="chrow on"><span><b class="sb">Goed doel</b></span><span>${esc((my && my.charity) || "Goed doel volgt")}</span></div>
       <div class="chrow on"><span><b class="sb">Start</b></span><span>${fmtISO(LV.ch.start_date, { weekday: "long", day: "numeric", month: "long" })}</span></div>
       <p class="small" style="margin-top:14px">De organisatie heeft je ingedeeld.</p></article>
-    <article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één uit ${AVATARS.length}. Hij verschijnt bij je naam, ook op de ranglijst.</p>${avPicker(state.avatar, "lv")}</article></div>
+    <article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één uit ${AVATARS.length}. Hij staat bij je naam, ook op de ranglijst.</p>${avPicker(state.avatar, "lv")}</article></div>
   <div class="cols2 block"><article class="card"><h2>Privacy</h2><div class="stack" style="max-width:52ch"><p>Arrowline gebruikt <b class="sb">alleen de screenshot die je zelf uploadt</b> om je dagelijkse stappen te controleren.</p><p>Je e-mailadres is alleen zichtbaar voor jou en de beheerders.</p></div></article>
     <article class="card"><h2>Uitloggen</h2><p class="muted" style="margin-bottom:16px">Je blijft normaal ingelogd. Op een gedeelde computer kun je hier uitloggen.</p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></article></div></div>`;
 }
@@ -2464,7 +2479,8 @@ document.addEventListener("click", async e => {
     case "pactive": { const p = (LC.ppl || [])[+v]; if (!p || LC.adminBusy) break;
       if (p.active && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Uit de telling"; } }, 4000); break; }
       await lvAdmin(b, () => LV.sb.rpc("admin_set_active", { p_participant: p.participant_id, p_active: !p.active }), p.active ? `${p.name} telt niet meer mee in de teamscore.` : `${p.name} telt weer mee.`); break; }
-    case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} if (LV.me) { LV.me.avatar = +v; if (LC.avs) LC.avs[LV.me.id] = +v; LV.sb.rpc("set_my_avatar", { p_avatar: +v }).then(() => {}, () => {}); } refreshChrome(); liveRoute(); break;
+    case "avtab": AV_TAB = +v; LC.quiet = true; await liveRoute(); LC.quiet = false; break;
+    case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} if (LV.me) { LV.me.avatar = +v; if (LC.avs) LC.avs[LV.me.id] = +v; LV.sb.rpc("set_my_avatar", { p_avatar: +v }).then(() => {}, () => {}); } refreshChrome(); LC.quiet = true; await liveRoute(); LC.quiet = false; break;
   }
 });
 if (LIVE) startLive(); else { renderFoot(); render(false); }
