@@ -347,7 +347,7 @@ h3{font-size:1.1rem;line-height:1.25;letter-spacing:-.015em}
 
 /* ───── Profile ───── */
 .profile-head{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px;max-width:640px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;max-height:340px;overflow-y:auto;padding:4px}
 .picker button{display:flex;justify-content:center;padding:6px;border-radius:50%;transition:box-shadow .15s}
 .picker button:hover{box-shadow:inset 0 0 0 1.5px var(--hair)}
 .picker button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--arrow)}
@@ -1065,27 +1065,16 @@ function setWalkRoute(data, days, people) {
   return true;
 }
 
-/* ───────── Avatars (built-in library, no photos) ───────── */
 const C = { arrow: "#F23F3F", line: "#BF2E3F", paper: "#FFF4ED", ink: "#28302D", grey: "#E4DEDC", greyD: "#BBB8B5" };
-const AVATARS = [
-  ["arrow", "paper", "ink", "short"], ["ink", "paper", "arrow", "long"], ["grey", "ink", "line", "bun"], ["paper", "ink", "arrow", "cap"],
-  ["line", "paper", "ink", "curly"], ["arrow", "ink", "paper", "beanie"], ["ink", "grey", "arrow", "glasses"], ["grey", "line", "ink", "short"],
-  ["paper", "line", "ink", "long"], ["line", "grey", "paper", "cap"], ["ink", "arrow", "paper", "bun"], ["grey", "ink", "arrow", "curly"],
-];
-const HAIR = {
-  short: `<path d="M32 40C31 24 69 24 68 40 62 33 38 33 32 40Z"/>`,
-  long: `<path d="M31 44C28 22 72 22 69 44L71 68 61 68 61 42C55 34 45 34 39 42L39 68 29 68Z"/>`,
-  bun: `<path d="M32 40C31 24 69 24 68 40 62 33 38 33 32 40Z"/><circle cx="50" cy="22" r="7"/>`,
-  cap: `<path d="M31 40C31 22 69 22 69 40Z"/><rect x="48" y="36" width="27" height="5" rx="2"/>`,
-  curly: `<circle cx="38" cy="30" r="8"/><circle cx="50" cy="26" r="9"/><circle cx="62" cy="30" r="8"/><circle cx="33" cy="40" r="6"/><circle cx="67" cy="40" r="6"/>`,
-  beanie: `<path d="M32 38C32 18 68 18 68 38Z"/><rect x="31" y="35" width="38" height="6" rx="2"/><circle cx="50" cy="16" r="4"/>`,
-  glasses: `<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="43" cy="42" r="5.5"/><circle cx="57" cy="42" r="5.5"/><path d="M48.5 42h3"/></g>`,
-};
-function avatarSVG(i) {
-  const [bg, body, acc, hair] = AVATARS[i % AVATARS.length];
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${C[bg]}"/><path d="M10 100C10 74 30 64 50 64S90 74 90 100Z" fill="${C[body]}"/><circle cx="50" cy="42" r="17" fill="${C[body]}"/><g fill="${C[acc]}" color="${C[acc]}">${HAIR[hair]}</g></svg>`;
-}
-const av = (i, size = 32) => `<span class="av${AVATARS[i % 12][0] === "paper" ? " ring" : ""}" style="width:${size}px;height:${size}px">${avatarSVG(i)}</span>`;
+/* ───────── Avatars: 150 kleurrijke avatars (DiceBear-stijlen, zie avatars/CREDITS.md) ───────── */
+const AV_GROUPS_N = ["Avataaars", "Avonturiers", "Big Smile", "Toon", "Persona's", "Emoji", "Robots"];
+const AVATARS = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6].map(g => ({ g }));
+const AV_GROUPS = AV_GROUPS_N.map((n, k) => [n, k]);
+const avSrc = i => `avatars/${String(((i % AVATARS.length) + AVATARS.length) % AVATARS.length).padStart(3, "0")}.svg`;
+function avatarSVG(i) { return `<img src="${avSrc(i)}" alt="" width="100%" height="100%" loading="lazy" decoding="async" style="display:block;width:100%;height:100%">`; }
+const av = (i, size = 32) => `<span class="av" style="width:${size}px;height:${size}px">${avatarSVG(i)}</span>`;
+const AV_CREDIT = `Avatars gemaakt met DiceBear: Avataaars en Bottts (Pablo Stanley), Adventurer (Lisa Wischofsky), Big Smile (Ashley Seo), ToonHead (Johan Melin), Persona's (Draftbit) en Fun Emoji (Davis Uche). Licenties: CC BY 4.0 of vrij te gebruiken.`;
+const avPicker = (cur, act) => AV_GROUPS.map(([lbl, k]) => `<p class="eyebrow" style="margin:18px 0 10px">${lbl}</p><div class="picker">${AVATARS.map((d, i) => d.g !== k ? "" : `<button type="button" data-${act}="avatar" data-v="${i}" aria-pressed="${cur === i}" aria-label="${lbl} ${i + 1}">${av(i, 52)}</button>`).join("")}</div>`).join("") + `<p class="small muted" style="margin-top:14px">${AV_CREDIT}</p>`;
 
 
 /* ───────── Teams & deelnemers (gesimuleerd, 2 tot 12 teams) ───────── */
@@ -1147,7 +1136,7 @@ function buildWorld(total) {
   sizes.forEach((n, ti) => {
     const t = { id: ti + 1, name: `Team ${ti + 1}`, n, color: TEAM_STYLE[ti][0], shape: TEAM_STYLE[ti][1], charity: `Goed doel van Team ${ti + 1}`, members: [] };
     for (let k = 0; k < n; k++) {
-      const idx = PEOPLE.length, full = personName(idx), p = { id: idx + 1, name: full, first: full.split(" ")[0], team: t.id, avatar: (idx * 5 + 3) % 12 };
+      const idx = PEOPLE.length, full = personName(idx), p = { id: idx + 1, name: full, first: full.split(" ")[0], team: t.id, avatar: (idx * 37 + 11) % AVATARS.length };
       const keen = full === "Sanne de Vries", mu = keen ? 14400 : BASES[ti] * (0.72 + rnd() * 0.5), push = keen ? 1 : 0.74 + rnd() * 0.2, steps = [];
       for (let d = 1; d <= D; d++) {
         const dow = (5 + d - 1) % 7, wk = dow === 0 || dow === 6 ? 0.9 : 1;
@@ -1769,7 +1758,7 @@ function viewProfile() {
       <div class="chrow on"><span><b class="sb">Goed doel</b></span><span>${esc(t.charity)}</span></div>
       <div class="chrow on"><span><b class="sb">Stappen doorgeven</b></span><a class="link" href="#stappen">${(n => n ? `${n} ${n === 1 ? "dag" : "dagen"} open` : "Alles ingediend")(ME.status.slice(0, DONE).filter(x => x === "none" || x === "rejected").length)}</a></div>
       <p class="small muted" style="margin-top:14px">Je teamkeuze staat vast sinds de start op 1 januari. <a class="link" href="#regels">Spelregels</a></p></article></div>
-  <div class="cols2 block"><article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één. Hij verschijnt in je team, op de ranglijst en op de kaart.</p><div class="picker">${AVATARS.map((_, i) => `<button data-action="avatar" data-v="${i}" aria-pressed="${state.avatar === i}" aria-label="Avatar ${i + 1}">${av(i, 56)}</button>`).join("")}</div></article>
+  <div class="cols2 block"><article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één uit ${AVATARS.length}. Hij verschijnt bij je naam, ook op de ranglijst.</p>${avPicker(state.avatar, "action")}</article>
     <article class="card"><h2>Privacy</h2><div class="stack" style="max-width:52ch"><p>Arrowline gebruikt <b class="sb">alleen de screenshot die je zelf uploadt</b> om je dagelijkse stappen te controleren. Zorg dat er geen andere gegevens op staan, zoals hartslag, slaap of locatie.</p><p>Wij typen alleen je stappenaantal over. Je screenshot is alleen zichtbaar voor de beheerders.</p><p>Je e-mailadres (${esc(ME.email)}) is alleen zichtbaar voor jou.</p></div></article></div></div>`;
 }
 
@@ -1960,7 +1949,7 @@ async function lvLoad() {
   // aantal ingedeelde aanmeldingen: ligt vast na het indelen, dus de route verandert niet als mensen later pas inloggen
   const people = (!rt.error && rt.data && rt.data.length ? rt.data : LV.teams).reduce((s, t) => s + (+t.members || 0), 0);
   if (!setWalkRoute(walk, LV.ch.days, people)) setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
-  try { const a = localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
+  try { const a = LV.me && LV.me.avatar != null ? LV.me.avatar : localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) * 7 + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
 }
 const LINK = (() => { try { const q = new URLSearchParams(location.search), th = q.get("token_hash"), ty = q.get("type");
   if (th && /^[A-Za-z0-9_-]{10,200}$/.test(th) && /^(email|magiclink|signup|invite|recovery|email_change)$/.test(ty || "email")) { history.replaceState(null, "", location.pathname + location.hash); return { token_hash: th, type: ty || "email" }; } } catch (e) {} return null; })();
@@ -2096,7 +2085,7 @@ function viewLvProfile() {
       <div class="chrow on"><span><b class="sb">Goed doel</b></span><span>${esc((my && my.charity) || "Goed doel volgt")}</span></div>
       <div class="chrow on"><span><b class="sb">Start</b></span><span>${fmtISO(LV.ch.start_date, { weekday: "long", day: "numeric", month: "long" })}</span></div>
       <p class="small" style="margin-top:14px">De organisatie heeft je ingedeeld.</p></article>
-    <article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één. Hij verschijnt in je team, op de ranglijst en op de kaart.</p><div class="picker">${AVATARS.map((_, i) => `<button type="button" data-lv="avatar" data-v="${i}" aria-pressed="${state.avatar === i}" aria-label="Avatar ${i + 1}">${av(i, 56)}</button>`).join("")}</div></article></div>
+    <article class="card"><h2>Avatar</h2><p class="muted" style="margin-bottom:20px">Kies er één uit ${AVATARS.length}. Hij verschijnt bij je naam, ook op de ranglijst.</p>${avPicker(state.avatar, "lv")}</article></div>
   <div class="cols2 block"><article class="card"><h2>Privacy</h2><div class="stack" style="max-width:52ch"><p>Arrowline gebruikt <b class="sb">alleen de screenshot die je zelf uploadt</b> om je dagelijkse stappen te controleren.</p><p>Je e-mailadres is alleen zichtbaar voor jou en de beheerders.</p></div></article>
     <article class="card"><h2>Uitloggen</h2><p class="muted" style="margin-bottom:16px">Je blijft normaal ingelogd. Op een gedeelde computer kun je hier uitloggen.</p><button class="btn ghost" type="button" data-lv="logout">Uitloggen</button></article></div></div>`;
 }
@@ -2114,9 +2103,9 @@ function liveDayNow() { return Math.max(1, Math.min(LV.ch.days, dayNo(todayISO()
 async function lvLoadLive() {
   const today = todayISO(), y = isoOf(Math.max(1, liveDayNow() - 1));
   const r = await Promise.all([LV.sb.rpc("public_team_scores"), LV.sb.rpc("public_person_scores"), LV.sb.rpc("public_team_progress"), LV.sb.rpc("public_team_day_status", { p_day: y }),
-    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings")]);
+    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings"), LV.sb.rpc("public_avatars")]);
   const e = r.find(x => x.error); if (e) throw e.error;
-  [LC.scores, LC.people, LC.prog, LC.status, LC.mine] = r.slice(0, 5).map(x => x.data || []); LC.admin = r[5].data === true; LC.warn = r[6].data || [];
+  [LC.scores, LC.people, LC.prog, LC.status, LC.mine] = r.slice(0, 5).map(x => x.data || []); LC.admin = r[5].data === true; LC.warn = r[6].data || []; LC.avs = Object.fromEntries((r[7] && r[7].data || []).map(x => [x.participant_id, x.avatar]));
   D = liveDayNow(); DONE = Math.max(0, Math.min(D - 1, dayNo(today) - 1));
   TEAMS = LC.prog.map((p, i) => {
     const sc = LC.scores.find(s => s.team_id === p.team_id) || {}, st = LC.status.find(s => s.team_id === p.team_id) || {}, km = kmOf(+p.avg_steps || 0);
@@ -2191,7 +2180,7 @@ function viewLiveRank() {
   const rk = lvTeamRank();
   return `<div class="view"><header class="head"><div><p class="kicker">${DONE ? `Stand na dag ${DONE}` : "Nog geen afgeronde dag"}</p><h1>Ranglijst</h1><p class="lede">Alleen goedgekeurde stappen tellen. De punten van een dag tellen mee zodra die dag voorbij is.</p></div></header>
   <div class="cols2 block"><article class="card"><h2>Teams</h2>${rk.map(r => `<div class="mini-row${r.t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.t.n} deelnemers · ${fmt1(r.t.km)} km · ${r.t.bonusDays} bonusdagen</small></span><span class="km">${fmt1(r.t.score)} pnt</span></div>`).join("")}</article>
-    <article class="card"><h2>Individueel</h2>${LC.people.length ? LC.people.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${t ? mark(t, 24) : ""}<span class="nm">${esc(p.name)}<small class="muted" style="display:block;font-weight:400">${p.days_hit} van ${p.days_total} dagen 10.000+</small></span><span class="km">${p.points} pnt</span></div>`; }).join("") : `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`}</article></div></div>`;
+    <article class="card"><h2>Individueel</h2>${LC.people.length ? LC.people.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${LC.avs && LC.avs[p.participant_id] != null ? av(LC.avs[p.participant_id], 28) : t ? mark(t, 24) : ""}<span class="nm">${esc(p.name)}<small class="muted" style="display:block;font-weight:400">${p.days_hit} van ${p.days_total} dagen 10.000+</small></span><span class="km">${p.points} pnt</span></div>`; }).join("") : `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`}</article></div></div>`;
 }
 
 function viewFinal() {
@@ -2472,7 +2461,7 @@ document.addEventListener("click", async e => {
     case "pactive": { const p = (LC.ppl || [])[+v]; if (!p || LC.adminBusy) break;
       if (p.active && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Uit de telling"; } }, 4000); break; }
       await lvAdmin(b, () => LV.sb.rpc("admin_set_active", { p_participant: p.participant_id, p_active: !p.active }), p.active ? `${p.name} telt niet meer mee in de teamscore.` : `${p.name} telt weer mee.`); break; }
-    case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} liveRoute(); break;
+    case "avatar": state.avatar = +v; try { localStorage.setItem("av:" + LV.user.id, v); } catch (e2) {} if (LV.me) { LV.me.avatar = +v; if (LC.avs) LC.avs[LV.me.id] = +v; LV.sb.rpc("set_my_avatar", { p_avatar: +v }).then(() => {}, () => {}); } refreshChrome(); liveRoute(); break;
   }
 });
 if (LIVE) startLive(); else { renderFoot(); render(false); }
