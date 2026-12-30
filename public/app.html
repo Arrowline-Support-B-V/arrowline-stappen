@@ -784,6 +784,24 @@ table.pts tr.over td{font-weight:600}
 /* ───── live: inloggen en aanmelden ───── */
 .lv-login{display:flex;justify-content:center;padding-top:40px}
 .lv-card{width:min(520px,100%);padding:36px 34px}.lv-card h1{font-size:clamp(2.4rem,6vw,3.4rem);margin:6px 0 10px}.lv-card .lede{margin-bottom:22px}
+/* Nieuwjaar: vuurwerk + aftellen op het inlogscherm */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
+body.nye{--bg:#0a0f2c;background:radial-gradient(120% 70% at 50% 115%,#5a1636 0%,#2a1446 32%,#121a45 58%,#070b22 100%) fixed}
+body.nye #fx{display:block}
+body.nye .top,body.nye::before{background:transparent}
+body.nye .main,body.nye .foot{position:relative;z-index:1}
+body.nye .foot,body.nye .foot b{color:rgba(255,244,237,.78)}
+body.nye .lv-login{flex-direction:column;align-items:center;padding-top:8px}
+body.nye .lv-card{box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
+.cd{text-align:center;color:#fff4ed;margin:0 0 26px;width:min(620px,100%)}
+.cd-k{font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#ffd7a8;margin:0 0 14px}
+.cd-row{display:flex;justify-content:center;gap:clamp(8px,2.4vw,16px)}
+.cd-t{min-width:clamp(66px,17vw,104px);padding:clamp(10px,2.4vw,16px) 6px 10px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cd-t b{display:block;font-size:clamp(2rem,7vw,3.4rem);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 30%,#ffc38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd-t span{display:block;margin-top:8px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,244,237,.7)}
+.cd-s{margin:14px 0 0;font-size:.9375rem;color:rgba(255,244,237,.82)}
+.cd.go .cd-row{display:none}.cd.go .cd-big{display:block}
+.cd-big{display:none;font-size:clamp(2.4rem,9vw,4.4rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 20%,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lv-form{display:grid;gap:10px}.lv-form label{font-weight:600;font-size:.9375rem}
 .lv-form input{font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:14px;border:1.5px solid var(--grey-d);background:var(--white);color:var(--fg);width:100%}
 .lv-form select{font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:14px;border:1.5px solid var(--grey-d);background:var(--white);color:var(--fg);width:100%;appearance:auto}
@@ -2042,15 +2060,69 @@ setInterval(() => { if (!(location.hash || "").startsWith("#beheer")) lvRefresh(
 /* ───── schermen ───── */
 function viewLogin() {
   const L = LV.login;
-  if (LINK && LINK.token_hash) return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">Je opende de link uit je e-mail. Klik op de knop om in te loggen.</p>${L.msg ? msgBox(L.msg) : ""}<p style="margin-top:18px"><button class="btn" type="button" data-lv="linklogin"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Inloggen"}</button></p><p class="small muted" style="margin-top:14px">Werkt het niet? <button type="button" class="link small" data-lv="linkcancel">Vraag een nieuwe code aan</button>.</p></div></div>`;
+  if (LINK && LINK.token_hash) return `<div class="view lv-login">${cdBlock()}<div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1><p class="lede">Je opende de link uit je e-mail. Klik op de knop om in te loggen.</p>${L.msg ? msgBox(L.msg) : ""}<p style="margin-top:18px"><button class="btn" type="button" data-lv="linklogin"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Inloggen"}</button></p><p class="small muted" style="margin-top:14px">Werkt het niet? <button type="button" class="link small" data-lv="linkcancel">Vraag een nieuwe code aan</button>.</p></div></div>`;
   const email = `<form class="lv-form" data-lv-form="email" novalidate><label for="lv-email">Je e-mailadres</label><input id="lv-email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(L.email)}" placeholder="naam@voorbeeld.nl"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Even geduld…" : "Stuur mij een code"}</button></form>`;
   const code = `<form class="lv-form" data-lv-form="code" novalidate><label for="lv-code">Code uit de e-mail</label><p class="small muted" style="margin:0 0 10px">Gestuurd naar <b>${esc(L.email)}</b>. Kijk ook even in je ongewenste e-mail.</p><input id="lv-code" name="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456"><button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? "Controleren…" : "Inloggen"}</button>
     <p class="small" style="margin-top:16px"><button type="button" class="link small" data-lv="resend">Nieuwe code sturen</button> · <button type="button" class="link small" data-lv="otheremail">Ander e-mailadres</button></p></form>`;
   const quick = CONF.environment === "test" && CONF.testPassword && (CONF.testUsers || []).length
     ? `<div class="lv-quick"><p class="eyebrow">Testomgeving · inloggen zonder e-mail</p><div class="lv-quick-list">${CONF.testUsers.map(u => `<button type="button" class="btn ghost" data-lv="testlogin" data-v="${esc(u.email)}">${esc(u.name)}</button>`).join("")}</div>
       <details style="margin-top:12px"><summary class="small" style="cursor:pointer">Beheerder? Log in met je eigen wachtwoord</summary><form class="lv-pw" data-lv-form="pwlogin" novalidate><label class="sr-only" for="lv-pwe">E-mailadres</label><input id="lv-pwe" name="email" type="email" autocomplete="username" placeholder="naam@voorbeeld.nl"><label class="sr-only" for="lv-pwp">Wachtwoord</label><input id="lv-pwp" name="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord"><button class="btn ghost" type="submit">Inloggen</button></form></details></div>` : "";
-  return `<div class="view lv-login"><div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1>${quick}<p class="lede">${L.step === "email" ? "Vul het e-mailadres in waarmee je je hebt aangemeld. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Open de e-mail en klik op de knop of link, in deze browser. Staat er een code in? Typ die dan hieronder. Het kan een minuutje duren voordat de e-mail binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
+  return `<div class="view lv-login">${cdBlock()}<div class="card lv-card"><p class="kicker">Arrowline Stappenchallenge · januari 2027</p><h1>Inloggen</h1>${quick}<p class="lede">${L.step === "email" ? "Vul het e-mailadres in waarmee je je hebt aangemeld. Je krijgt een code per e-mail, een wachtwoord heb je niet nodig." : "Open de e-mail en klik op de knop of link, in deze browser. Staat er een code in? Typ die dan hieronder. Het kan een minuutje duren voordat de e-mail binnen is."}</p>${msgBox(L.msg)}${L.step === "email" ? email : code}</div></div>`;
 }
+/* ── Nieuwjaar: aftellen naar de start + vuurwerk, alleen op het inlogscherm ── */
+const NY_AT = Date.parse("2027-01-01T00:00:00+01:00"), NY_END = NY_AT + 24 * 3600e3;
+function cdBlock() {
+  if (Date.now() >= NY_END) return "";
+  return `<div class="cd${Date.now() >= NY_AT ? " go" : ""}" data-cd role="timer" aria-live="off"><p class="cd-k">Start vrijdag 1 januari · 00:00</p>
+    <div class="cd-row">${[["d","dagen"],["h","uur"],["m","minuten"],["s","seconden"]].map(([k, l]) => `<div class="cd-t"><b data-cd-${k}>–</b><span data-cd-l${k}>${l}</span></div>`).join("")}</div>
+    <div class="cd-big">Gelukkig 2027!<br>We lopen!</div><p class="cd-s" data-cd-sub>Nog even en we zetten samen de eerste stappen van 2027.</p></div>`;
+}
+const NYFX = (() => {
+  let on = false, cv, cx, W = 0, H = 0, dpr = 1, raf = 0, last = 0, next = 0, tick = 0, stars = [], rockets = [], sparks = [];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const HUES = [8, 28, 45, 330, 200, 280, 140];
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 5200) }, () => ({ x: Math.random() * W, y: Math.random() * H * .8, r: Math.random() * 1.3 + .2, p: Math.random() * 6.28 })); }
+  function launch() { const x = W * (.12 + Math.random() * .76); rockets.push({ x, y: H + 10, vx: (Math.random() - .5) * 1.2, vy: -(H * .011 + Math.random() * H * .004 + 6), h: HUES[Math.random() * HUES.length | 0], ty: H * (.12 + Math.random() * .32) }); }
+  function burst(r) {
+    const n = 90 + (Math.random() * 70 | 0), sp = 2.6 + Math.random() * 3, ring = Math.random() < .3, h2 = Math.random() < .4 ? HUES[Math.random() * HUES.length | 0] : r.h;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.random() * .1, v = ring ? sp : sp * (.35 + Math.random() * .75);
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .008 + Math.random() * .01, h: i % 2 ? r.h : h2, tw: Math.random() < .25 }); }
+    sparks.length > 2200 && sparks.splice(0, sparks.length - 2200);
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame); const dt = Math.min(3, (t - (last || t)) / 16.7); last = t; tick++;
+    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.18)"; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = "lighter";
+    for (const s of stars) { s.p += .02 * dt; cx.fillStyle = `rgba(255,240,225,${.25 + .35 * Math.sin(s.p) ** 2})`; cx.fillRect(s.x, s.y, s.r, s.r); }
+    const party = Date.now() >= NY_AT;
+    if (t > next) { launch(); party && Math.random() < .6 && launch(); next = t + (party ? 350 : 900) + Math.random() * (party ? 500 : 1300); }
+    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.x += r.vx * dt; r.y += r.vy * dt; r.vy += .12 * dt;
+      cx.fillStyle = `hsla(${r.h},100%,75%,.9)`; cx.beginPath(); cx.arc(r.x, r.y, 1.8, 0, 6.283); cx.fill();
+      if (r.y <= r.ty || r.vy >= -.5) { burst(r); rockets.splice(i, 1); } }
+    for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.vx *= .985; p.vy = p.vy * .985 + .045 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= p.d * dt;
+      if (p.l <= 0) { sparks.splice(i, 1); continue; }
+      const a = p.tw ? p.l * (Math.random() < .5 ? 1 : .2) : p.l; cx.fillStyle = `hsla(${p.h},100%,${55 + 25 * p.l}%,${a})`; cx.beginPath(); cx.arc(p.x, p.y, 1.1 + p.l * 1.4, 0, 6.283); cx.fill(); }
+  }
+  function staticSky() { cx.clearRect(0, 0, W, H); for (const s of stars) { cx.fillStyle = "rgba(255,240,225,.5)"; cx.fillRect(s.x, s.y, s.r, s.r); } }
+  function start() { if (on) return; on = true; document.body.classList.add("nye");
+    if (!cv) { cv = document.createElement("canvas"); cv.id = "fx"; cv.setAttribute("aria-hidden", "true"); document.body.prepend(cv); cx = cv.getContext("2d"); addEventListener("resize", () => on && (size(), calm.matches && staticSky())); }
+    size(); calm.matches ? staticSky() : (last = 0, raf = requestAnimationFrame(frame)); }
+  function stop() { if (!on) return; on = false; cancelAnimationFrame(raf); rockets = []; sparks = []; cx && cx.clearRect(0, 0, W, H); document.body.classList.remove("nye"); }
+  document.addEventListener("visibilitychange", () => { if (!on || calm.matches) return; if (document.hidden) cancelAnimationFrame(raf); else { last = 0; raf = requestAnimationFrame(frame); } });
+  return { start, stop };
+})();
+function cdUpdate() {
+  const el = $("[data-cd]"); if (!el) return;
+  const ms = NY_AT - Date.now();
+  if (ms <= 0) { el.classList.add("go"); const sub = el.querySelector("[data-cd-sub]"); sub && (sub.textContent = "De challenge is begonnen. Log in en geef vanavond je eerste stappen door."); return; }
+  const s = Math.floor(ms / 1000), v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+  for (const k in v) { const b = el.querySelector(`[data-cd-${k}]`); b && (b.textContent = k === "d" ? v[k] : String(v[k]).padStart(2, "0")); }
+  const dl = el.querySelector("[data-cd-ld]"); dl && (dl.textContent = v.d === 1 ? "dag" : "dagen");
+}
+setInterval(cdUpdate, 1000);
+function nyCheck() { const show = !!$("#view [data-cd]"); show ? NYFX.start() : NYFX.stop(); show && cdUpdate(); }
+new MutationObserver(nyCheck).observe($("#view"), { childList: true }); setTimeout(nyCheck, 0);
 function viewSignup() {
   const T = liveTeams(), S = LV.su, sel = S.team != null ? S.team : LV.me ? LV.me.team_id : null, nm = S.name != null ? S.name : LV.me ? LV.me.name : nameFromEmail(LV.user.email);
   if (!T.length) return `<div class="view"><header class="head"><div><p class="kicker">Aanmelden</p><h1>Nog even geduld</h1><p class="lede">De teams worden nog aangemaakt. Kom later terug, je krijgt bericht.</p></div></header></div>`;
