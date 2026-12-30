@@ -80,7 +80,8 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
   </section>
 <section class="wrap grid">
   <div class="card" id="box">
-    <form id="f" novalidate>
+    <p id="closes" hidden style="margin:0 0 14px;font-weight:600;color:#BF2E3F"></p>
+<form id="f" novalidate>
       <div class="sec"><p class="step"><b>1</b> Wie ben je?</p>
         <div class="field"><label for="name">Je naam</label><input id="name" type="text" autocomplete="name" maxlength="60" required></div>
         <div class="field"><label for="email">Je e-mailadres</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" maxlength="120" required></div>
@@ -117,7 +118,10 @@ footer{padding:0 0 48px}.foot{background:var(--white);border-radius:28px;padding
   };
   const ics = () => { const s = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Arrowline//Stappenchallenge//NL\r\nBEGIN:VEVENT\r\nUID:stappenchallenge-2027@arrowline.nl\r\nDTSTAMP:20261201T000000Z\r\nDTSTART;VALUE=DATE:20270101\r\nDTEND;VALUE=DATE:20270201\r\nSUMMARY:Arrowline Stappenchallenge\r\nDESCRIPTION:31 dagen\\, minimaal 10.000 stappen per dag. Start 2027 goed\\, loop samen!\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s], { type: "text/calendar" })); a.download = "arrowline-stappenchallenge.ics"; document.body.appendChild(a); a.click(); a.remove(); };
-  if (C.supabaseUrl && C.supabaseAnonKey) rpc("registration_status").then(st => { if (st && st.open === false) closed(st); }).catch(() => {});
+  if (C.supabaseUrl && C.supabaseAnonKey) rpc("registration_status").then(st => {
+    if (st && st.open === false) { location.replace("app.html"); return; }
+    if (st && st.closes_at) { const t = new Date(st.closes_at), n = $("#closes"); if (n) { n.textContent = "Aanmelden kan tot " + t.toLocaleString("nl-NL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Amsterdam" }) + "."; n.hidden = false; } }
+  }).catch(() => {});
   $("#f").addEventListener("submit", async e => {
     e.preventDefault(); show("");
     if ($("#website").value) return;                                         // spamval: bots vullen dit verborgen veld in
