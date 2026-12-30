@@ -11,6 +11,9 @@ def box(title, rows, tint=PAPER):
     return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px 0;"><tr><td bgcolor="{tint}" style="background:{tint};border-radius:18px;padding:20px 20px 10px 20px;border:1px solid {TINT};">
 <p style="margin:0 0 14px 0;font-family:{FONT};font-size:17px;font-weight:600;color:{INK};">{title}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{tr}</table></td></tr></table>'''
 
+def img(name, alt):
+    return f'<img src="{BASE}/uitleg-{name}.png" width="520" alt="{alt}" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:18px;margin:0 0 22px 0;">'
+
 def h2(t):
     return f'<p style="margin:28px 0 12px 0;font-family:{FONT};font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:{LINE};">{t}</p>'
 
@@ -28,11 +31,13 @@ b = (
       "Tik onderin op de deelknop <b>(vierkantje met pijl omhoog)</b>.",
       "Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.",
       "Open de app voortaan via het rode icoon met het voetje."])
+  + img("iphone-installeren", "iPhone: tik in Safari op Delen en kies Zet op beginscherm")
   + box("Android (Chrome)", [
       "Open <a href=\"" + APP + "\">stappenmet.arrowline.nl/app.html</a> in <b>Chrome</b>.",
       "Tik rechtsboven op de <b>drie puntjes</b>.",
       "Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.",
       "Open de app voortaan via het rode icoon met het voetje."])
+  + img("android-installeren", "Android: tik in Chrome op de drie puntjes en kies App installeren")
   + h2("Stap 2 · Log in met je e-mailadres")
   + p("Open de app via het icoon en vul het e-mailadres in waarmee je je hebt aangemeld. Je krijgt een mail met een <b>code van 6 cijfers</b>: typ die in de app. Een wachtwoord heb je niet nodig. Kies daarna meteen een coole 3D-avatar in je profiel.")
   + p("Op een iPhone: log in <b>in de app op je beginscherm</b>, niet in Safari. Anders moet je straks opnieuw inloggen.", 14, MUTED)
@@ -43,11 +48,13 @@ b = (
       "Open de screenshot en tik op <b>Delen</b>.",
       "Kies <b>Arrowline Stappen</b>. De app opent met je screenshot er al in.",
       "Controleer het aantal en tik op <b>Doorgeven</b>."])
+  + img("android-delen", "Android: tik bij je screenshot op Delen en kies Arrowline Stappen")
   + box("iPhone: screenshot uploaden", [
       "Maak ’s avonds een screenshot van je stappenteller, met het dagtotaal en de datum.",
       "Open de app en ga naar <b>Stappen</b>.",
       "Kies je screenshot. De app leest het aantal stappen en de datum zelf uit.",
       "Controleer het en tik op <b>Doorgeven</b>."])
+  + img("iphone-uploaden", "iPhone: open de app en kies je screenshot bij Stappen doorgeven")
   + p("Vergeten? Je kunt tot <b>3 dagen terug</b> nog stappen doorgeven. Een beheerder controleert elke screenshot; daarna tellen je punten mee.", 14, MUTED)
   + h2("De punten")
   + p("Loop elke dag minimaal 10.000 stappen. Daaronder is het 0 punten voor die dag.", 15)
