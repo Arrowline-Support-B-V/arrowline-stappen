@@ -896,86 +896,135 @@ const V = (id, name, lon, lat) => P(id, name, lon, lat, { hidden: true });
 const STOPS0 = [
   P("beverwijk", "Beverwijk", 4.6573, 52.4846, { prov: "Noord-Holland", facts: [
     "Elke januari is Wijk aan Zee, gewoon een stukje Beverwijk, een paar weken de schaakhoofdstad van de wereld. Magnus Carlsen won het Tata Steel-toernooi al acht keer. Wij doen dezelfde maand mee met een ander spel: stappen.",
-    "Op de Beverwijkse Bazaar kun je een hele zaterdag rondlopen zonder één keer buiten te komen. Regent het? Dan weet je waar je je stappen haalt." ] }),
+    "Op de Beverwijkse Bazaar kun je een hele zaterdag rondlopen zonder één keer buiten te komen. Regent het? Dan weet je waar je je stappen haalt.",
+    "Naast Beverwijk staat de staalfabriek van Tata Steel, met zo’n 9.000 medewerkers een van de grootste werkgevers van de regio. ’s Avonds lijkt het wel een stad van licht.",
+    "Van Beverwijk naar het strand van Wijk aan Zee is ongeveer drie kwartier lopen. Heen en terug: je eerste 10.000 stappen zijn binnen voor je het doorhebt." ] }),
   P("alkmaar", "Alkmaar", 4.7534, 52.6324, { prov: "Noord-Holland", facts: [
     "Op de kaasmarkt lopen kaasdragers met een berrie van zo’n 160 kilo kaas, in een speciaal dribbelpasje. Elke stap telt. Dat geldt voor hen en voor jou.",
-    "In 1573 sloeg Alkmaar een Spaans beleg af. Sindsdien zeggen ze: ‘Bij Alkmaar begint de victorie.’ Een mooi motto voor dag 1 van onze challenge." ] }),
+    "In 1573 sloeg Alkmaar een Spaans beleg af. Sindsdien zeggen ze: ‘Bij Alkmaar begint de victorie.’ Een mooi motto voor dag 1 van onze challenge.",
+    "De kaasmarkt op het Waagplein draait al ruim vier eeuwen. Kaas wegen, kaas keuren en kaas dragen, en dat allemaal met handjeklap.",
+    "De kaasdragers zijn verdeeld in vier ‘veemen’, elk met een eigen kleur hoed: rood, groen, blauw en geel. Een soort teamindeling, net als bij ons." ] }),
   P("medemblik", "Medemblik", 5.1, 52.77, { prov: "Noord-Holland", minK: 7, facts: [
     "Kasteel Radboud werd rond 1288 gebouwd door graaf Floris V, om de opstandige West-Friezen in toom te houden. Het kasteel staat er nog; de West-Friezen ook.",
-    "Medemblik kreeg in 1289 stadsrechten en is daarmee de oudste stad van West-Friesland. Oud, maar nog steeds goed te belopen." ] }),
+    "Medemblik kreeg in 1289 stadsrechten en is daarmee de oudste stad van West-Friesland. Oud, maar nog steeds goed te belopen.",
+    "Vanuit Medemblik tuft de museumstoomtram naar Hoorn, met stoomlocomotief, rookpluim en al. Het ritme van ‘tsjoek-tsjoek’ is een prima tempo om op te lopen.",
+    "In een oud stoomgemaal in Medemblik zit het Nederlands Stoommachinemuseum. Veel gesis, gestoom en glimmend koper." ] }),
   P("enkhuizen", "Enkhuizen", 5.28, 52.7, { prov: "Noord-Holland", facts: [
     "Jan Huygen van Linschoten uit Enkhuizen verklapte in 1596 in een boek de geheime Portugese zeeroutes naar Indië. Een van de eerste ‘lekken’ uit de geschiedenis, en het begin van de Gouden Eeuw.",
-    "In het Zuiderzeemuseum staan meer dan honderd oude huizen en werkplaatsen die van rond de Zuiderzee hierheen zijn verhuisd. Een heel dorp verplaatsen: dat zijn nog eens stappen." ] }),
+    "In het Zuiderzeemuseum staan meer dan honderd oude huizen en werkplaatsen die van rond de Zuiderzee hierheen zijn verhuisd. Een heel dorp verplaatsen: dat zijn nog eens stappen.",
+    "Enkhuizen was ooit een van de grootste haringsteden van Nederland. Op het stadswapen staan daarom drie haringen. Een vis als visitekaartje.",
+    "De Drommedaris uit 1540 bewaakte de haven. Vanaf deze toren keken de Enkhuizers uit naar hun terugkerende schepen, en hoorden ze het carillon slaan." ] }),
   P("hoorn", "Hoorn", 5.02, 52.64, { prov: "Noord-Holland", facts: [
     "Kaap Hoorn, de zuidpunt van Zuid-Amerika, is in 1616 vernoemd naar Hoorn door Willem Schouten uit Hoorn. Een plek aan de andere kant van de wereld naar je eigen dorp noemen: dat is pas heimwee.",
-    "Uit Hoorn voeren de schepen van de VOC de hele wereld over. Wij houden het bij een rondje door Nederland." ] }),
+    "Uit Hoorn voeren de schepen van de VOC de hele wereld over. Wij houden het bij een rondje door Nederland.",
+    "Willem Bontekoe uit Hoorn beleefde rond 1619 een schipbreuk en wilde avonturen. Zijn reisverslag werd een bestseller, en later het jeugdboek ‘De scheepsjongens van Bontekoe’." ] }),
   P("edam", "Edam", 5.0467, 52.5108, { prov: "Noord-Holland", facts: [
     "Edammer kaas met zijn rode korst bleef op lange zeereizen goed. Volgens een bekend verhaal heeft een Zuid-Amerikaans oorlogsschip ooit Edammers als kanonskogels afgevuurd toen de munitie op was.",
-    "Edam was in de zeventiende eeuw een drukke scheepsbouwstad. Nu is het vooral een prachtig stadje om doorheen te slenteren." ] }),
+    "Edam was in de zeventiende eeuw een drukke scheepsbouwstad. Nu is het vooral een prachtig stadje om doorheen te slenteren.",
+    "In het Edams Museum zit een drijvende kelder: hij beweegt mee met het grondwater. Een kelder die meegolft, dat vind je nergens anders." ] }),
   P("zaanseschans", "Zaanse Schans", 4.8189, 52.475, { prov: "Noord-Holland", minK: 7, facts: [
     "De Zaanstreek had ooit meer dan 600 molens en was een van de eerste industriegebieden van Europa. De Zaanse Schans laat nog zien hoe dat eruitzag.",
-    "In 1697 werkte tsaar Peter de Grote incognito op een scheepswerf in Zaandam, om het vak te leren. Zijn huisje staat er nog. Bijna niemand had door wie hij was." ] }),
+    "In 1697 werkte tsaar Peter de Grote incognito op een scheepswerf in Zaandam, om het vak te leren. Zijn huisje staat er nog. Bijna niemand had door wie hij was.",
+    "Rond de Zaanse Schans ruik je soms chocolade: in de Zaanstreek staan cacaofabrieken. Lopen met een chocoladegeur in je neus, er zijn slechtere manieren.",
+    "De Zaanse Schans is gratis te bezoeken, en trekt meer dan twee miljoen bezoekers per jaar. Je bent dus zelden alleen." ] }),
   P("amsterdam", "Amsterdam", 4.9041, 52.3676, { prov: "Noord-Holland", facts: [
     "Amsterdam heeft zo’n 100 kilometer grachten en meer dan 1.500 bruggen. Iedere brug een klein hellinkje: gratis training voor je kuiten.",
-    "Het Centraal Station staat op ruim 8.000 houten palen in de modder. Het station is in 1889 geopend en die palen doen het nog altijd prima." ] }),
+    "Het Centraal Station staat op ruim 8.000 houten palen in de modder. Het station is in 1889 geopend en die palen doen het nog altijd prima.",
+    "Het Paleis op de Dam staat op 13.659 houten palen. Generaties schoolkinderen hebben dat getal uit hun hoofd geleerd.",
+    "Amsterdam heeft meer fietsen dan inwoners, en elk jaar vissen ze er duizenden uit de grachten. Wij gaan gewoon te voet." ] }),
   P("muiden", "Muiden", 5.0725, 52.3306, { prov: "Noord-Holland", minK: 7, facts: [
     "Het Muiderslot werd gebouwd door graaf Floris V. In 1296 werd hij er gevangen gehouden door zijn eigen edelen, en kort daarna vermoord. Een kasteel met een verhaal.",
-    "In de Gouden Eeuw woonde dichter P.C. Hooft op het Muiderslot en ontving hij er de grote kunstenaars van zijn tijd: de Muiderkring. Een soort talkshow, maar dan in 1630." ] }),
+    "In de Gouden Eeuw woonde dichter P.C. Hooft op het Muiderslot en ontving hij er de grote kunstenaars van zijn tijd: de Muiderkring. Een soort talkshow, maar dan in 1630.",
+    "De Westbatterij in Muiden hoort bij de Stelling van Amsterdam, een ring van forten rond de hoofdstad die UNESCO Werelderfgoed is. Amsterdam werd beschermd door water én kanonnen." ] }),
   P("naarden", "Naarden", 5.1613, 52.2953, { prov: "Noord-Holland", minK: 7, facts: [
     "Naarden is een stervormige vesting met zes bastions en dubbele grachten, een van de best bewaarde van Europa. Een rondje over de wallen is een mooie dagwandeling.",
-    "De Tsjechische geleerde Comenius, ‘de leraar van de volkeren’, ligt in Naarden begraven. Tsjechen komen er speciaal voor naar Nederland." ] }),
+    "De Tsjechische geleerde Comenius, ‘de leraar van de volkeren’, ligt in Naarden begraven. Tsjechen komen er speciaal voor naar Nederland.",
+    "Elk jaar rond Pasen wordt in de Grote Kerk van Naarden de Matthäus-Passion van Bach uitgevoerd, al sinds 1922. Kaartjes zijn snel weg." ] }),
   P("hilversum", "Hilversum", 5.1669, 52.2292, { prov: "Noord-Holland", facts: [
     "Vroeger stond ‘Hilversum’ op de afstemknop van bijna elke radio in Europa. Daardoor dachten veel mensen in het buitenland dat Hilversum een wereldstad was.",
-    "Op het Mediapark worden het Journaal en veel tv-shows gemaakt. Zwaai even als je langsloopt, misschien ben je op tv." ] }),
+    "Op het Mediapark worden het Journaal en veel tv-shows gemaakt. Zwaai even als je langsloopt, misschien ben je op tv.",
+    "Het raadhuis van Willem Dudok uit 1931 is zo bijzonder dat architecten uit de hele wereld het komen bekijken. Strakke lijnen, hoge toren, alles klopt." ] }),
   P("amersfoort", "Amersfoort", 5.3878, 52.1561, { prov: "Utrecht", facts: [
     "In 1661 lieten Amersfoorters zich door een rijke heer overhalen om een kei van 9.000 kilo de stad in te slepen. Ze kregen bier en krentenbrood. Sindsdien heten ze ‘Keientrekkers’, en de kei ligt er nog.",
-    "Piet Mondriaan werd in 1872 in Amersfoort geboren. Zijn geboortehuis is nu een museum. Rood, geel en blauw: precies de kleuren van een goed gevulde stappenteller." ] }),
+    "Piet Mondriaan werd in 1872 in Amersfoort geboren. Zijn geboortehuis is nu een museum. Rood, geel en blauw: precies de kleuren van een goed gevulde stappenteller.",
+    "De Onze Lieve Vrouwetoren, bijna 100 meter hoog, was het nulpunt van de Nederlandse kaart: vanaf deze toren werden alle afstanden in het land gemeten. Ook onze kilometers, eigenlijk.",
+    "De Koppelpoort uit de vijftiende eeuw is een stadspoort en waterpoort in één. Vroeger moest elke boot hier stoppen om tol te betalen." ] }),
   V("soest", "Soest", 5.2914, 52.1736),
   P("zeist", "Zeist", 5.23, 52.0906, { prov: "Utrecht", minK: 7, facts: [
     "Van 2000 tot 2002 was een stukje Zeist tijdelijk Schots grondgebied: op Kamp van Zeist werd het Lockerbie-proces gevoerd, met Schotse rechters.",
-    "Bij Zeist, in Soesterberg, staat het Nationaal Militair Museum. Daar hangen echte straaljagers aan het plafond. Zo hoog komen jouw stappen niet, maar je komt wel verder." ] }),
+    "Bij Zeist, in Soesterberg, staat het Nationaal Militair Museum. Daar hangen echte straaljagers aan het plafond. Zo hoog komen jouw stappen niet, maar je komt wel verder.",
+    "Slot Zeist is in de zeventiende eeuw gebouwd voor een neef van stadhouder Willem III, met een tuin in Franse stijl. Een paleisje om doorheen te slenteren.",
+    "Vanaf 1746 woonde in Zeist de Hernhutter Broedergemeente. Zij bouwden het Broederplein en het Zusterplein, en die staan er nog altijd." ] }),
   P("utrecht", "Utrecht", 5.1214, 52.0907, { prov: "Utrecht", facts: [
     "De Domtoren en de Domkerk staan los van elkaar. Een storm blies in 1674 het middenstuk van de kerk weg, en dat is nooit meer herbouwd. Soms is opruimen gewoon te veel werk.",
-    "Onder Utrecht Centraal ligt de grootste fietsenstalling ter wereld, met plek voor 12.500 fietsen. Wij laten de fiets vandaag lekker staan." ] }),
+    "Onder Utrecht Centraal ligt de grootste fietsenstalling ter wereld, met plek voor 12.500 fietsen. Wij laten de fiets vandaag lekker staan.",
+    "De Domtoren heeft 465 treden. Wie boven komt, kijkt ver over de provincie en heeft meteen een flinke hap stappen te pakken.",
+    "Nijntje komt uit Utrecht: Dick Bruna woonde en werkte er. In de stad staat zelfs een voetgangerslicht met Nijntje als groen en rood poppetje." ] }),
   P("woerden", "Woerden", 4.8833, 52.0856, { prov: "Utrecht", minK: 7, facts: [
     "Woerden heeft een echt kasteel uit 1410, midden in de stad. Geen ophaalbrug meer nodig: je loopt er zo naar binnen.",
-    "In de zomer verkopen boeren in Woerden hun kaas nog met handjeklap op de markt: in de handen slaan tot de prijs klopt. Een goede warming-up voor je armen." ] }),
+    "In de zomer verkopen boeren in Woerden hun kaas nog met handjeklap op de markt: in de handen slaan tot de prijs klopt. Een goede warming-up voor je armen.",
+    "In 1672 lag Woerden aan de Hollandse Waterlinie: het land werd onder water gezet om de Franse troepen tegen te houden. Wandelen was toen geen optie, roeien wel.",
+    "Woerden noemt zich trots ‘Kaasstad’. Gouda en Alkmaar zijn het daar vast niet helemaal mee eens." ] }),
   P("gouda", "Gouda", 4.7104, 52.0115, { prov: "Zuid-Holland", facts: [
     "Volgens de overlevering is de stroopwafel in Gouda uitgevonden, door een bakker die restjes koek met stroop aan elkaar plakte. Van afval naar wereldhit.",
-    "In december gaan op de Markt van Gouda alle lampen uit en branden er alleen nog duizenden kaarsen: Gouda bij Kaarslicht. Sfeervoller wordt wandelen niet." ] }),
+    "In december gaan op de Markt van Gouda alle lampen uit en branden er alleen nog duizenden kaarsen: Gouda bij Kaarslicht. Sfeervoller wordt wandelen niet.",
+    "Goudse kaas is de bekendste Nederlandse kaas ter wereld, maar de naam is niet beschermd: ‘Gouda’ wordt ook in Amerika en Nieuw-Zeeland gemaakt. Alleen ‘Gouda Holland’ komt gegarandeerd uit Nederland.",
+    "Het gotische stadhuis uit 1450 staat los midden op de Markt, als een sprookjeskasteel. Elk half uur komt er een klokkenspel met bewegende poppetjes tot leven." ] }),
   P("kinderdijk", "Kinderdijk", 4.6401, 51.8826, { prov: "Zuid-Holland", facts: [
     "Volgens de legende dreef hier na de Sint-Elisabethsvloed van 1421 een wiegje aan, met een baby erin en een kat die het wiegje in balans hield. Zo kwam Kinderdijk aan zijn naam.",
-    "In een paar van de negentien molens wonen nog echte molenaars. Een huis waar het hele jaar de wind doorheen waait: dat is pas frisse lucht." ] }),
+    "In een paar van de negentien molens wonen nog echte molenaars. Een huis waar het hele jaar de wind doorheen waait: dat is pas frisse lucht.",
+    "De molens maalden geen graan maar water: ze pompten de polder droog, trapje voor trapje omhoog naar de rivier. Nederland op zijn Nederlandst.",
+    "Elk jaar komen er honderdduizenden toeristen uit de hele wereld naar Kinderdijk. Een dorpje met negentien molens is in Japan en Amerika wereldberoemd." ] }),
   P("rotterdam", "Rotterdam", 4.4777, 51.9244, { prov: "Zuid-Holland", facts: [
     "Rotterdammers noemen de Erasmusbrug ‘de Zwaan’. Er lopen dagelijks duizenden mensen overheen; vandaag ben jij er een van.",
-    "De Zalmhaven is met 215 meter het hoogste gebouw van Nederland. Met de trap is dat een flinke klim. De lift is sneller, maar telt niet mee." ] }),
+    "De Zalmhaven is met 215 meter het hoogste gebouw van Nederland. Met de trap is dat een flinke klim. De lift is sneller, maar telt niet mee.",
+    "De Kubuswoningen van Piet Blom staan op hun punt gekanteld. Binnen zijn de muren schuin, dus een kast ophangen is daar een echte puzzel.",
+    "Het plafond van de Markthal is beschilderd met reusachtige groenten, fruit en vissen: de Hoorn des Overvloeds, zo’n 11.000 vierkante meter. Kijk vooral omhoog, maar loop ondertussen nergens tegenaan." ] }),
   P("delft", "Delft", 4.3571, 52.0116, { prov: "Zuid-Holland", minK: 7, facts: [
     "In 1584 werd Willem van Oranje in Delft doodgeschoten. De kogelgaten zitten nog altijd in de muur van het Prinsenhof. Een van de oudste plaatsen delict van Nederland.",
-    "Van Johannes Vermeer zijn maar zo’n 35 schilderijen bekend. Hij was dus geen snelle jongen. Jij wel, hopen we." ] }),
+    "Van Johannes Vermeer zijn maar zo’n 35 schilderijen bekend. Hij was dus geen snelle jongen. Jij wel, hopen we.",
+    "In de Nieuwe Kerk liggen bijna alle leden van het Koninklijk Huis begraven, sinds Willem van Oranje. De koninklijke grafkelder gaat alleen open bij een begrafenis.",
+    "De toren van de Oude Kerk staat bijna twee meter uit het lood. Delftenaren noemen hem ‘de Scheve Jan’. Pisa heeft er gewoon een concurrent bij." ] }),
   P("denhaag", "Den Haag", 4.3007, 52.0705, { prov: "Zuid-Holland", facts: [
     "Den Haag kreeg pas in 1806 stadsrechten, van Lodewijk Napoleon. Daarvoor noemde het zich trots ‘het grootste dorp van Europa’.",
-    "In Madurodam staat heel Nederland op schaal 1:25. Daar loop je onze hele route in een kwartiertje. Wij doen er een maand over, maar dan wel op ware grootte." ] }),
+    "In Madurodam staat heel Nederland op schaal 1:25. Daar loop je onze hele route in een kwartiertje. Wij doen er een maand over, maar dan wel op ware grootte.",
+    "Op het Binnenhof wordt al sinds de dertiende eeuw bestuurd. Het wordt nu flink verbouwd, dus de politiek zit tijdelijk ergens anders. Ook politici moeten soms verhuizen.",
+    "Het Meisje met de parel hangt in het Mauritshuis, op een steenworp van het Binnenhof. Ze kijkt je recht aan, waar je ook in de zaal staat." ] }),
   P("scheveningen", "Scheveningen", 4.28, 52.105, { prov: "Zuid-Holland", minK: 7, facts: [
     "Volgens het bekende verhaal gebruikte het verzet ‘Scheveningen’ als wachtwoord: Duitsers struikelden over die ‘sch’. Probeer het maar eens snel te zeggen na 15.000 stappen.",
-    "In 1964 speelden de Rolling Stones in het Kurhaus. Na een kwartier was het een veldslag en werd de stroom eraf gehaald. Zo wild gaat het er bij onze challenge niet aan toe. Hopen we." ] }),
+    "In 1964 speelden de Rolling Stones in het Kurhaus. Na een kwartier was het een veldslag en werd de stroom eraf gehaald. Zo wild gaat het er bij onze challenge niet aan toe. Hopen we.",
+    "Op 1 januari springen duizenden mensen bij Scheveningen de ijskoude Noordzee in: de Nieuwjaarsduik. Precies op dag 1 van onze challenge. Jouw stappen zijn een stuk warmer.",
+    "Het Kurhaus uit 1885 was een badhotel waar rijke Duitsers en Engelsen kwamen kuren. Kuren betekende vooral: veel wandelen langs de zee. Ze waren hun tijd ver vooruit." ] }),
   P("katwijk", "Katwijk", 4.42, 52.2, { prov: "Zuid-Holland", minK: 7, facts: [
     "Bij Katwijk liep vroeger de grens van het Romeinse Rijk. Romeinse soldaten stonden hier op wacht tegen ‘de barbaren’. Jij loopt er gewoon langs, zonder paspoort.",
-    "Het Witte Kerkje op de boulevard was eeuwenlang het eerste wat vissers van Katwijk zagen als ze terugkwamen van zee. Zie je hem? Dan ben je bijna thuis." ] }),
+    "Het Witte Kerkje op de boulevard was eeuwenlang het eerste wat vissers van Katwijk zagen als ze terugkwamen van zee. Zie je hem? Dan ben je bijna thuis.",
+    "Voor de kust lag het Romeinse fort de Brittenburg. In de zestiende eeuw was de ruïne bij laag water nog te zien; nu ligt hij ergens onder het zand. Schatzoekers, opgelet.",
+    "Onder de boulevard van Katwijk zit sinds 2015 een dijk verstopt in het duin, met een parkeergarage erin. Je loopt er dus over een dijk zonder dat je het merkt." ] }),
   P("leiden", "Leiden", 4.497, 52.1601, { prov: "Zuid-Holland", facts: [
     "Na het beleg van Leiden in 1574 deelden de bevrijders haring en wittebrood uit. Op 3 oktober eten Leidenaren dat nog altijd, en ze maken er meteen een feest van.",
-    "Als beloning voor dat beleg kreeg Leiden de eerste universiteit van Nederland. Rembrandt werd hier ook geboren, en schreef zich er op zijn veertiende in. Lang heeft hij het er niet volgehouden." ] }),
+    "Als beloning voor dat beleg kreeg Leiden de eerste universiteit van Nederland. Rembrandt werd hier ook geboren, en schreef zich er op zijn veertiende in. Lang heeft hij het er niet volgehouden.",
+    "Op de muren van Leiden staan meer dan honderd gedichten in hun eigen taal geschilderd, van Shakespeare tot Lorca. Een wandeling door Leiden is een wandeling door de wereldpoëzie.",
+    "De Pilgrim Fathers woonden elf jaar in Leiden voordat ze in 1620 met de Mayflower naar Amerika vertrokken. Thanksgiving heeft dus een Leids randje." ] }),
   P("lisse", "Lisse (Keukenhof)", 4.5461, 52.2686, { prov: "Zuid-Holland", minK: 7, facts: [
     "In de Keukenhof bloeien elk voorjaar zo’n zeven miljoen bloembollen. In januari ligt alles nog onder de grond. Jij bent dus te vroeg, maar wel lekker op tijd met je stappen.",
-    "In de zeventiende eeuw was een tulpenbol soms meer waard dan een grachtenpand in Amsterdam. Toen de prijzen instortten, had Nederland zijn eerste financiële zeepbel." ] }),
+    "In de zeventiende eeuw was een tulpenbol soms meer waard dan een grachtenpand in Amsterdam. Toen de prijzen instortten, had Nederland zijn eerste financiële zeepbel.",
+    "Kasteel Keukenhof dankt volgens de overlevering zijn naam aan de ‘keukentuin’ van gravin Jacoba van Beieren, die hier in de vijftiende eeuw groenten en kruiden liet kweken.",
+    "In het voorjaar liggen hier kilometers kleurige stroken tulpen, hyacinten en narcissen. In januari zijn de velden kaal, maar onder de grond zit alles al klaar voor de start. Net als wij." ] }),
   P("haarlem", "Haarlem", 4.6462, 52.3874, { prov: "Noord-Holland", facts: [
     "Volgens de legende zaagden Haarlemmers in 1219 met een zaag aan hun schip de havenketting van Damiate in Egypte door. Daarom luiden elke avond om negen uur nog de Damiaatjes.",
-    "Het New Yorkse Harlem is genoemd naar Haarlem. New York heette toen nog Nieuw-Amsterdam. Wij waren er eerst." ] }),
+    "Het New Yorkse Harlem is genoemd naar Haarlem. New York heette toen nog Nieuw-Amsterdam. Wij waren er eerst.",
+    "Volgens Haarlemmers heeft Laurens Janszoon Coster uit hun stad de boekdrukkunst uitgevonden, vóór Gutenberg. De rest van de wereld is daar nog niet helemaal van overtuigd.",
+    "Het Teylers Museum, geopend in 1784, is het oudste museum van Nederland. Er staan fossielen, oude instrumenten en tekeningen van Michelangelo." ] }),
   P("zandvoort", "Zandvoort", 4.5336, 52.3715, { prov: "Noord-Holland", facts: [
     "De Arie Luyendykbocht op het circuit helt 18 graden. Formule 1-auto’s scheuren er met 250 km per uur doorheen. Probeer er maar eens rechtop te lopen.",
-    "Zandvoort is het strand van Amsterdam: met de trein ben je er in een half uur. Wij doen er een stuk langer over, maar halen wel meer stappen." ] }),
+    "Zandvoort is het strand van Amsterdam: met de trein ben je er in een half uur. Wij doen er een stuk langer over, maar halen wel meer stappen.",
+    "Het circuit werd in 1948 aangelegd, deels op wegen die de Duitsers in de oorlog hadden gebouwd voor de Atlantikwall. Van verdedigingslinie naar racebaan.",
+    "In 2021 kwam de Formule 1 na 36 jaar terug in Zandvoort, en won Max Verstappen voor een oranje zee van fans. De duinen trilden ervan." ] }),
   P("ijmuiden", "IJmuiden", 4.6126, 52.46, { prov: "Noord-Holland", minK: 7, facts: [
     "De zeesluis van IJmuiden, geopend in 2022, is de grootste zeesluis ter wereld: 500 meter lang en 70 meter breed. Er past een flink cruiseschip in. Of heel veel wandelaars.",
-    "IJmuiden bestaat dankzij het Noordzeekanaal, dat in 1876 openging. Daarvoor lag hier vooral duin, zand en wind. Die laatste is er nog steeds." ] }),
+    "IJmuiden bestaat dankzij het Noordzeekanaal, dat in 1876 openging. Daarvoor lag hier vooral duin, zand en wind. Die laatste is er nog steeds.",
+    "Vanuit IJmuiden vertrekt elke dag de veerboot naar Newcastle. Een nachtje varen en je wordt wakker in Engeland.",
+    "Het strand van IJmuiden is een van de breedste van Nederland. In januari loop je er kilometers zonder iemand tegen te komen, alleen een hond en zijn baasje." ] }),
 ];
 const PL = Object.fromEntries(STOPS0.map(s => [s.id, s]));
 const add = (id, name, lon, lat, prov, facts, minK = 7) => { PL[id] = P(id, name, lon, lat, { prov, facts, minK }); };
@@ -983,8 +1032,8 @@ add("apeldoorn", "Apeldoorn", 5.9699, 52.2112, "Gelderland", ["Paleis Het Loo in
 add("arnhem", "Arnhem", 5.8987, 51.9851, "Gelderland", ["In september 1944 vond bij Arnhem de Slag om Arnhem plaats. De brug over de Rijn is er een bekend symbool van.", "Arnhem heeft het Nederlands Openluchtmuseum en Burgers’ Zoo."], 0);
 add("nijmegen", "Nijmegen", 5.8372, 51.8126, "Gelderland", ["Nijmegen is een van de oudste steden van Nederland en werd door de Romeinen gesticht.", "De Nijmeegse Vierdaagse is de grootste meerdaagse wandeltocht ter wereld."], 0);
 add("denbosch", "’s-Hertogenbosch", 5.3037, 51.6978, "Noord-Brabant", ["’s-Hertogenbosch is de geboortestad van schilder Jheronimus Bosch.", "De Bossche bol, een bal van chocolade en slagroom, is een stadsklassieker."], 0);
-add("almere", "Almere", 5.2647, 52.3508, "Flevoland", ["Waar jij nu loopt, zwommen zestig jaar geleden nog vissen. Almere ligt op de bodem van de oude Zuiderzee, een paar meter onder zeeniveau. Voeten droog houden dankzij de dijken.", "In 1976 kwamen de eerste bewoners naar Almere. Nu is het een van de grootste steden van Nederland. Bijna een halve eeuw groeien: dat is pas doorzetten."]);
-add("lelystad", "Lelystad", 5.4714, 52.5185, "Flevoland", ["De replica van het VOC-schip de Batavia is in tien jaar gebouwd door vrijwilligers en jongeren, met gereedschap en technieken uit de zeventiende eeuw.", "Cornelis Lely bedacht de Afsluitdijk, maar maakte de sluiting in 1932 niet meer mee. Een stad naar je vernoemd krijgen is dan een mooie troostprijs."]);
+add("almere", "Almere", 5.2647, 52.3508, "Flevoland", ["Waar jij nu loopt, zwommen zestig jaar geleden nog vissen. Almere ligt op de bodem van de oude Zuiderzee, een paar meter onder zeeniveau. Voeten droog houden dankzij de dijken.", "In 1976 kwamen de eerste bewoners naar Almere. Nu is het een van de grootste steden van Nederland. Bijna een halve eeuw groeien: dat is pas doorzetten.", "Midden in Almere ligt het Weerwater, waar in 2022 de Floriade werd gehouden, de wereldtuinbouwtentoonstelling. Een groene stad op de bodem van een zee.", "Almere heeft een Stripheldenbuurt, een Filmwijk en een Muziekwijk, met straatnamen die daarbij horen. Verdwalen is hier best gezellig."]);
+add("lelystad", "Lelystad", 5.4714, 52.5185, "Flevoland", ["De replica van het VOC-schip de Batavia is in tien jaar gebouwd door vrijwilligers en jongeren, met gereedschap en technieken uit de zeventiende eeuw.", "Cornelis Lely bedacht de Afsluitdijk, maar maakte de sluiting in 1932 niet meer mee. Een stad naar je vernoemd krijgen is dan een mooie troostprijs.", "Lelystad is pas in 1967 gesticht, en werd in 1986 de hoofdstad van de jongste provincie van Nederland: Flevoland.", "Aan de dijk zit ‘Exposure’ van Antony Gormley: een stalen man van zo’n 26 meter hoog, gehurkt boven het water. Hij lijkt ook even op adem te komen."]);
 add("emmeloord", "Emmeloord", 5.749, 52.7099, "Flevoland", ["Emmeloord is de hoofdplaats van de Noordoostpolder, drooggelegd in 1942.", "Het voormalige eiland Schokland bij Emmeloord is UNESCO Werelderfgoed."]);
 add("lemmer", "Lemmer", 5.711, 52.8442, "Friesland", ["Het Woudagemaal bij Lemmer is het grootste nog werkende stoomgemaal ter wereld en UNESCO Werelderfgoed.", "Lemmer is een echte watersportplaats aan het IJsselmeer."]);
 add("leeuwarden", "Leeuwarden", 5.7999, 53.2012, "Friesland", ["Mata Hari werd in 1876 geboren in Leeuwarden.", "Leeuwarden was in 2018 Culturele Hoofdstad van Europa."], 0);
@@ -1007,10 +1056,10 @@ add("zierikzee", "Zierikzee", 3.92, 51.65, "Zeeland", ["De Zeelandbrug bij Zieri
 add("hellevoetsluis", "Hellevoetsluis", 4.129, 51.824, "Zuid-Holland", ["Hellevoetsluis was eeuwenlang een belangrijke marinehaven.", "De Haringvlietdam, voltooid in 1971, sloot de zeearm af."]);
 /* Dorpen rond Beverwijk, voor korte rondes (zoals een pilot van een week) */
 add("heemskerk", "Heemskerk", 4.6714, 52.5111, "Noord-Holland", ["In Slot Assumburg, een middeleeuws kasteel, zit nu een hostel. Een nachtje slapen als een ridder kost minder dan een hotel in Amsterdam.", "Schilder Maarten van Heemskerck werd hier in 1498 geboren en nam de naam van zijn dorp mee naar Rome. Gratis reclame voor Heemskerk."]);
-add("castricum", "Castricum", 4.6694, 52.5486, "Noord-Holland", ["Castricum ligt aan de rand van het Noordhollands Duinreservaat, een van de grootste duingebieden van Nederland. Duinpaden tellen dubbel: zand loopt zwaarder.", "Vanuit het dorp loop je door de duinen naar Castricum aan Zee. Een zondagse klassieker voor wandelaars."]);
+add("castricum", "Castricum", 4.6694, 52.5486, "Noord-Holland", ["Castricum ligt aan de rand van het Noordhollands Duinreservaat, een van de grootste duingebieden van Nederland. Duinpaden tellen dubbel: zand loopt zwaarder.", "Vanuit het dorp loop je door de duinen naar Castricum aan Zee. Een zondagse klassieker voor wandelaars.", "Bij Castricum werd in 1799 de Slag bij Castricum uitgevochten: Franse en Bataafse troepen versloegen een Engels-Russisch leger. Nu is het vooral een strijd tegen de wind."]);
 add("uitgeest", "Uitgeest", 4.7097, 52.5294, "Noord-Holland", ["Uitgeest ligt aan het Uitgeestermeer, geliefd bij zeilers en, als het hard vriest, bij schaatsers. Ook goed voor je stappen, al telt je stappenteller die niet altijd mee.", "Station Uitgeest is een knooppunt waar de lijnen naar Alkmaar, Haarlem en Zaandam samenkomen. Overstappen is hier ook een sport."]);
-add("egmond", "Egmond aan Zee", 4.6267, 52.6203, "Noord-Holland", ["De vuurtoren van Egmond aan Zee heet J.C.J. van Speijk, naar een marineofficier die in 1831 liever zijn eigen schip opblies dan het over te geven.", "In januari lopen duizenden mensen de Egmond Halve Marathon, deels over het strand, tegen wind en zand in. Vergeleken daarmee zijn jouw 10.000 stappen een eitje."]);
-add("bloemendaal", "Bloemendaal", 4.6219, 52.4064, "Noord-Holland", ["In Nationaal Park Zuid-Kennemerland bij Bloemendaal lopen wisenten rond, Europese bizons van wel 800 kilo. Kom je er een tegen? Even geen selfie, gewoon doorlopen.", "Vanuit Bloemendaal loop je zo door de duinen naar zee. In januari heb je het strand bijna voor jezelf."]);
+add("egmond", "Egmond aan Zee", 4.6267, 52.6203, "Noord-Holland", ["De vuurtoren van Egmond aan Zee heet J.C.J. van Speijk, naar een marineofficier die in 1831 liever zijn eigen schip opblies dan het over te geven.", "In januari lopen duizenden mensen de Egmond Halve Marathon, deels over het strand, tegen wind en zand in. Vergeleken daarmee zijn jouw 10.000 stappen een eitje.", "De Abdij van Egmond, gesticht rond het jaar 950, is de oudste abdij van Nederland. Er wonen nog steeds monniken, en ze maken er kaarsen.", "Lamoraal van Egmont kwam uit de machtige familie van de heren van Egmond. Zijn onthoofding in Brussel in 1568 was een van de vonken van de Tachtigjarige Oorlog."]);
+add("bloemendaal", "Bloemendaal", 4.6219, 52.4064, "Noord-Holland", ["In Nationaal Park Zuid-Kennemerland bij Bloemendaal lopen wisenten rond, Europese bizons van wel 800 kilo. Kom je er een tegen? Even geen selfie, gewoon doorlopen.", "Vanuit Bloemendaal loop je zo door de duinen naar zee. In januari heb je het strand bijna voor jezelf.", "Op de Erebegraafplaats in de duinen bij Bloemendaal liggen ruim driehonderd verzetsstrijders, onder wie Hannie Schaft. Een stille, indrukwekkende plek."]);
 add("spaarndam", "Spaarndam", 4.6853, 52.4128, "Noord-Holland", ["In Spaarndam staat een beeld van Hansje Brinker, die met zijn vinger een gat in de dijk dichthield. Grappig detail: dat verhaal is bedacht door een Amerikaanse schrijfster, en Nederlanders kenden het lange tijd niet.", "Spaarndam ligt aan het Spaarne, op de plek waar vroeger een dam het water tegenhield. Vandaar de naam. Soms is het echt zo simpel."]);
 add("krommenie", "Krommenie", 4.7625, 52.4994, "Noord-Holland", ["In Krommenie wordt al sinds 1899 linoleum gemaakt. Grote kans dat je er ooit op hebt gelopen, op school of in een ziekenhuis.", "Krommenie ligt in de Zaanstreek, een van de eerste industriegebieden van Europa. Hier draaiden al fabrieken toen elders nog met de hand werd gewerkt."]);
 PL.ketelbrug = V("ketelbrug", "Ketelbrug", 5.615, 52.585);
