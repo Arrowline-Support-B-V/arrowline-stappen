@@ -68,4 +68,8 @@ txt = re.sub(r"&rarr;|&nbsp;", " ", txt); txt = re.sub(r"[ \t]+\n", "\n", txt); 
 txt = re.sub(r"(Open de app|Naar de app)\s*\n\s*\1\s*", r"\1: " + APP + "\n", txt)
 txt = re.sub(r"\n(Stap \d ·|De punten)", r"\n\n\1", txt); txt = re.sub(r"\n{3,}", "\n\n", txt)
 open(os.path.join(out, "intro.txt"), "w", encoding="utf-8").write("Klaar voor de start?\n\n" + txt + "\n")
+# Versie voor Resend Broadcasts: persoonlijke aanhef en de verplichte afmeldlink
+rs = html.replace("Fijn dat je meedoet!", "Hoi {{{FIRST_NAME|stapper}}}, fijn dat je meedoet!", 1)
+rs = rs.replace("met dit e-mailadres.</p>", 'met dit e-mailadres. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#8A8F8C;">Afmelden voor deze mails</a></p>', 1)
+open(os.path.join(out, "intro-resend.html"), "w", encoding="utf-8").write(rs)
 print("ok", len(html))
