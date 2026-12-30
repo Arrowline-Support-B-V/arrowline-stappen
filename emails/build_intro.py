@@ -37,6 +37,7 @@ b = (
   + p("Open de app via het icoon en vul het e-mailadres in waarmee je je hebt aangemeld. Je krijgt een mail met een <b>code van 6 cijfers</b>: typ die in de app. Een wachtwoord heb je niet nodig. Kies daarna meteen een coole 3D-avatar in je profiel.")
   + p("Op een iPhone: log in <b>in de app op je beginscherm</b>, niet in Safari. Anders moet je straks opnieuw inloggen.", 14, MUTED)
   + h2("Stap 3 · Geef elke dag je stappen door")
+  + p("Dat gaat met een screenshot van je stappenteller. <b>Op Android deel je de screenshot</b> vanuit je foto’s rechtstreeks naar de app. <b>Op een iPhone upload je hem in de app</b>: Apple staat delen naar een app als deze nog niet toe.", 15)
   + box("Android: delen vanuit je foto’s", [
       "Maak ’s avonds een screenshot van je stappenteller, met het dagtotaal en de datum.",
       "Open de screenshot en tik op <b>Delen</b>.",
@@ -60,7 +61,11 @@ html = layout("Zo doe je mee met de Arrowline Stappenchallenge", "Installeer de 
 html = html.replace("met {{ .Email }}.", "met dit e-mailadres.")
 out = os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(out, "intro.html"), "w", encoding="utf-8").write(html)
-txt = re.sub(r"<br\s*/?>", "\n", b); txt = re.sub(r"</(p|tr|table)>", "\n", txt); txt = re.sub(r"<[^>]+>", "", txt)
-txt = re.sub(r"&rarr;|&nbsp;", " ", txt); txt = re.sub(r"\n\s*\n+", "\n\n", txt).strip()
-open(os.path.join(out, "intro.txt"), "w", encoding="utf-8").write("Klaar voor de start?\n\n" + txt + "\n\nApp: " + APP + "\n")
+txt = re.sub(r'<td width="28"[^>]*>(\d+)</td>.*?<td valign="top" style="padding:3px[^"]*">', lambda m: m.group(1) + ". ", b, flags=re.S)
+txt = re.sub(r'</td><td align="right"[^>]*>', ": ", txt); txt = re.sub(r'(<p style="margin:28px)', r"\n\1", txt)
+txt = re.sub(r"<br\s*/?>", "\n", txt); txt = re.sub(r"</(p|tr|table)>", "\n", txt); txt = re.sub(r"<[^>]+>", "", txt)
+txt = re.sub(r"&rarr;|&nbsp;", " ", txt); txt = re.sub(r"[ \t]+\n", "\n", txt); txt = re.sub(r"\n(\d\. )", r"\n\1", txt); txt = re.sub(r"\n\s*\n+", "\n\n", txt).strip()
+txt = re.sub(r"(Open de app|Naar de app)\s*\n\s*\1\s*", r"\1: " + APP + "\n", txt)
+txt = re.sub(r"\n(Stap \d ·|De punten)", r"\n\n\1", txt); txt = re.sub(r"\n{3,}", "\n\n", txt)
+open(os.path.join(out, "intro.txt"), "w", encoding="utf-8").write("Klaar voor de start?\n\n" + txt + "\n")
 print("ok", len(html))
