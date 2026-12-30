@@ -58,7 +58,7 @@ b = (
 html = layout("Zo doe je mee met de Arrowline Stappenchallenge", "Installeer de app, log in met je code en geef elke dag je stappen door.",
               "Stappenchallenge · start 1 januari", "Klaar voor de start?", b,
               footnote="Vragen of lukt er iets niet? Mail Glenn Kuipers via <a href=\"mailto:g.kuipers@arrowline.nl\">g.kuipers@arrowline.nl</a>, dan helpen we je.")
-html = html.replace("met {{ .Email }}.", "met dit e-mailadres.")
+html = re.sub(r'<p style="margin:16px 0 0 0;[^"]*">Je ontvangt deze e-mail omdat.*?</p>', "", html, flags=re.S)   # geen voetregel in de intromail
 out = os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(out, "intro.html"), "w", encoding="utf-8").write(html)
 txt = re.sub(r'<td width="28"[^>]*>(\d+)</td>.*?<td valign="top" style="padding:3px[^"]*">', lambda m: m.group(1) + ". ", b, flags=re.S)
@@ -68,8 +68,7 @@ txt = re.sub(r"&rarr;|&nbsp;", " ", txt); txt = re.sub(r"[ \t]+\n", "\n", txt); 
 txt = re.sub(r"(Open de app|Naar de app)\s*\n\s*\1\s*", r"\1: " + APP + "\n", txt)
 txt = re.sub(r"\n(Stap \d ·|De punten)", r"\n\n\1", txt); txt = re.sub(r"\n{3,}", "\n\n", txt)
 open(os.path.join(out, "intro.txt"), "w", encoding="utf-8").write("Klaar voor de start?\n\n" + txt + "\n")
-# Versie voor Resend Broadcasts: persoonlijke aanhef en de verplichte afmeldlink
+# Versie voor Resend Broadcasts: persoonlijke aanhef
 rs = html.replace("Fijn dat je meedoet!", "Hoi {{{FIRST_NAME|stapper}}}, fijn dat je meedoet!", 1)
-rs = rs.replace("met dit e-mailadres.</p>", 'met dit e-mailadres. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#8A8F8C;">Afmelden voor deze mails</a></p>', 1)
 open(os.path.join(out, "intro-resend.html"), "w", encoding="utf-8").write(rs)
 print("ok", len(html))
