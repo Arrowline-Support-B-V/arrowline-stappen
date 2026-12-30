@@ -786,7 +786,8 @@ table.pts tr.over td{font-weight:600}
 .lv-card{width:min(520px,100%);padding:36px 34px}.lv-card h1{font-size:clamp(2.4rem,6vw,3.4rem);margin:6px 0 10px}.lv-card .lede{margin-bottom:22px}
 .lv-form{display:grid;gap:10px}.lv-form label{font-weight:600;font-size:.9375rem}
 .lv-form input{font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:14px;border:1.5px solid var(--grey-d);background:var(--white);color:var(--fg);width:100%}
-.lv-form input:focus{outline:none;border-color:var(--arrow);box-shadow:0 0 0 3px rgba(242,63,63,.15)}
+.lv-form select{font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:14px;border:1.5px solid var(--grey-d);background:var(--white);color:var(--fg);width:100%;appearance:auto}
+.lv-form select:focus,.lv-form input:focus{outline:none;border-color:var(--arrow);box-shadow:0 0 0 3px rgba(242,63,63,.15)}
 .lv-form .btn{justify-self:start;margin-top:6px}
 .otp{font-family:"Courier New",Courier,monospace!important;font-size:1.8rem!important;letter-spacing:.4em;text-align:center}
 .lv-msg{padding:12px 16px;border-radius:14px;margin:0 0 16px;font-size:.9375rem;line-height:1.45}
@@ -2179,6 +2180,15 @@ function viewLiveSteps() {
   ${flash ? msgBox(flash) : ""}
   <div class="cols2 block"><form class="card lv-form" data-lv-form="steps" novalidate><div id="lv-form-msg">${LC.msg ? msgBox(LC.msg) : ""}</div>
     ${pick ? `<span class="lab" id="lv-dayl" style="font-weight:600">Welke dag?</span><div class="lv-picks" role="radiogroup" aria-labelledby="lv-dayl">${days.map(iso => { const s = myDay(iso), st = s ? s.status : "none", ok = can(iso); return `<button type="button" class="lv-pick${iso === pick ? " on" : ""}" role="radio" aria-checked="${iso === pick}" data-lv="pickday" data-v="${iso}"${ok ? "" : " disabled"}><b>${esc(lvDayShort(iso))}</b>${chip(st)}</button>`; }).join("")}</div>
+    ${LV.me.alt_activity ? `<span class="lab" style="font-weight:600;margin-top:12px">Wat geef je door?</span><div class="lv-picks" role="radiogroup">${[["steps", "Stappen"], ["act", "Andere activiteit"]].map(([k, l]) => `<button type="button" class="lv-pick${(LC.mode || "steps") === k ? " on" : ""}" role="radio" aria-checked="${(LC.mode || "steps") === k}" data-lv="altmode" data-v="${k}"><b>${l}</b></button>`).join("")}</div>` : ""}
+    ${LV.me.alt_activity && LC.mode === "act" ? `<label for="lv-act" style="margin-top:12px">Activiteit</label><select id="lv-act" name="act">${ALT_ACTS.map(([n, r], i) => `<option value="${i}">${n} (${r} stappen per minuut)</option>`).join("")}</select>
+    <label for="lv-min">Minuten</label><input id="lv-min" name="min" type="text" inputmode="numeric" placeholder="bijv. 70" autocomplete="off">
+    <span class="lab" style="font-weight:600">Telt als</span><div class="lv-read" id="lv-alt-out" role="status" aria-live="polite"><b>–</b><small>Vul de minuten in</small></div>
+    <label for="lv-shot" style="margin-top:12px">Screenshot van je activiteit (met duur en datum)</label><input id="lv-shot" name="shot" type="file" accept="image/png,image/jpeg,image/webp" required data-lv-alt>
+    <input type="hidden" id="lv-steps" name="steps" value="">
+    <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen activiteit, van deze dag.</span></label>
+    <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
+    <p class="small muted">De organisatie controleert je activiteit en keurt hem goed.</p>` : `
     <label for="lv-shot" style="margin-top:12px">Screenshot van je stappenteller</label><input id="lv-shot" name="shot" type="file" accept="image/png,image/jpeg,image/webp" required data-lv-shot>
     <div class="lv-ocr" id="lv-ocr" hidden><img id="lv-prev" alt="Voorbeeld van je screenshot"><p id="lv-ocr-msg" role="status" aria-live="polite"></p></div>
     <span class="lab" id="lv-steps-l" style="font-weight:600">Aantal stappen op de screenshot</span>
@@ -2186,7 +2196,7 @@ function viewLiveSteps() {
     <input type="hidden" id="lv-steps" name="steps" value="">
     <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen stappenteller, van deze dag.</span></label>
     <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
-    <p class="small muted">Een beheerder controleert je screenshot. Na goedkeuring tellen je punten mee in de stand, zodra de dag voorbij is.</p>`
+    <p class="small muted">Een beheerder controleert je screenshot. Na goedkeuring tellen je punten mee in de stand, zodra de dag voorbij is.</p>`}`
     : first > d ? `<h2>Doorgeven is gesloten</h2><p class="muted">De challenge is voorbij en de termijn om ontbrekende dagen door te geven is verstreken.</p>` : `<h2>Alles doorgegeven</h2><p class="muted">Voor de dagen die nog open staan is alles al goedgekeurd. Kom vanavond terug voor vandaag.</p>`}</form>
     <article class="card"><span class="eyebrow">Jouw dagen</span><div class="lv-hist">${hist.join("")}</div></article></div></div>`;
 }
@@ -2265,17 +2275,24 @@ async function lvSharedWaiting() { if (!("caches" in window)) return false; try 
 const OK_TYPE = /^image\/(png|jpe?g|webp)$/;
 const BAD_TYPE = f => /heic|heif/i.test(f.type + f.name) ? "Foto’s in HEIC-formaat werken niet. Maak een screenshot van je stappenteller (die is PNG)." : /^image\//.test(f.type) ? "Dit bestandstype kan niet. Upload een screenshot (PNG of JPG)." : "Dit is geen afbeelding. Upload een screenshot (PNG of JPG).";
 async function sha256(file) { try { const b = await crypto.subtle.digest("SHA-256", await file.arrayBuffer()); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); } catch (e) { return null; } }
+const ALT_ACTS = [["Fietsen", 150], ["Zwemmen", 170], ["Crosstrainer of roeien", 140], ["Fysio of krachttraining", 100]];
+const altCalc = () => { const a = ALT_ACTS[+(($("#lv-act") || {}).value || 0)], m = Math.max(0, Math.min(600, +String(($("#lv-min") || {}).value || "").replace(/\D/g, "") || 0)); return { act: a[0], rate: a[1], min: m, steps: m * a[1] }; };
+function altUpdate() { const c = altCalc(), o = $("#lv-alt-out"), f = $("#lv-steps"); if (f) f.value = c.steps || ""; if (o) o.innerHTML = c.min ? `<b>${fmt(c.steps)}</b> stappen <small>${c.min} min ${esc(c.act.toLowerCase())} × ${c.rate}</small>` : `<b>–</b><small>Vul de minuten in</small>`; }
+document.addEventListener("input", e => { if (e.target.closest("#lv-min, #lv-act")) altUpdate(); });
+document.addEventListener("change", e => { if (e.target.closest("#lv-act")) altUpdate(); });
 async function lvSubmitSteps(f) {
   const file = f.elements.namedItem("shot").files[0], steps = +String(f.elements.namedItem("steps").value).replace(/\D/g, ""), echt = f.elements.namedItem("echt").checked;
   const day = (LC.pick && $(`[data-lv=pickday][data-v="${LC.pick}"]`) ? LC.pick : ($(".lv-pick.on") || {}).dataset?.v);
-  LC.msg = null;
-  if (!day) LC.msg = { kind: "err", text: "Kies een dag." };
+  LC.msg = null; const alt = LV.me.alt_activity && LC.mode === "act" ? altCalc() : null;
+  if (alt) { LC.ocr = null; LC.dateOk = null; }
+  if (alt && !alt.min) LC.msg = { kind: "err", text: "Vul in hoeveel minuten je bezig was." };
+  else if (!day) LC.msg = { kind: "err", text: "Kies een dag." };
   else if (!file) LC.msg = { kind: "err", text: "Kies een screenshot." };
   else if (!OK_TYPE.test(file.type)) LC.msg = { kind: "err", text: BAD_TYPE(file) };
   else if (file.size > 12 * 1024 * 1024) LC.msg = { kind: "err", text: "Dit bestand is te groot (max. 12 MB)." };
   else if (LC.ocr === "busy") LC.msg = { kind: "err", text: "Even wachten: je screenshot wordt nog uitgelezen." };
   else if (LC.dateOk === false) LC.msg = { kind: "err", text: "De datum op je screenshot past niet bij de gekozen dag. Kies de goede dag, een andere screenshot, of geef aan dat de datum verkeerd is gelezen." };
-  else if (!echt) LC.msg = { kind: "err", text: "Bevestig dat het een onbewerkte screenshot van je eigen stappenteller is." };
+  else if (!echt) LC.msg = { kind: "err", text: alt ? "Bevestig dat het een onbewerkte screenshot van je eigen activiteit is." : "Bevestig dat het een onbewerkte screenshot van je eigen stappenteller is." };
   const showMsg = m => { LC.msg = null; const slot = $("#lv-form-msg"); if (slot) { slot.innerHTML = msgBox(m); slot.scrollIntoView({ block: "center", behavior: "smooth" }); } };
   if (LC.msg) { showMsg(LC.msg); return; }
   const btn = f.querySelector("button[type=submit]"); LC.busy = true; LC.pick = day; if (btn) { btn.disabled = true; btn.textContent = "Bezig met uploaden…"; }
@@ -2286,8 +2303,8 @@ async function lvSubmitSteps(f) {
     if (!path) { path = `${LV.me.id}/${day}-${Date.now()}.${ext}`;
       const up = await LV.sb.storage.from("screenshots").upload(path, file, { contentType: file.type, upsert: false }); if (up.error) throw up.error;
       LC.uploaded = { sig, path }; }
-    const d = LC.ocrDate, note = [steps ? `Gelezen: ${fmt(steps)} stappen` : "Aantal niet gelezen", !d ? "datum niet gevonden" : d.iso === day ? `datum ${lvDayShort(d.iso)} (klopt${d.how === "rel" ? `, “${d.text}”` : ""})` : d.how === "rel" ? `datum “${d.text}” (controleren)` : `LET OP datum op screenshot ${lvDayShort(d.iso)}, gekozen ${lvDayShort(day)}${LC.dateOverride ? " (deelnemer: verkeerd gelezen)" : ""}`].join(" · ");
-    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: steps, p_path: path, p_note: note, p_hash: hash });
+    const d = LC.ocrDate, note = alt ? `Andere activiteit: ${alt.act}, ${alt.min} min × ${alt.rate} = ${fmt(alt.steps)} stappen (controleer duur en datum op de screenshot)` : [steps ? `Gelezen: ${fmt(steps)} stappen` : "Aantal niet gelezen", !d ? "datum niet gevonden" : d.iso === day ? `datum ${lvDayShort(d.iso)} (klopt${d.how === "rel" ? `, “${d.text}”` : ""})` : d.how === "rel" ? `datum “${d.text}” (controleren)` : `LET OP datum op screenshot ${lvDayShort(d.iso)}, gekozen ${lvDayShort(day)}${LC.dateOverride ? " (deelnemer: verkeerd gelezen)" : ""}`].join(" · ");
+    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: alt ? alt.steps : steps, p_path: path, p_note: note, p_hash: hash });
     if (error) { if (!/fetch|network|load failed/i.test(error.message || "")) { LC.uploaded = null; LV.sb.storage.from("screenshots").remove([path]).catch(() => {}); } throw error; }
     LC.uploaded = null;
     const m = await LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"); if (!m.error) LC.mine = m.data || LC.mine;
@@ -2468,6 +2485,7 @@ document.addEventListener("click", async e => {
       if (ok && !steps) { const q = card.querySelector(".lv-qsteps"); q.focus(); q.classList.add("lv-need"); break; }
       await lvAdmin(b, () => ok ? LV.sb.rpc("admin_approve", { p_participant: r.participant_id, p_day: r.day, p_steps: steps }) : LV.sb.rpc("admin_reject", { p_participant: r.participant_id, p_day: r.day, p_reason: why }),
         `${ok ? "Goedgekeurd" : "Afgekeurd"}: ${r.name}, ${lvDayShort(r.day)}.`); break; }
+    case "altmode": LC.mode = v === "act" ? "act" : "steps"; LC.quiet = true; await liveRoute(); LC.quiet = false; break;
     case "bustok": { const w = (LC.warn || []).slice(-1)[0]; if (w) { try { localStorage.setItem(bustKey(w), "1"); } catch (e) {} } const c = b.closest(".busted"); if (c) c.remove(); break; }
     case "bustpick": LC.pick = v; break;
     case "qrevert": { const r = (LC.recent || [])[+v]; if (!r || LC.adminBusy) break;
