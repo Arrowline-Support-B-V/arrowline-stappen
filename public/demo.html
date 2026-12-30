@@ -2186,9 +2186,12 @@ function viewLiveSteps() {
     ${LV.me.alt_activity ? `<span class="lab" style="font-weight:600;margin-top:12px">Wat geef je door?</span><div class="lv-picks" role="radiogroup">${[["steps", "Stappen"], ["act", "Andere activiteit"]].map(([k, l]) => `<button type="button" class="lv-pick${(LC.mode || "steps") === k ? " on" : ""}" role="radio" aria-checked="${(LC.mode || "steps") === k}" data-lv="altmode" data-v="${k}"><b>${l}</b></button>`).join("")}</div>` : ""}
     ${LV.me.alt_activity && LC.mode === "act" ? `<label for="lv-act" style="margin-top:12px">Activiteit</label><select id="lv-act" name="act">${ALT_ACTS.map(([n, r], i) => `<option value="${i}">${n} (${r} stappen per minuut)</option>`).join("")}</select>
     <label for="lv-min">Minuten</label><input id="lv-min" name="min" type="text" inputmode="numeric" placeholder="bijv. 70" autocomplete="off">
-    <span class="lab" style="font-weight:600">Telt als</span><div class="lv-read" id="lv-alt-out" role="status" aria-live="polite"><b>–</b><small>Vul de minuten in</small></div>
+    <span class="lab" style="font-weight:600">Activiteit telt als</span><div class="lv-read" id="lv-alt-out" role="status" aria-live="polite"><b>–</b><small>Vul de minuten in</small></div>
     <label for="lv-shot" style="margin-top:12px">Screenshot van je activiteit (met duur en datum)</label><input id="lv-shot" name="shot" type="file" accept="image/png,image/jpeg,image/webp" required data-lv-alt>
-    <input type="hidden" id="lv-steps" name="steps" value="">
+    <label for="lv-shot2" style="margin-top:12px">Plus je gelopen stappen <span class="muted" style="font-weight:400">(optioneel)</span></label><input id="lv-shot2" name="shot2" type="file" accept="image/png,image/jpeg,image/webp" data-lv-shot2>
+    <div class="lv-read" id="lv-read2" role="status" aria-live="polite"><b id="lv-steps2-out">–</b><small id="lv-steps2-note">Liep je ook? Kies dan een screenshot van je stappenteller, die tellen we erbij op.</small></div>
+    <span class="lab" style="font-weight:600">Totaal</span><div class="lv-read" id="lv-total" role="status" aria-live="polite"><b>–</b></div>
+    <input type="hidden" id="lv-steps" name="steps" value=""><input type="hidden" id="lv-steps2" value="">
     <label class="lv-agree"><input type="checkbox" name="echt" required> <span>Dit is een onbewerkte screenshot van mijn eigen activiteit, van deze dag.</span></label>
     <button class="btn" type="submit"${LC.busy ? " disabled" : ""}>${LC.busy ? "Bezig met uploaden…" : "Doorgeven"}</button>
     <p class="small muted">De organisatie controleert je activiteit en keurt hem goed.</p>` : `
@@ -2230,7 +2233,7 @@ function viewLiveAdmin() {
   const q = LC.queue;
   if (!q) { setTimeout(lvLoadQueue, 0); return `<div class="view"><header class="head"><div><p class="kicker">Beheer</p><h1>Wachtrij</h1></div></header><p class="muted" role="status">Even laden…</p></div>`; }
   const rows = q.map((r, i) => { const t = TEAMS.find(x => x.id === r.team_id);
-    return `<article class="card lv-q" data-q="${i}"><div class="lv-qimg"><a data-shot="${esc(r.screenshot_path || "")}" target="_blank" rel="noopener"><img alt="Screenshot van ${esc(r.name)}, ${esc(lvDayShort(r.day))}"></a></div>
+    return `<article class="card lv-q" data-q="${i}"><div class="lv-qimg"><a data-shot="${esc(r.screenshot_path || "")}" target="_blank" rel="noopener"><img alt="Screenshot van ${esc(r.name)}, ${esc(lvDayShort(r.day))}"></a>${r.screenshot_path2 ? `<a data-shot="${esc(r.screenshot_path2)}" target="_blank" rel="noopener" style="margin-top:8px;display:block"><img alt="Tweede screenshot (gelopen stappen) van ${esc(r.name)}"></a>` : ""}</div>
       <div class="lv-qbody"><p class="eyebrow">${t ? esc(t.name) : ""} · ${esc(lvDay(r.day))}${r.fraud_rejections ? ` · <b style="color:var(--line)">${r.fraud_rejections}× eerder bewerkt</b>` : ""}</p><h2>${esc(r.name)}</h2>
         ${r.warning ? `<p class="lv-qwarn">Let op: ${esc(r.warning)}</p>` : ""}${r.reason ? `<p class="lv-qnote${/LET OP/.test(r.reason) ? " bad" : ""}"><span class="lv-qsrc">Volgens het toestel van de deelnemer</span>${esc(r.reason)}</p>` : ""}
         <label for="q-st-${i}">Stappen op de screenshot</label><input id="q-st-${i}" class="lv-qsteps" type="text" inputmode="numeric" value="${r.steps || ""}" placeholder="niet gelezen">
@@ -2280,15 +2283,19 @@ const BAD_TYPE = f => /heic|heif/i.test(f.type + f.name) ? "Foto’s in HEIC-for
 async function sha256(file) { try { const b = await crypto.subtle.digest("SHA-256", await file.arrayBuffer()); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); } catch (e) { return null; } }
 const ALT_ACTS = [["Fietsen", 150], ["Zwemmen", 170], ["Crosstrainer of roeien", 140], ["Fysio of krachttraining", 100]];
 const altCalc = () => { const a = ALT_ACTS[+(($("#lv-act") || {}).value || 0)], m = Math.max(0, Math.min(600, +String(($("#lv-min") || {}).value || "").replace(/\D/g, "") || 0)); return { act: a[0], rate: a[1], min: m, steps: m * a[1] }; };
-function altUpdate() { const c = altCalc(), o = $("#lv-alt-out"), f = $("#lv-steps"); if (f) f.value = c.steps || ""; if (o) o.innerHTML = c.min ? `<b>${fmt(c.steps)}</b> stappen <small>${c.min} min ${esc(c.act.toLowerCase())} × ${c.rate}</small>` : `<b>–</b><small>Vul de minuten in</small>`; }
+function altUpdate() { const c = altCalc(), o = $("#lv-alt-out"), f = $("#lv-steps"), s2 = +(($("#lv-steps2") || {}).value || 0), tt = $("#lv-total"); if (f) f.value = c.steps || "";
+  if (tt) tt.innerHTML = c.steps || s2 ? `<b>${fmt(c.steps + s2)}</b> stappen <small>${[c.steps ? fmt(c.steps) + " " + esc(c.act.toLowerCase()) : "", s2 ? fmt(s2) + " gelopen" : ""].filter(Boolean).join(" + ")}</small>` : "<b>–</b>"; if (o) o.innerHTML = c.min ? `<b>${fmt(c.steps)}</b> stappen <small>${c.min} min ${esc(c.act.toLowerCase())} × ${c.rate}</small>` : `<b>–</b><small>Vul de minuten in</small>`; }
 document.addEventListener("input", e => { if (e.target.closest("#lv-min, #lv-act")) altUpdate(); });
 document.addEventListener("change", e => { if (e.target.closest("#lv-act")) altUpdate(); });
 async function lvSubmitSteps(f) {
   const file = f.elements.namedItem("shot").files[0], steps = +String(f.elements.namedItem("steps").value).replace(/\D/g, ""), echt = f.elements.namedItem("echt").checked;
   const day = (LC.pick && $(`[data-lv=pickday][data-v="${LC.pick}"]`) ? LC.pick : ($(".lv-pick.on") || {}).dataset?.v);
   LC.msg = null; const alt = LV.me.alt_activity && LC.mode === "act" ? altCalc() : null;
+  const file2 = alt && f.elements.namedItem("shot2") ? f.elements.namedItem("shot2").files[0] : null, steps2 = alt ? +(($("#lv-steps2") || {}).value || 0) : 0;
   if (alt) { LC.ocr = null; LC.dateOk = null; }
   if (alt && !alt.min) LC.msg = { kind: "err", text: "Vul in hoeveel minuten je bezig was." };
+  else if (alt && LC.ocr2 === "busy") LC.msg = { kind: "err", text: "Even wachten: je stappen-screenshot wordt nog uitgelezen." };
+  else if (file2 && (!OK_TYPE.test(file2.type) || file2.size > 12 * 1024 * 1024)) LC.msg = { kind: "err", text: "De screenshot van je stappen kan niet: gebruik een PNG of JPG tot 12 MB." };
   else if (!day) LC.msg = { kind: "err", text: "Kies een dag." };
   else if (!file) LC.msg = { kind: "err", text: "Kies een screenshot." };
   else if (!OK_TYPE.test(file.type)) LC.msg = { kind: "err", text: BAD_TYPE(file) };
@@ -2306,8 +2313,11 @@ async function lvSubmitSteps(f) {
     if (!path) { path = `${LV.me.id}/${day}-${Date.now()}.${ext}`;
       const up = await LV.sb.storage.from("screenshots").upload(path, file, { contentType: file.type, upsert: false }); if (up.error) throw up.error;
       LC.uploaded = { sig, path }; }
-    const d = LC.ocrDate, note = alt ? `Andere activiteit: ${alt.act}, ${alt.min} min × ${alt.rate} = ${fmt(alt.steps)} stappen (controleer duur en datum op de screenshot)` : [steps ? `Gelezen: ${fmt(steps)} stappen` : "Aantal niet gelezen", !d ? "datum niet gevonden" : d.iso === day ? `datum ${lvDayShort(d.iso)} (klopt${d.how === "rel" ? `, “${d.text}”` : ""})` : d.how === "rel" ? `datum “${d.text}” (controleren)` : `LET OP datum op screenshot ${lvDayShort(d.iso)}, gekozen ${lvDayShort(day)}${LC.dateOverride ? " (deelnemer: verkeerd gelezen)" : ""}`].join(" · ");
-    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: alt ? alt.steps : steps, p_path: path, p_note: note, p_hash: hash });
+    let path2 = null;
+    if (file2) { path2 = `${LV.me.id}/${day}-${Date.now()}-2.${({ "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" })[file2.type] || "png"}`;
+      const up2 = await LV.sb.storage.from("screenshots").upload(path2, file2, { contentType: file2.type, upsert: false }); if (up2.error) throw up2.error; }
+    const d = LC.ocrDate, note = alt ? `Andere activiteit: ${alt.act}, ${alt.min} min × ${alt.rate} = ${fmt(alt.steps)}${file2 ? (steps2 ? ` + ${fmt(steps2)} gelopen (2e screenshot) = ${fmt(alt.steps + steps2)}` : " + gelopen stappen (2e screenshot, niet gelezen: vul aan)") : ""} stappen. Controleer duur en datum.` : [steps ? `Gelezen: ${fmt(steps)} stappen` : "Aantal niet gelezen", !d ? "datum niet gevonden" : d.iso === day ? `datum ${lvDayShort(d.iso)} (klopt${d.how === "rel" ? `, “${d.text}”` : ""})` : d.how === "rel" ? `datum “${d.text}” (controleren)` : `LET OP datum op screenshot ${lvDayShort(d.iso)}, gekozen ${lvDayShort(day)}${LC.dateOverride ? " (deelnemer: verkeerd gelezen)" : ""}`].join(" · ");
+    const { error } = await LV.sb.rpc("submit_steps", { p_day: day, p_steps: alt ? alt.steps + steps2 : steps, p_path2: path2, p_path: path, p_note: note, p_hash: hash });
     if (error) { if (!/fetch|network|load failed/i.test(error.message || "")) { LC.uploaded = null; LV.sb.storage.from("screenshots").remove([path]).catch(() => {}); } throw error; }
     LC.uploaded = null;
     const m = await LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"); if (!m.error) LC.mine = m.data || LC.mine;
@@ -2420,6 +2430,21 @@ document.addEventListener("change", async e => {
     else { LC.ocr = "none"; rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Kies een duidelijkere screenshot, of geef hem zo door: dan vult de beheerder het aantal in."; msg.textContent = "Het aantal stappen kon niet worden gelezen."; }
     ocrRelease(); dateCheck(); console.info("[ocr]", Math.round(performance.now() - t0) + " ms", n, dt && dt.iso, dt && dt.how);
   } catch (err) { ocrRelease(); if (inp.files[0] !== file) return; LC.ocr = "none"; field.value = ""; rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Uitlezen lukte niet op dit toestel. Geef hem zo door: dan vult de beheerder het aantal in."; msg.textContent = "Uitlezen lukte niet op dit toestel."; console.warn("[ocr]", err); }
+});
+
+document.addEventListener("change", async e => {                     // tweede screenshot (gelopen stappen) bij een andere activiteit
+  const inp = e.target.closest("[data-lv-shot2]"); if (!inp || !LIVE) return;
+  const file = inp.files && inp.files[0], out = $("#lv-steps2-out"), note = $("#lv-steps2-note"), rd = $("#lv-read2"), field = $("#lv-steps2");
+  field.value = ""; altUpdate(); if (!file) { out.textContent = "–"; return; }
+  if (!OK_TYPE.test(file.type)) { out.textContent = "–"; note.textContent = BAD_TYPE(file); return; }
+  LC.ocr2 = "busy"; rd.className = "lv-read busy"; out.textContent = "…"; note.textContent = "Screenshot wordt uitgelezen…";
+  try { const wk = await ocrWorker(), img = await loadImg(file), results = [];
+    for (const [side, bin] of [[1600, true], [720, false]]) { const cv = await prepImage(img, side, bin), { data } = await wk.recognize(cv); results.push({ data, H: cv.height }); }
+    const n = pickSteps(results); if (inp.files[0] !== file) return; ocrRelease();
+    if (n) { field.value = n; rd.className = "lv-read ok"; out.textContent = fmt(n); note.textContent = "Gelopen stappen, uitgelezen van je screenshot."; }
+    else { rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Het aantal kon niet worden gelezen. Geef hem zo door: dan vult de beheerder het aan."; }
+  } catch (err) { ocrRelease(); rd.className = "lv-read none"; out.textContent = "Niet gelezen"; note.textContent = "Uitlezen lukte niet op dit toestel. Geef hem zo door: dan vult de beheerder het aan."; }
+  LC.ocr2 = null; altUpdate();
 });
 
 /* ───── acties ───── */
