@@ -3,7 +3,7 @@
 import os, re
 src = open(os.path.join(os.path.dirname(__file__), "..", "supabase", "templates", "build.py"), encoding="utf-8").read()
 exec(src[:src.index("\nT = {}")])                                     # hergebruik huisstijl (button, p, layout, ...)
-APP = "https://stappenmet.arrowline.nl/app.html"
+APP = "https://stappenmet.arrowline.nl"
 
 def box(title, rows, tint=PAPER):
     tr = "".join(f'''<tr><td width="34" valign="top" style="padding:0 12px 12px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" height="28" align="center" valign="middle" bgcolor="{RED}" style="border-radius:999px;font-family:{FONT};font-size:13px;font-weight:600;color:#ffffff;">{i + 1}</td></tr></table></td>
@@ -27,13 +27,13 @@ b = (
   + button(APP, "Open de app")
   + h2("Stap 1 · Zet de app op je telefoon")
   + box("iPhone (Safari)", [
-      "Open <a href=\"" + APP + "\">stappenmet.arrowline.nl/app.html</a> in <b>Safari</b>.",
+      "Open <a href=\"" + APP + "\">stappenmet.arrowline.nl</a> in <b>Safari</b>.",
       "Tik onderin op de deelknop <b>(vierkantje met pijl omhoog)</b>.",
       "Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.",
       "Open de app voortaan via het rode icoon met het voetje."])
   + img("iphone-installeren", "iPhone: tik in Safari op Delen en kies Zet op beginscherm")
   + box("Android (Chrome)", [
-      "Open <a href=\"" + APP + "\">stappenmet.arrowline.nl/app.html</a> in <b>Chrome</b>.",
+      "Open <a href=\"" + APP + "\">stappenmet.arrowline.nl</a> in <b>Chrome</b>.",
       "Tik rechtsboven op de <b>drie puntjes</b>.",
       "Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.",
       "Open de app voortaan via het rode icoon met het voetje."])

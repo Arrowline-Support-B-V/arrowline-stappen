@@ -2,18 +2,18 @@ Klaar voor de start?
 
 Fijn dat je meedoet! Op vrijdag 1 januari gaan we van start: een maand lang samen stappen zetten, in teams, en elk team loopt voor een eigen goed doel. Hieronder lees je in drie stappen hoe je klaar bent voor de start.
 
-Open de app: https://stappenmet.arrowline.nl/app.html
+Open de app: https://stappenmet.arrowline.nl
 
 Stap 1 · Zet de app op je telefoon
 
 iPhone (Safari)
-1. Open stappenmet.arrowline.nl/app.html in Safari.
+1. Open stappenmet.arrowline.nl in Safari.
 2. Tik onderin op de deelknop (vierkantje met pijl omhoog).
 3. Kies Zet op beginscherm en tik op Voeg toe.
 4. Open de app voortaan via het rode icoon met het voetje.
 
 Android (Chrome)
-1. Open stappenmet.arrowline.nl/app.html in Chrome.
+1. Open stappenmet.arrowline.nl in Chrome.
 2. Tik rechtsboven op de drie puntjes.
 3. Kies App installeren of Toevoegen aan startscherm.
 4. Open de app voortaan via het rode icoon met het voetje.
@@ -49,5 +49,5 @@ Loop elke dag minimaal 10.000 stappen. Daaronder is het 0 punten voor die dag.
 
 De teamscore is de optelsom van de punten van alle teamleden. Haalt iedereen in je team op een dag 10.000 stappen of meer, dan krijgt het team 5 bonuspunten. Op de kaart zie je je team een echte wandelronde lopen, vanaf Beverwijk.
 
-Naar de app: https://stappenmet.arrowline.nl/app.html
+Naar de app: https://stappenmet.arrowline.nl
 
