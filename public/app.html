@@ -796,6 +796,24 @@ body.nye #fx{display:block}
 body.nye .top,body.nye::before{background:transparent}
 body.nye .main,body.nye .foot{position:relative;z-index:1}
 body.nye .foot{display:none}
+/* Nieuwjaarsscherm: één keer per toestel vanaf 1 januari 00:00 */
+.ny{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 75% at 50% 110%,#6a1a3c 0%,#2c1548 34%,#121a45 60%,#060a20 100%);color:#fff4ed;text-align:center;animation:nyIn .6s ease both}
+.ny canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny-in{position:relative;z-index:1;padding:24px;max-width:640px}
+.ny-k{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#ffd7a8;opacity:0;animation:nyUp .7s .2s ease forwards}
+.ny-y{display:flex;justify-content:center;gap:.02em;margin:10px 0 6px;font-size:clamp(5.5rem,26vw,12rem);line-height:.95;font-weight:800;letter-spacing:-.04em}
+.ny-y span{display:inline-block;background:linear-gradient(180deg,#fff 18%,#ffd08a 55%,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(255,170,90,.45));opacity:0;transform:translateY(40px) scale(.6) rotate(-8deg);animation:nyPop .8s cubic-bezier(.2,1.6,.4,1) forwards}
+.ny-y span:nth-child(1){animation-delay:.45s}.ny-y span:nth-child(2){animation-delay:.6s}.ny-y span:nth-child(3){animation-delay:.75s}.ny-y span:nth-child(4){animation-delay:.9s}
+.ny-h{margin:0;font-size:clamp(2rem,8vw,3.4rem);font-weight:700;letter-spacing:-.02em;opacity:0;animation:nyUp .8s 1.3s ease forwards}
+.ny-p{margin:14px auto 0;max-width:30em;font-size:clamp(1rem,3.6vw,1.15rem);line-height:1.5;color:rgba(255,244,237,.85);opacity:0;animation:nyUp .8s 1.7s ease forwards}
+.ny-p b{color:#fff}
+.ny .btn{margin-top:28px;font-size:1.05rem;padding:15px 28px;background:#fff4ed;color:#28302D;box-shadow:0 10px 40px rgba(255,160,90,.35);opacity:0;animation:nyUp .8s 2.1s ease forwards}
+.ny .btn:hover{background:#fff}
+.ny-out{animation:nyOut .45s ease forwards}
+@keyframes nyIn{from{opacity:0}to{opacity:1}}@keyframes nyOut{to{opacity:0;transform:scale(1.04)}}
+@keyframes nyUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nyPop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ny,.ny *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* Installatie-pop-up (PWA) */
 .pwa{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:70;max-width:460px;margin:0 auto;background:var(--white);border-radius:22px;box-shadow:0 0 0 1px var(--hair),0 18px 50px rgba(40,48,45,.22);padding:18px 18px 16px;animation:pwaIn .4s var(--ease) both}
 @keyframes pwaIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -2207,8 +2225,8 @@ const NYFX = (() => {
   }
   function frame(t) {
     raf = requestAnimationFrame(frame); const dt = Math.min(3, (t - (last || t)) / 16.7); last = t; tick++;
-    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.18)"; cx.fillRect(0, 0, W, H);
-    cx.globalCompositeOperation = "lighter";
+    cx.globalCompositeOperation = "source-over"; cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = "lighter"; cx.lineCap = "round";
     for (const s of stars) { s.p += .02 * dt; cx.fillStyle = `rgba(255,240,225,${.25 + .35 * Math.sin(s.p) ** 2})`; cx.fillRect(s.x, s.y, s.r, s.r); }
     const party = Date.now() >= NY_AT;
     if (t > next) { launch(); party && Math.random() < .6 && launch(); next = t + (party ? 350 : 900) + Math.random() * (party ? 500 : 1300); }
@@ -2217,7 +2235,7 @@ const NYFX = (() => {
       if (r.y <= r.ty || r.vy >= -.5) { burst(r); rockets.splice(i, 1); } }
     for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.vx *= .985; p.vy = p.vy * .985 + .045 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= p.d * dt;
       if (p.l <= 0) { sparks.splice(i, 1); continue; }
-      const a = p.tw ? p.l * (Math.random() < .5 ? 1 : .2) : p.l; cx.fillStyle = `hsla(${p.h},100%,${55 + 25 * p.l}%,${a})`; cx.beginPath(); cx.arc(p.x, p.y, 1.1 + p.l * 1.4, 0, 6.283); cx.fill(); }
+      const a = p.tw ? p.l * (Math.random() < .5 ? 1 : .2) : p.l; cx.strokeStyle = `hsla(${p.h},100%,${55 + 25 * p.l}%,${a})`; cx.lineWidth = 1.1 + p.l * 1.6; cx.beginPath(); cx.moveTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); cx.lineTo(p.x, p.y); cx.stroke(); }
   }
   function staticSky() { cx.clearRect(0, 0, W, H); for (const s of stars) { cx.fillStyle = "rgba(255,240,225,.5)"; cx.fillRect(s.x, s.y, s.r, s.r); } }
   function start() { if (on) return; on = true; document.body.classList.add("nye");
@@ -2238,6 +2256,45 @@ function cdUpdate() {
 setInterval(cdUpdate, 1000);
 function nyCheck() { const show = !!$("#view [data-cd]"); show ? NYFX.start() : NYFX.stop(); show && cdUpdate(); }
 new MutationObserver(nyCheck).observe($("#view"), { childList: true }); setTimeout(nyCheck, 0);
+/* ── Nieuwjaarsscherm: om 00:00 (of bij de eerste keer openen in de eerste week) één keer per toestel ── */
+const NY_KEY = "ny2027-gezien", NY_PREVIEW = /[?&]nieuwjaar\b/.test(location.search);
+function nyShow() {
+  if ($(".ny")) return;
+  if (!NY_PREVIEW) { try { if (localStorage.getItem(NY_KEY)) return; localStorage.setItem(NY_KEY, "1"); } catch (e) {} }
+  const me = LV && LV.me, team = me && (LV.teams || []).find(t => t.id === me.team_id);
+  const first = me && me.name ? esc(String(me.name).split(" ")[0]) : "";
+  const line = team && team.charity ? `${first ? `Veel succes, <b>${first}</b>! ` : ""}Jij loopt voor <b>${esc(team.charity)}</b>.` : `31 dagen, 2 teams, 2 goede doelen.`;
+  document.body.insertAdjacentHTML("beforeend", `<div class="ny" role="dialog" aria-modal="true" aria-labelledby="ny-h"><canvas aria-hidden="true"></canvas><div class="ny-in">
+    <p class="ny-k">Arrowline Stappenchallenge</p><div class="ny-y" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+    <h2 class="ny-h" id="ny-h">Gelukkig nieuwjaar!</h2><p class="ny-p">Vanaf nu telt elke stap. ${line}</p>
+    <button class="btn" type="button" data-ny="go">Laten we lopen! →</button></div></div>`);
+  const el = $(".ny"), cv = el.querySelector("canvas"), cx = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, raf = 0, last = 0, next = 0, rk = [], sp = [];
+  const HUES = [8, 28, 45, 330, 200, 280, 140, 52];
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener("resize", size);
+  const launch = (x) => rk.push({ x: x != null ? x : W * (.1 + Math.random() * .8), y: H + 10, vx: (Math.random() - .5) * 1.4, vy: -(H * .012 + Math.random() * H * .004 + 6), h: HUES[Math.random() * HUES.length | 0], ty: H * (.08 + Math.random() * .36) });
+  const burst = (r) => { const n = 110 + (Math.random() * 80 | 0), v0 = 2.8 + Math.random() * 3.2, ring = Math.random() < .3, h2 = HUES[Math.random() * HUES.length | 0];
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.random() * .08, v = ring ? v0 : v0 * (.3 + Math.random() * .8); sp.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: .007 + Math.random() * .009, h: Math.random() < .5 ? r.h : h2, tw: Math.random() < .3 }); }
+    sp.length > 3000 && sp.splice(0, sp.length - 3000); };
+  const frame = (t) => { raf = requestAnimationFrame(frame); const dt = Math.min(3, (t - (last || t)) / 16.7); last = t;
+    cx.globalCompositeOperation = "source-over"; cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = "lighter"; cx.lineCap = "round";
+    if (t > next) { launch(); Math.random() < .7 && launch(); next = t + 260 + Math.random() * 420; }
+    for (let i = rk.length - 1; i >= 0; i--) { const r = rk[i]; r.x += r.vx * dt; r.y += r.vy * dt; r.vy += .12 * dt; cx.strokeStyle = `hsla(${r.h},100%,78%,.9)`; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(r.x - r.vx * 1.5, r.y - r.vy * 1.5); cx.lineTo(r.x, r.y); cx.stroke(); if (r.y <= r.ty || r.vy >= -.5) { burst(r); rk.splice(i, 1); } }
+    for (let i = sp.length - 1; i >= 0; i--) { const p = sp[i]; p.vx *= .985; p.vy = p.vy * .985 + .045 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= p.d * dt; if (p.l <= 0) { sp.splice(i, 1); continue; }
+      cx.strokeStyle = `hsla(${p.h},100%,${55 + 25 * p.l}%,${p.tw ? p.l * (Math.random() < .5 ? 1 : .2) : p.l})`; cx.lineWidth = 1.2 + p.l * 1.8; cx.beginPath(); cx.moveTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); cx.lineTo(p.x, p.y); cx.stroke(); } };
+  if (!calm) { [.2, .5, .8].forEach((f, i) => setTimeout(() => launch(W * f), 300 + i * 250)); raf = requestAnimationFrame(frame); }
+  const close = () => { el.classList.add("ny-out"); setTimeout(() => { cancelAnimationFrame(raf); removeEventListener("resize", size); el.remove(); }, 450); };
+  el.addEventListener("click", e => { if (e.target.closest("[data-ny]")) close(); });
+  addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); removeEventListener("keydown", k); } });
+  setTimeout(() => el.querySelector("[data-ny]") && el.querySelector("[data-ny]").focus(), 2200);
+}
+function nyCheckTime(n) { const now = Date.now(); if (!(NY_PREVIEW || (now >= NY_AT && now < NY_AT + 7 * 864e5))) return;
+  if (LV.user && !LV.loaded && (n || 0) < 6) return setTimeout(() => nyCheckTime((n || 0) + 1), 700);   // even wachten op naam en team
+  nyShow(); }
+if (Date.now() < NY_AT) setTimeout(nyCheckTime, NY_AT - Date.now() + 300);          // app open om middernacht: dan precies om 00:00
+document.addEventListener("visibilitychange", () => { if (!document.hidden) nyCheckTime(); });
+setTimeout(nyCheckTime, 1200);
 function viewSignup() {
   const T = liveTeams(), S = LV.su, sel = S.team != null ? S.team : LV.me ? LV.me.team_id : null, nm = S.name != null ? S.name : LV.me ? LV.me.name : nameFromEmail(LV.user.email);
   if (!T.length) return `<div class="view"><header class="head"><div><p class="kicker">Aanmelden</p><h1>Nog even geduld</h1><p class="lede">De teams worden nog aangemaakt. Kom later terug, je krijgt bericht.</p></div></header></div>`;
