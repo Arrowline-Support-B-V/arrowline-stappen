@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Arrowline Stappen">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="config.js"></script>
+<script src="i18n-en.js"></script>
 <script src="vendor/supabase.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -75,7 +76,11 @@ h3{font-size:1.1rem;line-height:1.25;letter-spacing:-.015em}
 .top-in{max-width:1320px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;gap:40px}
 .brand{display:block;text-decoration:none;color:var(--arrow);flex:none}
 .logo{display:block;width:148px;height:auto;aspect-ratio:1000/267;fill:currentColor}
-.nav{display:flex;gap:4px;margin:0 auto 0 8px}
+.nav{display:flex;gap:4px;margin:0 0 0 8px}
+.lang{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair);flex:none}
+.lang button{border:0;background:none;font:inherit;font-weight:700;font-size:.78rem;letter-spacing:.04em;padding:6px 10px;border-radius:999px;color:var(--fg-2);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--white);color:var(--fg);box-shadow:inset 0 0 0 1px var(--hair-s)}
+body.nye .lang{box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}body.nye .lang button{color:rgba(255,244,237,.75)}body.nye .lang button[aria-pressed="true"]{background:rgba(255,255,255,.95);color:#28302D}
 .nav a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.975rem;letter-spacing:-.01em;color:var(--fg-2);transition:background .15s,color .15s}
 .nav a:hover{color:var(--fg);background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .nav a[aria-current="page"]{background:var(--white);color:var(--fg);box-shadow:inset 0 0 0 1px var(--hair-s)}
@@ -791,6 +796,20 @@ body.nye #fx{display:block}
 body.nye .top,body.nye::before{background:transparent}
 body.nye .main,body.nye .foot{position:relative;z-index:1}
 body.nye .foot{display:none}
+/* Installatie-pop-up (PWA) */
+.pwa{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:70;max-width:460px;margin:0 auto;background:var(--white);border-radius:22px;box-shadow:0 0 0 1px var(--hair),0 18px 50px rgba(40,48,45,.22);padding:18px 18px 16px;animation:pwaIn .4s var(--ease) both}
+@keyframes pwaIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pwa-h{display:flex;gap:14px;align-items:center}
+.pwa-h img{width:52px;height:52px;border-radius:13px;flex:none;box-shadow:0 0 0 1px var(--hair)}
+.pwa-h b{display:block;font-size:1.05rem;line-height:1.25}
+.pwa p{margin:10px 0 0;font-size:.9375rem;color:var(--fg-2);line-height:1.45}
+.pwa .pwa-step{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#F6F2F0;font-size:.9375rem;font-weight:600}
+.pwa .pwa-step svg{width:20px;height:20px;flex:none;stroke:#0A84FF;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pwa .pwa-step em{font-style:normal;background:#fff;border-radius:8px;padding:2px 8px;box-shadow:0 0 0 1px var(--hair)}
+.pwa-act{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
+.pwa-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:none;font-size:1.3rem;line-height:1;color:var(--fg-2);cursor:pointer}
+@media (min-width:900px){.pwa{bottom:24px;right:24px;left:auto;width:420px}}
+@media (prefers-reduced-motion:reduce){.pwa{animation:none}}
 body.nye .lv-login{flex-direction:column;align-items:center;padding-top:8px}
 body.nye .lv-card{box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
 .cd{text-align:center;color:#fff4ed;margin:0 0 26px;width:min(620px,100%)}
@@ -850,6 +869,7 @@ html.live .demo-scale{display:none}
     <a href="#route" data-nav="route">Route</a>
     <a href="#regels" data-nav="regels">Spelregels</a>
   </nav>
+  <div class="lang" role="group" aria-label="Taal / Language" data-no-i18n><button type="button" data-setlang="nl" aria-label="Nederlands">NL</button><button type="button" data-setlang="en" aria-label="English">EN</button></div>
   <a class="me" href="#profile" data-nav="profile" aria-label="Jouw profiel"><span data-me-av></span><span class="me-name">Sanne</span></a>
 </div></header>
 <main class="main" id="view" tabindex="-1"></main>
@@ -870,7 +890,7 @@ html.live .demo-scale{display:none}
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const LOC = "nl-NL";
+const LOC = "nl-NL", DLOC = window.APP_LANG === "en" ? "en-GB" : "nl-NL";   // getallen blijven Nederlands, datums in de gekozen taal
 const fmt = n => Math.round(n).toLocaleString(LOC);
 const fmt1 = n => n.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -885,8 +905,8 @@ const TIERS = [[10000, 12499, 10], [12500, 14999, 12], [15000, 17499, 14], [1750
 const ptsFor = s => s < 10000 ? 0 : s < 12500 ? 10 : s < 15000 ? 12 : s < 17500 ? 14 : s < 20000 ? 16 : 13;
 const nextTier = s => s < 10000 ? { at: 10000, pts: 10 } : s < 12500 ? { at: 12500, pts: 12 } : s < 15000 ? { at: 15000, pts: 14 } : s < 17500 ? { at: 17500, pts: 16 } : null;
 const dayDate = n => new Date(Date.UTC(2027, 0, n));
-const dFmt = (n, o = { day: "numeric", month: "short" }) => dayDate(n).toLocaleDateString(LOC, { ...o, timeZone: "UTC" });
-const dFull = n => dayDate(n).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dFmt = (n, o = { day: "numeric", month: "short" }) => dayDate(n).toLocaleDateString(DLOC, { ...o, timeZone: "UTC" });
+const dFull = n => dayDate(n).toLocaleDateString(DLOC, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 let D = CFG.demoDay, DONE = D - 1;                     // today (day D) is still running: its points are provisional
 
 /* ───────── Routes: een rondje Nederland dat meegroeit met het aantal teams ───────── */
@@ -1803,9 +1823,9 @@ function viewRules() {
     <p class="callout">Boven de 20.000 stappen krijg je dus minpunten ten opzichte van de hoogste score. Zo houden we het fanatiek én leuk.</p></article>
   ${sec("4", "Teamscore", [`De teamscore is de optelsom van de punten van alle teamleden.`, `Elke dag tellen de punten van iedereen in het team bij elkaar op, plus de teambonus als iedereen ${fmt(CFG.min)}+ haalde.`, `Alle dagen samen bepalen de eindscore van het team.`])}
   ${sec("5", "Extra teambonus", [`Als alle teamleden op één dag minimaal ${fmt(CFG.min)} stappen halen, verdient het team +${CFG.bonus} bonuspunten.`, `Het team met de hoogste eindscore wint de challenge.`, `Alle teams zetten zich in voor hun eigen goede doel.`])}
-  ${sec("6", "Stappen doorgeven", [`Maak elke dag een screenshot van je stappenteller waarop de datum of dag en je aantal stappen goed zichtbaar zijn.`, `Upload die screenshot in de app. Wij controleren hem en voegen je stappen toe.`, `Alleen gecontroleerde stappen tellen mee. Geen screenshot of een onleesbare screenshot betekent 0 punten voor die dag.`, `<b>Echtheidscontrole:</b> elke screenshot wordt automatisch gecontroleerd op bewerkingen en op beelden die met AI zijn gemaakt. Een bewerkte of nagemaakte screenshot wordt afgekeurd.`, `<b>Betrapt?</b> Dan telt die screenshot niet en krijg je een waarschuwing, met een opmerking waar je niet trots op zult zijn. Alleen jij ziet die. Upload gewoon een echte screenshot, dan telt je dag alsnog mee.`, `Voorstel voor dit prototype: uploaden kan vanaf 18:00 op de dag zelf tot en met 23:59 op de dag erna.`])}
+  ${sec("6", "Stappen doorgeven", [`Maak elke dag een screenshot van je stappenteller waarop de datum of dag en je aantal stappen goed zichtbaar zijn.`, `Upload die screenshot in de app. Wij controleren hem en voegen je stappen toe.`, `Alleen gecontroleerde stappen tellen mee. Geen screenshot of een onleesbare screenshot betekent 0 punten voor die dag.`, `<b>Echtheidscontrole:</b> elke screenshot wordt automatisch gecontroleerd op bewerkingen en op beelden die met AI zijn gemaakt. Een bewerkte of nagemaakte screenshot wordt afgekeurd.`, `<b>Betrapt?</b> Dan telt die screenshot niet en krijg je een waarschuwing, met een opmerking waar je niet trots op zult zijn. Alleen jij ziet die. Upload gewoon een echte screenshot, dan telt je dag alsnog mee.`, LIVE ? `Vergeten? Je kunt een dag tot 3 dagen later nog doorgeven.` : `Voorstel voor dit prototype: uploaden kan vanaf 18:00 op de dag zelf tot en met 23:59 op de dag erna.`])}
   </div>
-  <article class="card block"><h2>Zo meedoen</h2><p class="muted" style="max-width:62ch">Kies vóór de start je team. Daarna staat je keuze vast. <a class="link" href="#aanmelden">Naar het inschrijfscherm</a></p></article></div>`;
+  ${LIVE ? "" : `<article class="card block"><h2>Zo meedoen</h2><p class="muted" style="max-width:62ch">Kies vóór de start je team. Daarna staat je keuze vast. <a class="link" href="#aanmelden">Naar het inschrijfscherm</a></p></article>`}</div>`;
 }
 
 function viewJoin() {
@@ -1999,7 +2019,7 @@ const LV = { sb: null, user: null, me: null, teams: [], ch: null, loaded: false,
   login: { step: "email", email: "", busy: false, msg: null }, su: { team: null, name: null, busy: false, msg: null }, flash: null };
 const todayISO = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam" }).format(new Date());
 const daysBetween = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
-const fmtISO = (iso, o) => new Date(iso + "T12:00:00Z").toLocaleDateString(LOC, { ...o, timeZone: "UTC" });
+const fmtISO = (iso, o) => new Date(iso + "T12:00:00Z").toLocaleDateString(DLOC, { ...o, timeZone: "UTC" });
 const liveTeams = () => LV.teams.map((t, i) => ({ ...t, members: t.members || 0, color: TEAM_STYLE[i % 12][0], shape: TEAM_STYLE[i % 12][1] }));
 const msgBox = m => m ? `<div class="lv-msg ${m.kind}" role="${m.kind === "err" ? "alert" : "status"}">${esc(m.text)}</div>` : "";
 const nameFromEmail = e => (e || "").split("@")[0].split(/[._-]+/).filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -2077,8 +2097,46 @@ function liveNav(key) {
     tb.style.gridTemplateColumns = `repeat(${pre ? 4 : 5},minmax(0,1fr))`; }
   if (tb) { tb.hidden = !LV.user; $$("[data-nav]", tb).forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); }
 }
-function lvRender(html, key) { activeMap && activeMap.destroy(); activeMap = null; $("#view").innerHTML = html; liveNav(key); refreshChrome();
+function lvRender(html, key) { activeMap && activeMap.destroy(); activeMap = null; $("#view").innerHTML = html; liveNav(key); refreshChrome(); if (typeof pwaMaybe === "function") { key === "dashboard" ? pwaMaybe() : pwaClose(); }
   const host = $(".map-host"); if (host && TEAMS.length) { const dash = host.dataset.map === "dash"; activeMap = createMap(host, { selected: state.mapTeam, initial: dash ? "team" : "route", wheel: !dash, touchPan: !dash, onSelect: id => selectTeam(id, false), onStop: id => { showPlace(id); } }); } }
+/* ── Installatie-pop-up: voor wie de app nog niet op het beginscherm heeft ── */
+const PWA = { evt: null };
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); PWA.evt = e; if ($(".pwa") && !$("[data-pwa=install]")) { pwaClose(); pwaShow(pwaKind()); } else pwaMaybe(); });
+addEventListener("appinstalled", () => { try { localStorage.setItem("pwa-done", "1"); } catch (e) {} pwaClose(); });
+const pwaStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function pwaKind() {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) return /CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|LinkedInApp|Outlook/.test(ua) ? "ios-other" : "ios";
+  if (/Android/.test(ua)) return PWA.evt ? "android-prompt" : "android";
+  return PWA.evt ? "desktop-prompt" : null;                     // op een computer alleen als de browser het zelf aanbiedt
+}
+function pwaMaybe() {
+  if (!LIVE || !LV.user || pwaStandalone() || $(".pwa")) return;
+  const h = (location.hash || "#dashboard").slice(1).split(/[&=]/)[0] || "dashboard"; if (h !== "dashboard") return;
+  try { if (localStorage.getItem("pwa-done") || Date.now() < +(localStorage.getItem("pwa-later") || 0)) return; } catch (e) {}
+  const k = pwaKind(); if (!k) return;
+  clearTimeout(PWA.t); PWA.t = setTimeout(() => pwaShow(k), 1500);
+}
+function pwaShow(k) {
+  if ($(".pwa") || pwaStandalone()) return;
+  const share = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.5a1 1 0 0 0-1-1h-2"/></svg>`;
+  const step = k === "ios" ? `<div class="pwa-step"><span>Tik onderin op</span>${share}<em>Deel</em><span>en kies</span><em>Zet op beginscherm</em></div>`
+    : k === "ios-other" ? `<p>Open deze pagina eerst in Safari, dan kun je hem op je beginscherm zetten.</p>`
+    : k === "android" ? `<div class="pwa-step"><span>Tik rechtsboven op ⋮ en kies</span><em>App installeren</em></div><p>Op Android kun je daarna ook een screenshot delen naar de app.</p>`
+    : k === "android-prompt" ? `<p>Op Android kun je daarna ook een screenshot delen naar de app.</p>` : "";
+  const btn = /prompt$/.test(k) ? `<button class="btn" type="button" data-pwa="install">Installeren</button>` : "";
+  document.body.insertAdjacentHTML("beforeend", `<div class="pwa" role="dialog" aria-labelledby="pwa-t"><button class="pwa-x" type="button" data-pwa="later" aria-label="Sluiten">×</button>
+    <div class="pwa-h"><img src="icons/icon-192.png" alt=""><div><b id="pwa-t">Zet de app op je telefoon</b></div></div>
+    <p>Dan open je de Stappenchallenge met één tik vanaf je beginscherm, net als een gewone app.</p>${step}
+    <div class="pwa-act"><button class="btn ghost" type="button" data-pwa="later">Later</button>${btn}</div></div>`);
+}
+function pwaClose() { const p = $(".pwa"); p && p.remove(); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-pwa]"); if (!b) return;
+  if (b.dataset.pwa === "install" && PWA.evt) { const ev = PWA.evt; PWA.evt = null; pwaClose(); ev.prompt(); try { const r = await ev.userChoice; if (r && r.outcome === "accepted") localStorage.setItem("pwa-done", "1"); else localStorage.setItem("pwa-later", String(Date.now() + 2 * 864e5)); } catch (x) {} return; }
+  try { localStorage.setItem("pwa-later", String(Date.now() + 2 * 864e5)); } catch (x) {}   // twee dagen niet meer vragen
+  pwaClose();
+});
 let lvFirst = true;
 async function liveRoute() {
   const h = (location.hash || "#dashboard").slice(1).split(/[&=]/)[0] || "dashboard", prevScroll = lvFirst;
@@ -2366,7 +2424,7 @@ function viewLiveAdmin() {
         <div class="lv-qact"><button class="btn" type="button" data-lv="qok" data-v="${i}">Goedkeuren</button>
           <label class="sr-only" for="q-rs-${i}">Reden van afkeuren</label><select id="q-rs-${i}" class="lv-qreason">${REJECT_REASONS.map(x => `<option>${esc(x)}</option>`).join("")}</select><button class="btn ghost" type="button" data-lv="qno" data-v="${i}">Afkeuren</button></div></div></article>`; }).join("");
   const rec = LC.recent || [], ppl = LC.ppl || [], flash = LC.flash; LC.flash = null;
-  const recent = rec.length ? rec.map((r, i) => `<div class="lv-arow"><span><b class="sb">${esc(r.name)}</b> · ${esc(lvDayShort(r.day))} ${chip(r.status || "none")}<small class="muted" style="display:block">${r.action === "approve" ? `Goedgekeurd: ${fmt(r.steps || 0)} stappen` : `Afgekeurd: ${esc(r.reason || "")}`} · ${esc(new Date(r.at).toLocaleString(LOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</small></span><button class="btn ghost" type="button" data-lv="qrevert" data-v="${i}"${r.status === "pending" ? " disabled" : ""}>Terugdraaien</button></div>`).join("") : `<p class="muted">Nog niets beoordeeld.</p>`;
+  const recent = rec.length ? rec.map((r, i) => `<div class="lv-arow"><span><b class="sb">${esc(r.name)}</b> · ${esc(lvDayShort(r.day))} ${chip(r.status || "none")}<small class="muted" style="display:block">${r.action === "approve" ? `Goedgekeurd: ${fmt(r.steps || 0)} stappen` : `Afgekeurd: ${esc(r.reason || "")}`} · ${esc(new Date(r.at).toLocaleString(DLOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</small></span><button class="btn ghost" type="button" data-lv="qrevert" data-v="${i}"${r.status === "pending" ? " disabled" : ""}>Terugdraaien</button></div>`).join("") : `<p class="muted">Nog niets beoordeeld.</p>`;
   const people = ppl.length ? ppl.map((p, i) => { const t = TEAMS.find(x => x.id === p.team_id), stuck = p.linked && p.missing >= 3;
     return `<div class="lv-arow${p.active ? "" : " off"}"><span>${t ? mark(t, 18) + " " : ""}<b class="sb">${esc(p.name)}</b><small class="muted" style="display:block">${!p.linked ? "Nog nooit ingelogd · telt niet mee" : `${p.submitted} doorgegeven${p.missing ? ` · <span class="${stuck ? "warnc" : ""}">${p.missing} ${p.missing === 1 ? "dag" : "dagen"} niets</span>` : ""}${p.active ? "" : " · telt niet mee"}`}</small></span>${p.linked ? `<button class="btn ghost" type="button" data-lv="pactive" data-v="${i}">${p.active ? "Uit de telling" : "Weer laten meetellen"}</button>` : "<span></span>"}</div>`; }).join("") : `<p class="muted">Nog geen deelnemers.</p>`;
   return `<div class="view"><header class="head"><div><p class="kicker">Beheer · ${q.length} in de wachtrij</p><h1>Wachtrij</h1><p class="lede">Kijk altijd naar de screenshot zelf: de notitie en het getal komen van het toestel van de deelnemer en kunnen niet blind worden vertrouwd. Pas het aantal aan als het niet klopt, en keur goed of af.</p></div></header>${flash ? msgBox(flash) : ""}
@@ -2656,6 +2714,7 @@ if (LIVE) startLive(); else { renderFoot(); render(false); }
 })();
 
 </script>
+<script>document.querySelectorAll("[data-setlang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.setlang===(window.APP_LANG||"nl")));b.addEventListener("click",function(){if(b.dataset.setlang!==(window.APP_LANG||"nl"))setLang(b.dataset.setlang);});});</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
