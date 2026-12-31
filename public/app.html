@@ -2022,8 +2022,16 @@ function lvErr(e) {
   return "Er ging iets mis: " + t;
 }
 
-async function lvLoad() {
-  const [c, tm, me] = await Promise.all([LV.sb.from("challenge").select("*").limit(1), LV.sb.rpc("public_teams"), LV.sb.rpc("claim_registration")]);   // koppel het account aan de aanmelding (de organisatie deelt in)
+function lvLoad() {                                                   // één laadactie tegelijk, en nooit eindeloos "Even laden…"
+  if (LV.loadP && LV.loadFor === (LV.user && LV.user.id)) return LV.loadP;
+  LV.loadFor = LV.user && LV.user.id;
+  const t = new Promise((_, rej) => setTimeout(() => rej(new Error("Laden duurt te lang. Controleer je verbinding en probeer het opnieuw.")), 20000));
+  const p = LV.loadP = Promise.race([lvLoadOnce(), t]).finally(() => { if (LV.loadP === p) LV.loadP = null; });
+  return p;
+}
+async function lvLoadOnce() {
+  let [c, tm, me] = await Promise.all([LV.sb.from("challenge").select("*").limit(1), LV.sb.rpc("public_teams"), LV.sb.rpc("claim_registration")]);
+  if (me.error && (me.error.code === "23505" || me.status === 409)) me = await LV.sb.rpc("claim_registration");   // twee keer tegelijk gekoppeld: nog één keer   // koppel het account aan de aanmelding (de organisatie deelt in)
   const msg = me.error ? (me.error.message || "") : ""; LV.notReg = /Niet aangemeld/i.test(msg); LV.notAssigned = /Nog niet ingedeeld/i.test(msg); LV.closed = /gesloten/i.test(msg);
   const e = c.error || tm.error || (me.error && !LV.notReg && !LV.notAssigned && !LV.closed ? me.error : null); if (e) throw e;
   if (!c.data || !c.data.length) throw new Error("Challenge-instellingen ontbreken in de database");
@@ -2048,7 +2056,7 @@ async function startLive() {
   }
   LV.sb = window.supabase.createClient(CONF.supabaseUrl, CONF.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   try { const { data } = await LV.sb.auth.getSession(); LV.user = data.session ? data.session.user : null; } catch (e) { LV.user = null; }
-  LV.sb.auth.onAuthStateChange((ev, s) => { const u = s ? s.user : null; if ((u && u.id) !== (LV.user && LV.user.id)) { if (!u && LV.user && !LV.loggingOut) LV.login.msg = { kind: "err", text: "Je sessie is verlopen. Log opnieuw in." }; LV.loggingOut = false; LV.user = u; LV.loaded = false; LC.loaded = false; LC.queue = null; LV.me = null; liveRoute(); } });
+  LV.sb.auth.onAuthStateChange((ev, s) => setTimeout(() => { const u = s ? s.user : null; if ((u && u.id) !== (LV.user && LV.user.id)) { if (!u && LV.user && !LV.loggingOut) LV.login.msg = { kind: "err", text: "Je sessie is verlopen. Log opnieuw in." }; LV.loggingOut = false; LV.user = u; LV.loaded = false; LC.loaded = false; LC.queue = null; LV.me = null; liveRoute(); } }, 0));   // nooit Supabase aanroepen binnen de auth-callback: dat kan vastlopen
   liveRoute();
 }
 function liveNav(key) {
