@@ -2364,8 +2364,9 @@ function liveDayNow() { return Math.max(1, Math.min(LV.ch.days, dayNo(todayISO()
 async function lvLoadLive() {
   const today = todayISO(), y = isoOf(Math.max(1, liveDayNow() - 1));
   const r = await Promise.all([LV.sb.rpc("public_team_scores"), LV.sb.rpc("public_person_scores"), LV.sb.rpc("public_team_progress"), LV.sb.rpc("public_team_day_status", { p_day: y }),
-    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings"), LV.sb.rpc("public_avatars")]);
-  const e = r.find(x => x.error); if (e) throw e.error;
+    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings"), LV.sb.rpc("public_avatars"), LV.sb.rpc("public_participants")]);
+  const e = r.slice(0, 8).find(x => x.error); if (e) throw e.error;
+  LC.all = (r[8] && !r[8].error && r[8].data) || [];
   [LC.scores, LC.people, LC.prog, LC.status, LC.mine] = r.slice(0, 5).map(x => x.data || []); LC.admin = r[5].data === true; LC.warn = r[6].data || []; LC.avs = Object.fromEntries((r[7] && r[7].data || []).map(x => [x.participant_id, x.avatar]));
   D = liveDayNow(); DONE = Math.max(0, Math.min(D - 1, dayNo(today) - 1));
   TEAMS = LC.prog.map((p, i) => {
@@ -2449,11 +2450,19 @@ function viewLiveSteps() {
     <article class="card"><span class="eyebrow">Jouw dagen</span><div class="lv-hist">${hist.join("")}</div></article></div></div>`;
 }
 
+const firstName = n => { n = String(n || "").trim(); return /&/.test(n) ? n.replace(/\s+\S+$/, "") : n.split(/\s+/)[0]; };   // "Nick & Petra Tijsmans" → "Nick & Petra"
+function shortName(n) {                                             // voornaam; bij dubbele voornamen met eerste letter van de achternaam
+  const f = firstName(n), all = (LC.all && LC.all.length ? LC.all : LC.people || []).map(p => p.name);
+  const twins = all.filter(x => firstName(x).toLowerCase() === f.toLowerCase()).length > 1, rest = String(n).trim().split(/\s+/).slice(f.split(/\s+/).length);
+  return twins && rest.length ? `${f} ${rest[rest.length - 1][0].toUpperCase()}.` : f;
+}
 function viewLiveRank() {
   const rk = lvTeamRank();
   return `<div class="view"><header class="head"><div><p class="kicker">${DONE ? `Stand na dag ${DONE}` : "Nog geen afgeronde dag"}</p><h1>Ranglijst</h1><p class="lede">Alleen goedgekeurde stappen tellen. De punten van een dag tellen mee zodra die dag voorbij is.</p></div></header>
   <div class="cols2 block"><article class="card"><h2>Teams</h2>${rk.map(r => `<div class="mini-row${r.t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.t.n} deelnemers · ${fmt1(r.t.km)} km · ${r.t.bonusDays} bonusdagen</small></span><span class="km">${fmt1(r.t.score)} pnt</span></div>`).join("")}</article>
-    <article class="card"><h2>Individueel</h2>${LC.people.length ? LC.people.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${LC.avs && LC.avs[p.participant_id] != null ? av(LC.avs[p.participant_id], 28) : t ? mark(t, 24) : ""}<span class="nm">${esc(p.name)}<small class="muted" style="display:block;font-weight:400">${p.days_hit} van ${p.days_total} dagen 10.000+</small></span><span class="km">${p.points} pnt</span></div>`; }).join("") : `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`}</article></div></div>`;
+    <article class="card"><h2>Individueel</h2>${(() => { const pre = !LC.people.length, list = pre ? (LC.all || []).map(p => ({ rank: "–", participant_id: p.participant_id, name: p.name, team_id: p.team_id, points: 0 })).sort((a, b) => firstName(a.name).localeCompare(firstName(b.name), "nl")) : LC.people;
+      if (!list.length) return `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`;
+      return (pre ? `<p class="muted small" style="margin:-4px 0 8px">Nog geen afgeronde dag: iedereen begint op 0.</p>` : "") + list.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${LC.avs && LC.avs[p.participant_id] != null ? av(LC.avs[p.participant_id], 28) : t ? mark(t, 24) : ""}<span class="nm">${esc(shortName(p.name))}<small class="muted" style="display:block;font-weight:400">${pre ? esc(t ? t.name : "") : `${p.days_hit} van ${p.days_total} dagen 10.000+`}</small></span><span class="km">${p.points} pnt</span></div>`; }).join(""); })()}</article></div></div>`;
 }
 
 function viewFinal() {
