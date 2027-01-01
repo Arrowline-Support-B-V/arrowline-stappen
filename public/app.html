@@ -796,6 +796,7 @@ body.nye #fx{display:block}
 body.nye .top,body.nye::before{background:transparent}
 body.nye .main,body.nye .foot{position:relative;z-index:1}
 body.nye .foot{display:none}
+.info-h{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px}.info-h .eyebrow{padding:0}.info{position:relative}.info summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--fg-2);color:var(--fg-2);font:700 .8rem/1 Georgia,serif;font-style:italic}.info summary::-webkit-details-marker{display:none}.info[open] summary{background:var(--fg);color:#fff;box-shadow:none}.info-pop{position:absolute;right:0;top:32px;z-index:30;width:min(340px,80vw);background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px var(--hair),0 14px 40px rgba(40,48,45,.18);font-size:.875rem;line-height:1.45;color:var(--fg)}.info-pop p{margin:4px 0 10px}.info-pop ul{margin:0 0 10px;padding-left:18px}.info-pop li{margin:2px 0}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:#F6F2F0;gap:2px}.seg button{border:0;background:none;font:inherit;font-size:.8125rem;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--fg-2);cursor:pointer}.seg button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 0 0 1px var(--hair)}
 .admin-fab{display:none}
 @media (max-width:899px){.admin-fab{display:inline-flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:66;padding:10px 16px 10px 12px;border-radius:999px;background:#28302D;color:#fff;font-weight:700;font-size:.875rem;text-decoration:none;box-shadow:0 8px 24px rgba(40,48,45,.3)}.admin-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.admin-fab[hidden]{display:none}}
@@ -1761,11 +1762,18 @@ function mapDetail(t) {
     <p><a class="link" href="#team-${t.id}">Open teampagina</a></p></div>`;
 }
 const placeRows = () => DEST.filter(d => d.id !== "finish").map(d => { const i = DEST.indexOf(d), days = TEAMS.map(t => t.arrive[i]).filter(Boolean); return `<button class="pick pl" data-action="pickplace" data-v="${d.id}" aria-pressed="${state.place === d.id}"><span class="pos">${i + 1}</span><span>${esc(d.name)}</span><span class="km">${fmt1(d.cum)} km</span></button>`; }).join("");
+function kmInfo() {                                                // ⓘ bij de kilometers: hoe en waarom
+  const ex = TEAMS.filter(t => t.steps != null && t.n).map(t => `<li><b>${esc(t.name)}</b>: ${fmt(t.steps)} stappen ÷ ${t.n} teamleden × 0,75 m = <b>${fmt1(t.km)} km</b></li>`).join("");
+  return `<details class="info"><summary aria-label="Hoe worden de kilometers berekend?"><span aria-hidden="true">i</span></summary><div class="info-pop">
+    <b>Hoe berekenen we dit?</b><p>Elk team staat op de kaart op de afstand die zijn teamleden <b>gemiddeld</b> liepen: alle goedgekeurde stappen van het team, gedeeld door het aantal teamleden, keer 0,75 meter per stap.</p>${ex ? `<ul>${ex}</ul>` : ""}
+    <b>Waarom het gemiddelde?</b><p>Zo spelen grote en kleine teams eerlijk tegen elkaar. En de route past precies in januari: loopt een team gemiddeld 15.000 stappen per persoon per dag, dan is het op 31 januari terug in Beverwijk. Met alle stappen opgeteld zou een team de hele ronde al op dag één lopen.</p>
+    <p class="small muted">Wie nog niets heeft doorgegeven, telt mee als 0. Hoe meer teamleden hun stappen doorgeven, hoe verder het team komt.</p></div></details>`;
+}
 function viewMap() {
   const t = teamById(state.mapTeam);
   return `<div class="view"><header class="head compact"><div><p class="kicker">Live kaart · dag ${D}</p><h1>${N_TEAMS} teams. Eén ronde door Nederland.</h1></div><p class="lede" style="margin:0">Kies een team, of tik op een plaats voor weetjes.</p></header>
   <div class="map-page"><div class="map-host" data-map="full"><div class="map-ui map-chip">${esc(ROUTE_INFO.name)} <span>${fmt2(ROUTE_KM)} km · start en finish in Beverwijk</span></div>${mapCtl()}<div class="map-ui map-place" data-place hidden></div><div class="map-ui map-cap" data-caption>${mapCaption(t)}</div></div>
-  <aside class="map-side"><div class="card" data-map-place-side hidden></div><div class="card" data-map-detail>${mapDetail(t)}</div><div class="card" style="padding:14px 16px"><div role="group" aria-label="Teams">${rankTeams().map(mapTeamRow).join("")}</div></div>
+  <aside class="map-side"><div class="card" data-map-place-side hidden></div><div class="card" data-map-detail>${mapDetail(t)}</div><div class="card" style="padding:14px 16px"><div class="info-h"><span class="eyebrow">Teams op de kaart</span>${kmInfo()}</div><div role="group" aria-label="Teams">${rankTeams().map(mapTeamRow).join("")}</div></div>
     <div class="card" style="padding:14px 16px"><span class="eyebrow" style="padding:4px 14px 8px;display:block">Plaatsen op de route</span><div class="placelist" role="group" aria-label="Plaatsen">${placeRows()}</div></div></aside></div></div>`;
 }
 
