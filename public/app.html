@@ -796,6 +796,7 @@ body.nye #fx{display:block}
 body.nye .top,body.nye::before{background:transparent}
 body.nye .main,body.nye .foot{position:relative;z-index:1}
 body.nye .foot{display:none}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:#F6F2F0;gap:2px}.seg button{border:0;background:none;font:inherit;font-size:.8125rem;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--fg-2);cursor:pointer}.seg button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 0 0 1px var(--hair)}
 .admin-fab{display:none}
 @media (max-width:899px){.admin-fab{display:inline-flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:66;padding:10px 16px 10px 12px;border-radius:999px;background:#28302D;color:#fff;font-weight:700;font-size:.875rem;text-decoration:none;box-shadow:0 8px 24px rgba(40,48,45,.3)}.admin-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.admin-fab[hidden]{display:none}}
 .tm-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px 56px}.tm-n{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:#F6F2F0;font-size:.8125rem;font-weight:600;color:var(--fg)}.tm-n:not(:has(.av)){padding-left:10px}.tm-n.me{background:#FBE3E1;color:#B3261E}.tm-n .av{flex:none}
@@ -1165,7 +1166,7 @@ const walkData = () => WALKP || (WALKP = Promise.all(["./data/route-legs.json", 
 const walkStops = people => Math.max(4, Math.min(16, Math.round(3 + people / 3)));
 function polyDec(p) { const o = []; let i = 0, la = 0, ln = 0; while (i < p.length) { for (let k = 0; k < 2; k++) { let sh = 0, r = 0, b; do { b = p.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); const d = r & 1 ? ~(r >> 1) : r >> 1; if (k) ln += d; else la += d; } o.push([ln / 1e5, la / 1e5]); } return o; }
 function setWalkRoute(data, days, people) {
-  if (!data) return false; const [L, T] = data, d = Math.max(5, Math.min(40, days)), n = walkStops(people), ids = T.routes[d + "_" + n];
+  if (!data) return false; const [L, T] = data, d = Math.max(5, Math.min(40, days)), n = walkStops(people), ids = T.routes[d + "_" + n] && [...T.routes[d + "_" + n]].reverse();   // rechtsom: eerst landinwaarts, via de kust terug
   if (!ids || !ids.every(id => PL[id])) return false;
   const seq = ["beverwijk", ...ids, "beverwijk"], way = ["beverwijk", ...ids].map(id => ({ ...PL[id], minK: 0, hidden: false })), pts = [], cum = []; let acc = 0;
   for (let i = 1; i < seq.length; i++) {
@@ -1745,7 +1746,7 @@ function viewDashboard() {
   <article class="card bonus"><span class="eyebrow">Teambonus · dag ${DONE}</span><h2 class="sub-h">${esc(t.name)}</h2><p class="big">${t.inLast}<span class="of">van ${t.members.length} op ${fmt(CFG.min)}+</span></p>${ribs(t.inLast, { target: t.members.length, cap: t.members.length, size: "md" })}
     <div class="bstats"><div><b>${t.inLast}</b><span>op ${fmt(CFG.min)}+</span></div><div><b>${t.okLast - t.inLast}</b><span>onder ${fmt(CFG.min)}</span></div><div><b>${t.pendLast}</b><span>in behandeling</span></div><div><b>${t.missLast}</b><span>niet ingediend</span></div></div>
     <p class="small muted" style="margin-top:auto;padding-top:18px">${open || t.okLast > t.inLast ? `De bonus van +${CFG.bonus} telt alleen als iedereen gecontroleerd is en minstens ${fmt(CFG.min)} stappen heeft.` : `Iedereen heeft ${fmt(CFG.min)}+: +${CFG.bonus} bonuspunten.`}</p></article>
-  <article class="card rank"><span class="eyebrow">Stand na dag ${DONE}</span>${rows.slice(0, 5).map(row).join("")}${my.rank > 5 ? `<div class="gap-row">···</div>${row(my)}` : ""}
+  <article class="card rank"><span class="eyebrow">Live stand</span>${rows.slice(0, 5).map(row).join("")}${my.rank > 5 ? `<div class="gap-row">···</div>${row(my)}` : ""}
     <p class="small muted" style="margin-top:18px">Individueel sta je ${ord(pr.rank)} van de ${PEOPLE.length}, met ${fmt(ME.points)} punten en ${ME.hit} van ${DONE} dagen gehaald. <a class="link" href="#leaderboard">Volledige ranglijst</a></p>
     <hr class="rule"><p class="small"><span class="eyebrow" style="display:block;margin-bottom:6px">Volgende plaats</span><b class="sb">${esc(li.next.name)}</b> · nog ${fmt1(li.toGo)} km${eta ? `, ongeveer ${eta} ${eta === 1 ? "dag" : "dagen"} bij ${fmt1(t.pace)} km per dag` : ""}. <a class="link" href="#route">Weetjes over de plaatsen</a></p></article></div>`;
 }
@@ -2469,11 +2470,13 @@ function teamMembers(id) {                                          // voornamen
 }
 function viewLiveRank() {
   const rk = lvTeamRank();
-  return `<div class="view"><header class="head"><div><p class="kicker">${DONE ? `Stand na dag ${DONE}` : "Nog geen afgeronde dag"}</p><h1>Ranglijst</h1><p class="lede">Alleen goedgekeurde stappen tellen. De punten van een dag tellen mee zodra die dag voorbij is.</p></div></header>
+  return `<div class="view"><header class="head"><div><p class="kicker">Live stand · dag ${Math.max(1, D)}</p><h1>Ranglijst</h1><p class="lede">Alleen goedgekeurde stappen tellen, direct na goedkeuring. De teambonus komt erbij zodra de dag voorbij is.</p></div></header>
   <div class="cols2 block"><article class="card"><h2>Teams</h2>${rk.map(r => `<div class="mini-row${r.t.id === LV.me.team_id ? " me" : ""}"><span class="pos">${r.rank}</span>${mark(r.t, 28)}<span class="nm">${esc(r.t.name)}<small class="muted" style="display:block;font-weight:400">${r.t.n} deelnemers · ${fmt1(r.t.km)} km · ${r.t.bonusDays} bonusdagen</small></span><span class="km">${fmt1(r.t.score)} pnt</span></div>${teamMembers(r.t.id)}`).join("")}</article>
-    <article class="card"><h2>Individueel</h2>${(() => { const pre = !LC.people.length, list = pre ? (LC.all || []).map(p => ({ rank: "–", participant_id: p.participant_id, name: p.name, team_id: p.team_id, points: 0 })).sort((a, b) => firstName(a.name).localeCompare(firstName(b.name), "nl")) : LC.people;
-      if (!list.length) return `<p class="muted">Na de eerste afgeronde dag verschijnt hier de individuele stand.</p>`;
-      return (pre ? `<p class="muted small" style="margin:-4px 0 8px">Nog geen afgeronde dag: iedereen begint op 0.</p>` : "") + list.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${LC.avs && LC.avs[p.participant_id] != null ? av(LC.avs[p.participant_id], 28) : t ? mark(t, 24) : ""}<span class="nm">${esc(shortName(p.name))}<small class="muted" style="display:block;font-weight:400">${pre ? esc(t ? t.name : "") : `${p.days_hit} van ${p.days_total} dagen 10.000+`}</small></span><span class="km">${p.points} pnt</span></div>`; }).join(""); })()}</article></div></div>`;
+    <article class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Individueel</h2><div class="seg" role="group" aria-label="Sorteren"><button type="button" data-lv="indsort" data-v="points" aria-pressed="${LC.indSort !== "steps"}">Punten</button><button type="button" data-lv="indsort" data-v="steps" aria-pressed="${LC.indSort === "steps"}">Meeste stappen</button></div></div>${(() => { const bySteps = LC.indSort === "steps", pre = !LC.people.length;
+      let list = pre ? (LC.all || []).map(p => ({ rank: "–", participant_id: p.participant_id, name: p.name, team_id: p.team_id, points: 0, steps: 0 })).sort((a, b) => firstName(a.name).localeCompare(firstName(b.name), "nl")) : LC.people.slice();
+      if (!list.length) return `<p class="muted">Na de eerste goedgekeurde dag verschijnt hier de individuele stand.</p>`;
+      if (bySteps && !pre) { list.sort((a, b) => (b.steps || 0) - (a.steps || 0) || firstName(a.name).localeCompare(firstName(b.name), "nl")); let r = 0, prev = null; list = list.map((p, k) => { if (p.steps !== prev) { r = k + 1; prev = p.steps; } return { ...p, rank: r }; }); }
+      return list.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${LC.avs && LC.avs[p.participant_id] != null ? av(LC.avs[p.participant_id], 28) : t ? mark(t, 24) : ""}<span class="nm">${esc(shortName(p.name))}<small class="muted" style="display:block;font-weight:400">${esc(t ? t.name : "")}${pre ? "" : ` · ${p.days_hit} van ${p.days_total} dagen 10.000+`}</small></span><span class="km" style="text-align:right;line-height:1.25">${bySteps ? `${fmt(p.steps || 0)}<small class="muted" style="display:block;font-weight:400">${p.points} pnt</small>` : `${p.points} pnt<small class="muted" style="display:block;font-weight:400">${fmt(p.steps || 0)} stappen</small>`}</span></div>`; }).join(""); })()}</article></div></div>`;
 }
 
 function viewFinal() {
@@ -2781,6 +2784,7 @@ document.addEventListener("click", async e => {
       const { data, error } = await LV.sb.auth.verifyOtp({ token_hash: LINK.token_hash, type: LINK.type === "magiclink" ? "email" : LINK.type });
       LV.login.busy = false; if (error) { LV.login.msg = { kind: "err", text: "Deze link is al gebruikt of verlopen. Vraag een nieuwe code aan." }; liveRoute(); break; }
       LINK.token_hash = null; LV.user = data.user || (data.session && data.session.user); LV.loaded = false; liveRoute(); break; }
+    case "indsort": LC.indSort = v === "steps" ? "steps" : "points"; LC.quiet = true; liveRoute(); break;
     case "linkcancel": LINK.token_hash = null; LV.login = { step: "email", email: "", busy: false, msg: null }; liveRoute(); break;
     case "logout": LV.loggingOut = true; await LV.sb.auth.signOut(); LV.user = null; LV.me = null; LV.loaded = false; LC.loaded = false; LC.queue = null; location.hash = "#dashboard"; liveRoute(); break;
     case "retry": LV.loaded = false; LC.loaded = false; liveRoute(); break;
@@ -2813,6 +2817,7 @@ if (LIVE) startLive(); else { renderFoot(); render(false); }
 
 </script>
 <script>document.querySelectorAll("[data-setlang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.setlang===(window.APP_LANG||"nl")));b.addEventListener("click",function(){if(b.dataset.setlang!==(window.APP_LANG||"nl"))setLang(b.dataset.setlang);});});</script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{});});}).catch(()=>{}));
+  let had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return;}if(done)return;const busy=[...document.querySelectorAll('input[type=file]')].some(i=>i.files&&i.files.length);if(busy)return;done=true;location.reload();});}</script>
 </body>
 </html>
