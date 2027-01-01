@@ -796,6 +796,7 @@ body.nye #fx{display:block}
 body.nye .top,body.nye::before{background:transparent}
 body.nye .main,body.nye .foot{position:relative;z-index:1}
 body.nye .foot{display:none}
+.lv-note{border:2px solid #F23F3F;margin-bottom:18px}.lv-note-h{display:flex;gap:12px;align-items:center}.lv-note-i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#FBE3E1;color:#B3261E;font-size:1.2rem;flex:none}.lv-note-b{margin:12px 0 14px;font-size:1.05rem;line-height:1.5;white-space:normal}.lv-pbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lv-msgbox{padding:10px 0 14px}.lv-msgbox textarea{width:100%;margin-top:6px;border-radius:12px;border:1px solid var(--hair-s);padding:10px 12px;font:inherit;resize:vertical}.lv-msgs{margin:0 0 10px;padding-left:18px;color:var(--fg-2)}.lv-msgs li{margin:2px 0}
 .info-h{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 8px}.info-h .eyebrow{padding:0}.info{position:relative}.info summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--fg-2);color:var(--fg-2);font:700 .8rem/1 Georgia,serif;font-style:italic}.info summary::-webkit-details-marker{display:none}.info[open] summary{background:var(--fg);color:#fff;box-shadow:none}.info-pop{position:absolute;right:0;top:32px;z-index:30;width:min(340px,80vw);background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px var(--hair),0 14px 40px rgba(40,48,45,.18);font-size:.875rem;line-height:1.45;color:var(--fg)}.info-pop p{margin:4px 0 10px}.info-pop ul{margin:0 0 10px;padding-left:18px}.info-pop li{margin:2px 0}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:#F6F2F0;gap:2px}.seg button{border:0;background:none;font:inherit;font-size:.8125rem;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--fg-2);cursor:pointer}.seg button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 0 0 1px var(--hair)}
 .admin-fab{display:none}
@@ -2379,9 +2380,9 @@ function liveDayNow() { return Math.max(1, Math.min(LV.ch.days, dayNo(todayISO()
 async function lvLoadLive() {
   const today = todayISO(), y = isoOf(Math.max(1, liveDayNow() - 1));
   const r = await Promise.all([LV.sb.rpc("public_team_scores"), LV.sb.rpc("public_person_scores"), LV.sb.rpc("public_team_progress"), LV.sb.rpc("public_team_day_status", { p_day: y }),
-    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings"), LV.sb.rpc("public_avatars"), LV.sb.rpc("public_participants")]);
+    LV.sb.from("daily_steps").select("day,steps,status,reason").order("day"), LV.sb.rpc("is_admin"), LV.sb.rpc("my_warnings"), LV.sb.rpc("public_avatars"), LV.sb.rpc("public_participants"), LV.sb.rpc("my_messages")]);
   const e = r.slice(0, 8).find(x => x.error); if (e) throw e.error;
-  LC.all = (r[8] && !r[8].error && r[8].data) || [];
+  LC.all = (r[8] && !r[8].error && r[8].data) || []; LC.msgs = (r[9] && !r[9].error && r[9].data) || [];
   [LC.scores, LC.people, LC.prog, LC.status, LC.mine] = r.slice(0, 5).map(x => x.data || []); LC.admin = r[5].data === true; LC.warn = r[6].data || []; LC.avs = Object.fromEntries((r[7] && r[7].data || []).map(x => [x.participant_id, x.avatar]));
   D = liveDayNow(); DONE = Math.max(0, Math.min(D - 1, dayNo(today) - 1));
   TEAMS = LC.prog.map((p, i) => {
@@ -2397,6 +2398,10 @@ const lvMyTeam = () => TEAMS.find(t => t.id === LV.me.team_id) || TEAMS[0];
 const lvTeamRank = () => [...TEAMS].sort((a, b) => b.score - a.score || b.bonusDays - a.bonusDays || b.km - a.km).map((t, i) => ({ t, rank: i + 1 }));
 const chip = st => `<span class="lv-st ${st}">${ST_LABEL[st] || st}</span>`;
 
+function lvMessages() {                                            // persoonlijk bericht van de organisatie, alleen voor deze deelnemer
+  return (LC.msgs || []).map(m => `<article class="card lv-note" role="status"><div class="lv-note-h"><span class="lv-note-i" aria-hidden="true">✉</span><div><span class="eyebrow">Bericht van de organisatie</span><small class="muted" style="display:block">${esc(new Date(m.created_at).toLocaleString(DLOC, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</small></div></div>
+    <p class="lv-note-b">${esc(m.body).replace(/\n/g, "<br>")}</p><button class="btn ghost" type="button" data-lv="msgread" data-v="${m.id}">Gelezen</button></article>`).join("");
+}
 function viewLiveHome() {
   const t = lvMyTeam(), today = todayISO(), d = liveDayNow(), hr = +new Intl.DateTimeFormat("nl-NL", { hour: "numeric", timeZone: "Europe/Amsterdam" }).format(new Date());
   const greet = hr < 12 ? "Goedemorgen" : hr < 18 ? "Goedemiddag" : "Goedenavond", flash = LC.flash; LC.flash = null;
@@ -2410,7 +2415,7 @@ function viewLiveHome() {
   return `<div class="view"><header class="intro lv-intro"><div><p class="kicker">${esc(cap1(fmtISO(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })))} · dag ${d} van ${LV.ch.days}</p><h1>${greet}, ${esc(LV.me.name.split(" ")[0])}.</h1>
     <p class="lede">Je loopt mee in ${esc(t.name)}${t.charity ? `, voor ${esc(t.charity)}` : ""}. ${mr ? `Jullie staan ${mr.rank}e van ${rk.length}, ${esc(whereText(t.km))}.` : ""}</p></div>
     <div class="count"><b class="tn">${LV.ch.days - d}</b><span>${LV.ch.days - d === 1 ? "dag" : "dagen"} te gaan</span></div></header>
-  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in de teamscore, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${lvBusted()}
+  ${flash ? msgBox(flash) : ""}${LV.me.active === false ? `<div class="lv-msg err" role="alert">Je telt op dit moment niet mee in de teamscore, omdat je een tijd niets hebt doorgegeven. Geef je stappen weer door en laat het de organisatie weten, dan tel je weer mee.</div>` : ""}${lvBusted()}${lvMessages()}
   <div class="cols2 block">${act}
     <article class="card"><span class="eyebrow">Jouw stappen · laatste 7 dagen</span><div class="lv-days">${last7.join("")}</div><p class="small muted" style="margin-top:10px">Punten per goedgekeurde dag. “…” = in behandeling, “–” = niet doorgegeven.</p>
       <div class="kv" style="margin-top:14px"><div><span class="eyebrow">Jouw punten</span><b>${me ? me.points : 0}</b></div><div><span class="eyebrow">Dagen 10.000+</span><b>${me ? me.days_hit : 0}</b></div></div></article></div>
@@ -2515,15 +2520,23 @@ function viewLiveAdmin() {
   const rec = LC.recent || [], ppl = LC.ppl || [], flash = LC.flash; LC.flash = null;
   const recent = rec.length ? rec.map((r, i) => `<div class="lv-arow"><span><b class="sb">${esc(r.name)}</b> · ${esc(lvDayShort(r.day))} ${chip(r.status || "none")}<small class="muted" style="display:block">${r.action === "approve" ? `Goedgekeurd: ${fmt(r.steps || 0)} stappen` : `Afgekeurd: ${esc(r.reason || "")}`} · ${esc(new Date(r.at).toLocaleString(DLOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</small></span><button class="btn ghost" type="button" data-lv="qrevert" data-v="${i}"${r.status === "pending" ? " disabled" : ""}>Terugdraaien</button></div>`).join("") : `<p class="muted">Nog niets beoordeeld.</p>`;
   const people = ppl.length ? ppl.map((p, i) => { const t = TEAMS.find(x => x.id === p.team_id), stuck = p.linked && p.missing >= 3;
-    return `<div class="lv-arow${p.active ? "" : " off"}"><span>${t ? mark(t, 18) + " " : ""}<b class="sb">${esc(p.name)}</b><small class="muted" style="display:block">${!p.linked ? "Nog nooit ingelogd · telt niet mee" : `${p.submitted} doorgegeven${p.missing ? ` · <span class="${stuck ? "warnc" : ""}">${p.missing} ${p.missing === 1 ? "dag" : "dagen"} niets</span>` : ""}${p.active ? "" : " · telt niet mee"}`}</small></span>${p.linked ? `<button class="btn ghost" type="button" data-lv="pactive" data-v="${i}">${p.active ? "Uit de telling" : "Weer laten meetellen"}</button>` : "<span></span>"}</div>`; }).join("") : `<p class="muted">Nog geen deelnemers.</p>`;
+    return `<div class="lv-arow${p.active ? "" : " off"}"><span>${t ? mark(t, 18) + " " : ""}<b class="sb">${esc(p.name)}</b><small class="muted" style="display:block">${!p.linked ? "Nog nooit ingelogd · telt niet mee" : `${p.submitted} doorgegeven${p.missing ? ` · <span class="${stuck ? "warnc" : ""}">${p.missing} ${p.missing === 1 ? "dag" : "dagen"} niets</span>` : ""}${p.active ? "" : " · telt niet mee"}`}</small></span><span class="lv-pbtns"><button class="btn ghost" type="button" data-lv="pmsg" data-v="${i}" aria-expanded="${LC.msgFor === i}">Bericht</button>${p.linked ? `<button class="btn ghost" type="button" data-lv="pactive" data-v="${i}">${p.active ? "Uit de telling" : "Weer laten meetellen"}</button>` : ""}</span></div>${lvMsgBox(p, i)}`; }).join("") : `<p class="muted">Nog geen deelnemers.</p>`;
   return `<div class="view"><header class="head"><div><p class="kicker">Beheer · ${q.length} in de wachtrij</p><h1>Wachtrij</h1><p class="lede">Kijk altijd naar de screenshot zelf: de notitie en het getal komen van het toestel van de deelnemer en kunnen niet blind worden vertrouwd. Pas het aantal aan als het niet klopt, en keur goed of af.</p></div></header>${flash ? msgBox(flash) : ""}
   ${q.length ? `<div class="lv-queue">${rows}</div>` : `<article class="card"><h2>Niks te doen</h2><p class="muted">Alle inzendingen zijn beoordeeld.</p></article>`}
   <p style="margin-top:16px"><button class="btn ghost" type="button" data-lv="qreload">Vernieuwen</button></p>
   <div class="cols2 lv-adm"><article class="card"><h2>Recent beoordeeld</h2><p class="small muted" style="margin-bottom:8px">Vergissing? Terugdraaien zet de inzending terug in de wachtrij.</p>${recent}</article>
     <article class="card"><h2>Deelnemers</h2><p class="small muted" style="margin-bottom:8px">Alleen wie ingelogd heeft telt mee. Haal iemand die gestopt is uit de telling, zodat het team niet elke dag de bonus mist. Dit geldt voor de hele challenge.</p>${people}</article></div></div>`;
 }
+function lvMsgBox(p, i) {                                            // beheer: bericht aan één deelnemer, met de laatste berichten en of ze gelezen zijn
+  const mine = (LC.amsgs || []).filter(m => m.participant_id === p.participant_id).slice(0, 3);
+  const hist = mine.map(m => `<li>${esc(m.body.length > 80 ? m.body.slice(0, 80) + "…" : m.body)} <small class="muted">· ${esc(new Date(m.created_at).toLocaleString(DLOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))} · ${m.read_at ? "gelezen" : "nog niet gelezen"}</small></li>`).join("");
+  if (LC.msgFor !== i) return hist ? `<ul class="lv-msgs small">${hist}</ul>` : "";
+  return `<div class="lv-msgbox"><label for="pm-${i}" class="small">Bericht aan ${esc(p.name)}. Alleen ${esc(p.name.split(" ")[0])} ziet dit, bovenaan Home.</label><textarea id="pm-${i}" rows="3" maxlength="1000" placeholder="Bijv. Hoi! Je screenshot van gisteren was onleesbaar, wil je hem opnieuw uploaden?"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="button" data-lv="psend" data-v="${i}">Versturen</button><button class="btn ghost" type="button" data-lv="pmsg" data-v="${i}">Annuleren</button></div>${hist ? `<ul class="lv-msgs small">${hist}</ul>` : ""}</div>`;
+}
 async function lvLoadQueue() {
-  const [q, r, p] = await Promise.all([LV.sb.rpc("admin_queue"), LV.sb.rpc("admin_recent", { p_limit: 20 }), LV.sb.rpc("admin_participants")]);
+  const [q, r, p, mm] = await Promise.all([LV.sb.rpc("admin_queue"), LV.sb.rpc("admin_recent", { p_limit: 20 }), LV.sb.rpc("admin_participants"), LV.sb.rpc("admin_messages")]);
+  LC.amsgs = (mm && !mm.error && mm.data) || [];
   const error = q.error || r.error || p.error; LC.queue = q.error ? [] : q.data || []; LC.recent = r.data || []; LC.ppl = p.data || []; if (error) LC.flash = { kind: "err", text: lvErr(error) };
   if ((location.hash || "").startsWith("#beheer")) { liveRoute(); lvShots(); }
 }
@@ -2813,6 +2826,10 @@ document.addEventListener("click", async e => {
     case "qrevert": { const r = (LC.recent || [])[+v]; if (!r || LC.adminBusy) break;
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Terugdraaien"; } }, 4000); break; }
       await lvAdmin(b, () => LV.sb.rpc("admin_revert", { p_participant: r.participant_id, p_day: r.day }), `Teruggedraaid: ${r.name}, ${lvDayShort(r.day)} staat weer in de wachtrij.`); break; }
+    case "pmsg": LC.msgFor = LC.msgFor === +v ? null : +v; LC.quiet = true; await liveRoute(); LC.quiet = false; { const ta = $(`#pm-${v}`); if (ta) ta.focus(); } break;
+    case "psend": { const p = (LC.ppl || [])[+v], ta = $(`#pm-${v}`), body = ta ? ta.value.trim() : ""; if (!p || !body || LC.adminBusy) { if (ta) ta.focus(); break; }
+      LC.msgFor = null; await lvAdmin(b, () => LV.sb.rpc("admin_send_message", { p_participant: p.participant_id, p_body: body }), `Bericht verstuurd aan ${p.name}. Het staat bovenaan Home tot ${p.name.split(" ")[0]} op Gelezen tikt.`); break; }
+    case "msgread": { const id = +v; LC.msgs = (LC.msgs || []).filter(m => m.id !== id); const c = b.closest(".lv-note"); if (c) c.remove(); LV.sb.rpc("mark_message_read", { p_id: id }).then(() => {}, () => {}); break; }
     case "pactive": { const p = (LC.ppl || [])[+v]; if (!p || LC.adminBusy) break;
       if (p.active && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Zeker? Klik nogmaals"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = "Uit de telling"; } }, 4000); break; }
       await lvAdmin(b, () => LV.sb.rpc("admin_set_active", { p_participant: p.participant_id, p_active: !p.active }), p.active ? `${p.name} telt niet meer mee in de teamscore.` : `${p.name} telt weer mee.`); break; }
