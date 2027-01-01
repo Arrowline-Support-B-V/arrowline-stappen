@@ -802,7 +802,7 @@ body.nye .foot{display:none}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:#F6F2F0;gap:2px}.seg button{border:0;background:none;font:inherit;font-size:.8125rem;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--fg-2);cursor:pointer}.seg button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 0 0 1px var(--hair)}
 .admin-fab{display:none}
 @media (max-width:899px){.admin-fab{display:inline-flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:66;padding:10px 16px 10px 12px;border-radius:999px;background:#28302D;color:#fff;font-weight:700;font-size:.875rem;text-decoration:none;box-shadow:0 8px 24px rgba(40,48,45,.3)}.admin-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.admin-fab[hidden]{display:none}}
-.tm-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px 56px}.tm-n{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:#F6F2F0;font-size:.8125rem;font-weight:600;color:var(--fg)}.tm-n:not(:has(.av)){padding-left:10px}.tm-n.me{background:#FBE3E1;color:#B3261E}.tm-n .av{flex:none}
+.tm-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px 56px}.tm-n{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:#F6F2F0;font-size:.8125rem;font-weight:600;color:var(--fg)}.tm-n.me{background:#FBE3E1;color:#B3261E}.tm-n .av{flex:none}
 @media (max-width:600px){.tm-names{margin-left:0}}
 /* Nieuwjaarsscherm: één keer per toestel vanaf 1 januari 00:00 */
 .ny{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 75% at 50% 110%,#6a1a3c 0%,#2c1548 34%,#121a45 60%,#060a20 100%);color:#fff4ed;text-align:center;animation:nyIn .6s ease both}
@@ -2093,7 +2093,7 @@ async function lvLoadOnce() {
   // aantal ingedeelde aanmeldingen: ligt vast na het indelen, dus de route verandert niet als mensen later pas inloggen
   const people = (!rt.error && rt.data && rt.data.length ? rt.data : LV.teams).reduce((s, t) => s + (+t.members || 0), 0);
   if (!setWalkRoute(walk, LV.ch.days, people)) setRoute(N_TEAMS <= 3 ? "S" : N_TEAMS <= 7 ? "M" : "L");      // de route groeit mee met het aantal teams
-  try { const a = LV.me && LV.me.avatar != null ? LV.me.avatar : localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : (LV.user.id.charCodeAt(0) * 7 + LV.user.id.charCodeAt(1)) % AVATARS.length; } catch (e2) {}
+  try { const a = LV.me && LV.me.avatar != null ? LV.me.avatar : localStorage.getItem("av:" + LV.user.id); state.avatar = a != null ? +a : avHash(LV.me ? LV.me.id : LV.user.id); } catch (e2) {}
 }
 const LINK = (() => { try { const q = new URLSearchParams(location.search), th = q.get("token_hash"), ty = q.get("type");
   if (th && /^[A-Za-z0-9_-]{10,200}$/.test(th) && /^(email|magiclink|signup|invite|recovery|email_change)$/.test(ty || "email")) { history.replaceState(null, "", location.pathname + location.hash); return { token_hash: th, type: ty || "email" }; } } catch (e) {} return null; })();
@@ -2477,10 +2477,16 @@ function shortName(n) {                                             // voornaam;
   const twins = all.filter(x => firstName(x).toLowerCase() === f.toLowerCase()).length > 1, rest = String(n).trim().split(/\s+/).slice(f.split(/\s+/).length);
   return twins && rest.length ? `${f} ${rest[rest.length - 1][0].toUpperCase()}.` : f;
 }
+function avOf(pid) {                                                // gekozen avatar, of een vaste standaard per persoon (tot hij zelf kiest)
+  if (LC.avs && LC.avs[pid] != null) return LC.avs[pid];
+  if (LV.me && pid === LV.me.id && state.avatar != null) return state.avatar;
+  return avHash(pid);
+}
+function avHash(id) { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % AVATARS.length; }
 function teamMembers(id) {                                          // voornamen per team, onder de teamregel
   const m = (LC.all || []).filter(p => p.team_id === id).map(p => ({ id: p.participant_id, n: shortName(p.name) })).sort((a, b) => a.n.localeCompare(b.n, "nl"));
   if (!m.length) return "";
-  return `<div class="tm-names">${m.map(p => `<span class="tm-n${p.id === LV.me.id ? " me" : ""}">${LC.avs && LC.avs[p.id] != null ? av(LC.avs[p.id], 20) : ""}${esc(p.n)}</span>`).join("")}</div>`;
+  return `<div class="tm-names">${m.map(p => `<span class="tm-n${p.id === LV.me.id ? " me" : ""}">${av(avOf(p.id), 20)}${esc(p.n)}</span>`).join("")}</div>`;
 }
 function viewLiveRank() {
   const rk = lvTeamRank();
@@ -2490,7 +2496,7 @@ function viewLiveRank() {
       let list = pre ? (LC.all || []).map(p => ({ rank: "–", participant_id: p.participant_id, name: p.name, team_id: p.team_id, points: 0, steps: 0 })).sort((a, b) => firstName(a.name).localeCompare(firstName(b.name), "nl")) : LC.people.slice();
       if (!list.length) return `<p class="muted">Na de eerste goedgekeurde dag verschijnt hier de individuele stand.</p>`;
       if (bySteps && !pre) { list.sort((a, b) => (b.steps || 0) - (a.steps || 0) || firstName(a.name).localeCompare(firstName(b.name), "nl")); let r = 0, prev = null; list = list.map((p, k) => { if (p.steps !== prev) { r = k + 1; prev = p.steps; } return { ...p, rank: r }; }); }
-      return list.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${LC.avs && LC.avs[p.participant_id] != null ? av(LC.avs[p.participant_id], 28) : t ? mark(t, 24) : ""}<span class="nm">${esc(shortName(p.name))}<small class="muted" style="display:block;font-weight:400">${esc(t ? t.name : "")}${pre ? "" : ` · ${p.days_hit} van ${p.days_total} dagen 10.000+`}</small></span><span class="km" style="text-align:right;line-height:1.25">${bySteps ? `${fmt(p.steps || 0)}<small class="muted" style="display:block;font-weight:400">${p.points} pnt</small>` : `${p.points} pnt<small class="muted" style="display:block;font-weight:400">${fmt(p.steps || 0)} stappen</small>`}</span></div>`; }).join(""); })()}</article></div></div>`;
+      return list.map(p => { const t = TEAMS.find(x => x.id === p.team_id); return `<div class="mini-row${p.participant_id === LV.me.id ? " me" : ""}"><span class="pos">${p.rank}</span>${av(avOf(p.participant_id), 28)}<span class="nm">${esc(shortName(p.name))}<small class="muted" style="display:block;font-weight:400">${esc(t ? t.name : "")}${pre ? "" : ` · ${p.days_hit} van ${p.days_total} dagen 10.000+`}</small></span><span class="km" style="text-align:right;line-height:1.25">${bySteps ? `${fmt(p.steps || 0)}<small class="muted" style="display:block;font-weight:400">${p.points} pnt</small>` : `${p.points} pnt<small class="muted" style="display:block;font-weight:400">${fmt(p.steps || 0)} stappen</small>`}</span></div>`; }).join(""); })()}</article></div></div>`;
 }
 
 function viewFinal() {
