@@ -2401,7 +2401,7 @@ const chip = st => `<span class="lv-st ${st}">${ST_LABEL[st] || st}</span>`;
 
 function lvMessages() {                                            // persoonlijk bericht van de organisatie, alleen voor deze deelnemer
   return (LC.msgs || []).map(m => `<article class="card lv-note" role="status"><div class="lv-note-h"><span class="lv-note-i" aria-hidden="true">✉</span><div><span class="eyebrow">Bericht van de organisatie</span><small class="muted" style="display:block">${esc(new Date(m.created_at).toLocaleString(DLOC, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</small></div></div>
-    <p class="lv-note-b">${esc(m.body).replace(/\n/g, "<br>")}</p><button class="btn ghost" type="button" data-lv="msgread" data-v="${m.id}">Gelezen</button></article>`).join("");
+    <p class="lv-note-b" data-no-i18n>${esc(m.body).replace(/\n/g, "<br>")}</p><button class="btn ghost" type="button" data-lv="msgread" data-v="${m.id}">Gelezen</button></article>`).join("");
 }
 function viewLiveHome() {
   const t = lvMyTeam(), today = todayISO(), d = liveDayNow(), hr = +new Intl.DateTimeFormat("nl-NL", { hour: "numeric", timeZone: "Europe/Amsterdam" }).format(new Date());
