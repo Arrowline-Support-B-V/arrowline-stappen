@@ -796,6 +796,8 @@ body.nye #fx{display:block}
 body.nye .top,body.nye::before{background:transparent}
 body.nye .main,body.nye .foot{position:relative;z-index:1}
 body.nye .foot{display:none}
+.admin-fab{display:none}
+@media (max-width:899px){.admin-fab{display:inline-flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:66;padding:10px 16px 10px 12px;border-radius:999px;background:#28302D;color:#fff;font-weight:700;font-size:.875rem;text-decoration:none;box-shadow:0 8px 24px rgba(40,48,45,.3)}.admin-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.admin-fab[hidden]{display:none}}
 .tm-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px 56px}.tm-n{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:#F6F2F0;font-size:.8125rem;font-weight:600;color:var(--fg)}.tm-n:not(:has(.av)){padding-left:10px}.tm-n.me{background:#FBE3E1;color:#B3261E}.tm-n .av{flex:none}
 @media (max-width:600px){.tm-names{margin-left:0}}
 /* Nieuwjaarsscherm: één keer per toestel vanaf 1 januari 00:00 */
@@ -2103,6 +2105,8 @@ function liveNav(key) {
   const pre = !started();
   $$(".nav [data-nav], .top nav [data-nav]").forEach(a => { if (a.closest(".tabbar")) return; a.hidden = !LV.user || !LV.me || (pre ? !["dashboard", "route", "regels"].includes(a.dataset.nav) : a.dataset.nav === "teams"); });
   const topnav = $(".top nav"); if (topnav && !pre && LC.admin && !topnav.querySelector('[data-nav="beheer"]')) topnav.insertAdjacentHTML("beforeend", `<a href="#beheer" data-nav="beheer">Beheer</a>`);
+  if (!pre && LC.admin && LV.user && !$(".admin-fab")) document.body.insertAdjacentHTML("beforeend", `<a class="admin-fab" href="#beheer" data-nav="beheer" data-no-i18n><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Beheer</a>`);   // op de telefoon staat Beheer niet in het menu
+  const fab = $(".admin-fab"); if (fab) fab.hidden = pre || !LC.admin || !LV.user || key === "beheer";
   $$("[data-nav]").forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const me = $(".me"); if (me) { me.hidden = !LV.user; const n = $(".me-name"); if (n) n.textContent = LV.me ? LV.me.name.split(" ")[0] : ""; }
   const tb = $(".tabbar"), phase = pre ? "pre" : "run"; if (tb && tb.dataset.live !== phase) { tb.dataset.live = phase;
